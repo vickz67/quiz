@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal de Quizzes Interativos — Conhecimentos Gerais (53 Questões)</title>
   <style>
+    /* Tokens visuais roxos do portal */
     :root {
       --bg: #f5f3ff;
       --surface: #ffffff;
@@ -30,8 +31,8 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-sm: 0 2px 6px rgba(91, 33, 182, 0.07);
-      --shadow-md: 0 12px 28px -6px rgba(109, 40, 217, 0.14);
+      --shadow-sm: 0 2px 6px rgba(91, 33, 182, 0.08);
+      --shadow-md: 0 12px 28px -6px rgba(109, 40, 217, 0.16);
     }
 
     * {
@@ -41,7 +42,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.55;
@@ -51,12 +52,12 @@
 
     .container {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* Cabeçalho */
+    /* Cabeçalho superior */
     header.topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -142,9 +143,9 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-main);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -186,7 +187,7 @@
       border-color: #a78bfa;
     }
 
-    /* Seletor Principal de Modo */
+    /* Seletor principal de modo */
     .mode-bar {
       display: flex;
       flex-wrap: wrap;
@@ -195,7 +196,7 @@
     }
 
     .mode-tab {
-      flex: 1 1 240px;
+      flex: 1 1 250px;
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius-md);
@@ -229,7 +230,7 @@
       margin-top: 2px;
     }
 
-    /* Painéis */
+    /* Painéis de controle */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -279,7 +280,7 @@
       color: #ffffff;
     }
 
-    /* Navegação Rápida Numerada */
+    /* Navegação rápida numerada */
     .quick-nav {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
@@ -331,7 +332,7 @@
       color: var(--red);
     }
 
-    /* Barra de Progresso */
+    /* Barra de progresso */
     .progress-header {
       display: flex;
       flex-wrap: wrap;
@@ -360,7 +361,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Cartão da Questão */
+    /* Cartão da questão */
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -547,10 +548,11 @@
 
     .nav-btns {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    /* Resumo Final */
+    /* Resumo Final e Gabarito Comentado */
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -598,6 +600,53 @@
       font-weight: 800;
       color: var(--text-main);
       margin-top: 2px;
+    }
+
+    .answer-key-list {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-key-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .answer-key-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .answer-key-q {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .answer-key-ans {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .answer-key-exp {
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
     /* Leitor de Resumo em PDF */
@@ -734,7 +783,7 @@
       </div>
 
       <div class="top-actions">
-        <div class="metric-box" title="As questões e alternativas são renovadas e reembaralhadas automaticamente a cada 30 minutos">
+        <div class="metric-box" title="As questões e alternativas são reembaralhadas automaticamente a cada 30 minutos">
           <span class="metric-label">Atualização (30 min)</span>
           <span id="cycle-timer" class="metric-val">30:00</span>
         </div>
@@ -742,6 +791,7 @@
           <span class="metric-label">Acertos / Respondidas</span>
           <span id="score-display" class="metric-val">0 / 0</span>
         </div>
+        <button type="button" id="btn-answer-key" class="btn btn-accent">Gabarito Comentado</button>
         <button type="button" id="btn-pdf-view" class="btn btn-accent">Resumo em PDF</button>
         <button type="button" id="btn-shuffle" class="btn">Embaralhar</button>
         <button type="button" id="btn-restart" class="btn btn-primary">Reiniciar</button>
@@ -750,22 +800,22 @@
   </header>
 
   <main class="container">
-    <!-- Seletor Principal de Modo -->
+    <!-- Seletor principal de modo -->
     <section id="quiz-selector" class="mode-bar" aria-label="Modo de estudo em Conhecimentos Gerais"></section>
 
-    <!-- Filtro por Disciplina -->
+    <!-- Filtro por disciplina -->
     <section id="subject-filter-section" class="panel">
       <span class="panel-label">Filtrar por Disciplina — Conhecimentos Gerais (53)</span>
       <div id="subject-pills" class="pills-row"></div>
     </section>
 
-    <!-- Navegação Rápida Numerada -->
+    <!-- Navegação rápida numerada -->
     <section id="quick-nav-section" class="panel">
       <span class="panel-label">Navegação Rápida das Questões</span>
       <div id="quick-nav" class="quick-nav"></div>
     </section>
 
-    <!-- Barra de Progresso -->
+    <!-- Barra de progresso -->
     <section id="progress-section" class="panel">
       <div class="progress-header">
         <span id="progress-label">Questão 1 de 53</span>
@@ -776,7 +826,7 @@
       </div>
     </section>
 
-    <!-- Área Dinâmica -->
+    <!-- Área dinâmica -->
     <section id="main-stage" aria-live="polite"></section>
   </main>
 
@@ -787,7 +837,19 @@
       var LETTERS = ["A", "B", "C", "D", "E"];
       var REFRESH_INTERVAL_MS = 30 * 60 * 1000;
 
-      // 53 Questões — Quiz Atual (Alternativas Analíticas e Complexas; Enunciados Intactos)
+      // Rótulos de exibição para o filtro de disciplinas com contagem real
+      var SUBJECT_FILTER_LABELS = {
+        "Todas": "Todas",
+        "Geografia": "Geografia",
+        "História": "História — Revisão EVA",
+        "Língua Portuguesa": "Língua Portuguesa",
+        "Arte": "Arte — Revisão EVA",
+        "Língua Inglesa": "Língua Inglesa",
+        "Química": "Química — EVA",
+        "Matemática": "Matemática"
+      };
+
+      // 53 Questões — Quiz Atual (Alternativas elaboradas e analíticas; answerIndex variado entre 0 e 4)
       var CURRENT_QUESTIONS = [
         // Geografia (10)
         {
@@ -795,12 +857,12 @@
           subject: "Geografia",
           q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?",
           options: [
-            "Associação entre o deserto do Kalahari, o escarpa dos montes Drakensberg e a mineração de diamantes com forte peso exportador",
             "Predomínio das planícies aluviais da bacia do Congo e exploração de petróleo em plataforma continental profunda como eixo econômico",
+            "Associação entre o deserto do Kalahari, a escarpa dos montes Drakensberg e a mineração de diamantes com forte peso exportador",
             "Rifteamento tectônico ativo do Grande Vale do Rift e cadeias vulcânicas associadas ao mar Vermelho e ao golfo de Áden",
             "Climas temperados marítimos homogêneos em todo o interior e pesca artesanal de subsistência como única atividade produtiva"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "A África Austral (abrangendo Namíbia e Botsuana) combina formações como o deserto do Kalahari e os montes Drakensberg com relevante extração mineral, notadamente de diamantes."
         },
         {
@@ -808,12 +870,12 @@
           subject: "Geografia",
           q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?",
           options: [
-            "A distensão crustal e o rifteamento continental ao longo do Grande Vale do Rift, gerando falhas normais, vulcanismo e sismos",
             "A subducção convergente da placa Sul-Americana sob a placa Euro-Asiática ao longo da bacia do mar Mediterrâneo",
             "O desgaste eólico sazonal provocado exclusivamente pelos ventos alísios que sopram do deserto do Saara",
+            "A distensão crustal e o rifteamento continental ao longo do Grande Vale do Rift, gerando falhas normais, vulcanismo e sismos",
             "O rebaixamento glacioeustático uniforme do nível do mar ocorrido durante a partilha colonial europeia"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "O Grande Vale do Rift constitui um sistema de rifteamento tectônico na África Oriental em que o estiramento da litosfera provoca falhas geológicas, atividade vulcânica e abalos sísmicos."
         },
         {
@@ -821,12 +883,12 @@
           subject: "Geografia",
           q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?",
           options: [
-            "Acesso igualitário à educação, ao trabalho, à moradia, à circulação e aos direitos políticos; resistência simbolizada por Nelson Mandela",
             "Apenas o registro de embarcações em portos internacionais; oposição articulada por Otto von Bismarck no século XIX",
             "Exclusivamente a representação diplomática consular no exterior; mobilização liderada por Giuseppe Garibaldi",
-            "Somente a aquisição de propriedades rurais por colonos europeus; articulação conduzida na Conferência de Berlim"
+            "Somente a aquisição de propriedades rurais por colonos europeus; articulação conduzida na Conferência de Berlim",
+            "Acesso igualitário à educação, ao trabalho, à moradia, à circulação e aos direitos políticos; resistência simbolizada por Nelson Mandela"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "O Apartheid institucionalizou a segregação racial na África do Sul, privando a população negra de direitos civis, sociais e políticos básicos; Nelson Mandela tornou-se referência global de resistência ao regime."
         },
         {
@@ -839,7 +901,7 @@
             "Subordinar os Estados recém-independentes a uma administração colonial unificada sob tutela das antigas metrópoles",
             "Substituir as identidades históricas e expressões culturais africanas por modelos administrativos centralizados de origem imperial"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "O pan-africanismo surgiu como projeto de solidariedade, integração, valorização cultural e emancipação política dos povos africanos e da diáspora."
         },
         {
@@ -847,12 +909,12 @@
           subject: "Geografia",
           q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:",
           options: [
-            "Norte da África e Oriente Médio, impulsionando mobilizações populares que derrubaram governantes em países como a Tunísia",
             "África Austral e América Central, encerrando o regime segregacionista do Apartheid na Namíbia e na África do Sul",
+            "Norte da África e Oriente Médio, impulsionando mobilizações populares que derrubaram governantes em países como a Tunísia",
             "Europa Oriental e Extremo Oriente, provocando o colapso imediato do xogunato feudal no arquipélago japonês",
             "Apenas o Chifre da África, motivadas exclusivamente pela estatização de jazidas diamantíferas no sul do continente"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Iniciada no fim de 2010 (a partir da Tunísia), a Primavera Árabe articulou levantes contra regimes autoritários no Norte da África e no Oriente Médio."
         },
         {
@@ -860,12 +922,12 @@
           subject: "Geografia",
           q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?",
           options: [
-            "Pela atuação de grandes grupos estrangeiros na extração primária com remessa de lucros ao exterior e baixa industrialização local, perpetuando a dependência",
-            "Pela estatização integral de todas as cadeias produtivas e refino tecnológico, eliminando qualquer assimetria comercial externa",
+            "Pela estatização integral de todas as cadeias produtivas e refino tecnológico, eliminando qualquer dependência externa",
             "Pela inexistência de reservas minerais e energéticas, obrigando o continente a importar petróleo e diamantes de potências centrais",
+            "Pela atuação de grandes grupos estrangeiros na extração primária com remessa de lucros ao exterior e baixa industrialização local, perpetuando a dependência",
             "Por acordos multilaterais restritos à recuperação de solos salinizados no cinturão semiárido do Sahel"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "O neocolonialismo econômico mantém estruturas de dependência ao concentrar a exploração e os ganhos financeiros em capitais externos, com limitada agregação de valor local."
         },
         {
@@ -873,12 +935,12 @@
           subject: "Geografia",
           q: "Quais são os dois maiores produtores de petróleo do continente africano?",
           options: [
-            "Nigéria e Angola, que concentram a maior parcela da produção petrolífera africana e forte dependência externa dessa commodity",
             "Botsuana e Namíbia, cujas economias se apoiam sobretudo na extração de diamantes e na pecuária semiárida",
             "Tunísia e África do Sul, que lideram a produção petrolífera continental graças às reservas do oceano Índico",
-            "Etiópia e Somália, principais polos exportadores de petróleo bruto do Chifre da África desde o século XIX"
+            "Etiópia e Somália, principais polos exportadores de petróleo bruto do Chifre da África desde o século XIX",
+            "Nigéria e Angola, que concentram a maior parcela da produção petrolífera africana e forte dependência externa dessa commodity"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Nigéria e Angola destacam-se como os dois maiores produtores de petróleo da África."
         },
         {
@@ -891,7 +953,7 @@
             "As escarpas dos montes Drakensberg e a faixa mediterrânea setentrional, isentas de estresse hídrico sazonal",
             "O baixo delta do rio Nilo e as ilhas vulcânicas do oceano Índico, sem exposição a períodos secos prolongados"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "O Sahel (faixa de transição semiárida ao sul do Saara) e o Chifre da África enfrentam secas severas e elevado risco de desertificação."
         },
         {
@@ -899,12 +961,12 @@
           subject: "Geografia",
           q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?",
           options: [
-            "Aceleração do desmatamento, perda de biodiversidade e erosão dos solos, agravando a vulnerabilidade às secas e à degradação ambiental",
             "Regeneração espontânea da cobertura vegetal nativa e elevação contínua dos lençóis freáticos nas zonas áridas",
+            "Aceleração do desmatamento, perda de biodiversidade e erosão dos solos, agravando a vulnerabilidade às secas e à degradação ambiental",
             "Redução da atividade sísmica ao longo do Grande Vale do Rift e queda estrutural das médias térmicas regionais",
             "Contenção definitiva do avanço da desertificação em toda a extensão do Sahel e do Chifre da África"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Práticas agropecuárias sem manejo sustentável intensificam o desmatamento, reduzem a biodiversidade e favorecem a erosão do solo em áreas sensíveis."
         },
         {
@@ -912,12 +974,12 @@
           subject: "Geografia",
           q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?",
           options: [
-            "Cinco grandes regiões geográficas, critério regional amplamente adotado para organizar a diversidade física, histórica e socioeconômica do continente",
             "Três macrorregiões hidrográficas delimitadas exclusivamente pelas bacias do Nilo, do Níger e do Congo",
             "Sete províncias administrativas instituídas após a Conferência de Berlim em 1884–1885",
+            "Cinco grandes regiões geográficas, critério regional amplamente adotado para organizar a diversidade física, histórica e socioeconômica do continente",
             "Duas zonas climáticas homogêneas divididas pelo trópico de Câncer e pelo equador"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A regionalização clássica do continente africano organiza seu território em cinco grandes regiões geográficas."
         },
 
@@ -927,12 +989,12 @@
           subject: "História",
           q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:",
           options: [
-            "Zollverein, união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos e estimulou a integração econômica",
             "Risorgimento, movimento de unificação peninsular italiana liderado por Cavour e Garibaldi contra o domínio austríaco",
             "Congresso de Viena, arranjo diplomático da Restauração concebido para preservar a divisão política e alfandegária da Europa",
-            "Xogunato Tokugawa, estrutura de poder feudal e isolamento comercial vigente no Japão até a abertura forçada no século XIX"
+            "Xogunato Tokugawa, estrutura de poder feudal e isolamento comercial vigente no Japão até a abertura forçada no século XIX",
+            "Zollverein, união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos e estimulou a integração econômica"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "O Zollverein (1834) articulou a integração comercial sob hegemonia prussiana ao suprimir barreiras alfandegárias entre os Estados germânicos."
         },
         {
@@ -945,7 +1007,7 @@
             "Reforma agrária redistributiva orientada exclusivamente à soberania alimentar e ao bem-estar das populações locais",
             "Conversão dos enclaves mineradores em polos de pesquisa científica geridos por instituições locais"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "A infraestrutura construída sob o imperialismo atendeu prioritariamente à extração e ao escoamento de recursos para as potências coloniais e ao controle territorial."
         },
         {
@@ -953,12 +1015,12 @@
           subject: "História",
           q: "O que as revoltas ocorridas na África durante o imperialismo tinham em comum?",
           options: [
-            "O caráter anticolonial de oposição à ocupação estrangeira, à espoliação econômica, à imposição de tributos e à perda de soberania",
             "O propósito de sancionar os traçados fronteiriços arbitrários fixados na Conferência de Berlim",
+            "O caráter anticolonial de oposição à ocupação estrangeira, à espoliação econômica, à imposição de tributos e à perda de soberania",
             "A adesão espontânea ao trabalho forçado e à substituição das línguas e instituições tradicionais africanas",
             "A coordenação militar com companhias concessionárias para ampliar o monopólio comercial das metrópoles"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "As resistências africanas frente ao imperialismo compartilharam o sentido anticolonial de defesa da autonomia, das terras e dos modos de vida locais."
         },
         {
@@ -966,12 +1028,12 @@
           subject: "História",
           q: "A Revolta dos Boxers, na China, foi movida principalmente pelo quê?",
           options: [
-            "Pela reação nacionalista e anti-imperialista contra a ingerência estrangeira, os privilégios econômicos e a pressão cultural das potências externas",
             "Pela mobilização camponesa favorável à entrega dos portos chineses a consórcios ferroviários europeus",
             "Pela tentativa de reimplantar o sistema escravista no sul dos Estados Unidos após a Guerra de Secessão",
+            "Pela reação nacionalista e anti-imperialista contra a ingerência estrangeira, os privilégios econômicos e a pressão cultural das potências externas",
             "Pela disputa dinástica entre Prússia e Áustria pelo controle das alfândegas do Zollverein"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A Revolta dos Boxers (1899–1901) expressou forte hostilidade anti-imperialista contra a presença e a influência das potências estrangeiras na China."
         },
         {
@@ -979,12 +1041,12 @@
           subject: "História",
           q: "Qual era o objetivo declarado pela Doutrina Monroe?",
           options: [
-            "Declarar a oposição a novas tentativas de recolonização ou intervenção política europeia no continente americano",
             "Autorizar a intervenção armada da Santa Aliança para recolonizar os Estados independentes da América Latina",
             "Justificar a anexação imediata do arquipélago japonês e do território chinês pelos Estados Unidos",
-            "Garantir a livre operação de bases militares europeias no Caribe para conter a independência americana"
+            "Garantir a livre operação de bases militares europeias no Caribe para conter a independência americana",
+            "Declarar a oposição a novas tentativas de recolonização ou intervenção política europeia no continente americano"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Formulada em 1823, a Doutrina Monroe declarou publicamente que o continente americano não deveria ser alvo de nova colonização ou interferência europeia."
         },
         {
@@ -997,7 +1059,7 @@
             "O compromisso diplomático de restituir ao México os territórios incorporados após a guerra mexicano-americana",
             "A diretriz política de restringir as fronteiras dos Estados Unidos às treze colônias originais do Atlântico"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "O Destino Manifesto funcionou como ideologia legitimadora da expansão territorial dos EUA rumo ao Oeste sob o argumento de um dever divino e civilizatório."
         },
         {
@@ -1005,12 +1067,12 @@
           subject: "História",
           q: "Quais movimentos e práticas surgiram após a Guerra de Secessão mantendo o racismo e o que buscavam?",
           options: [
-            "Grupos supremacistas como a Ku Klux Klan e as leis Jim Crow, articulados para impor a segregação racial e restringir direitos civis e políticos da população negra",
             "Associações de libertos que implementaram reforma agrária e paridade representativa no Congresso sulista",
+            "Grupos supremacistas como a Ku Klux Klan e as leis Jim Crow, articulados para impor a segregação racial e restringir direitos civis e políticos da população negra",
             "Sindicatos industriais europeus criados para unificar tarifas alfandegárias no litoral atlântico",
             "Movimentos pan-africanistas organizados para bloquear a expansão naval estadunidense no Pacífico"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Após a Guerra de Secessão, organizações como a Ku Klux Klan e a legislação segregacionista Jim Crow buscaram submeter a população negra por meio da violência e da exclusão de direitos."
         },
         {
@@ -1018,12 +1080,12 @@
           subject: "História",
           q: "A política associada ao lema 'América para os americanos' tinha como objetivo:",
           options: [
-            "Consolidar a zona de influência e a hegemonia política e econômica dos Estados Unidos sobre o continente americano",
             "Estabelecer uma confederação continental simétrica sem qualquer ascendência estratégica de Washington",
             "Incentivar potências europeias a abrir novos protetorados comerciais na América do Sul",
+            "Consolidar a zona de influência e a hegemonia política e econômica dos Estados Unidos sobre o continente americano",
             "Impedir investimentos comerciais e financeiros dos Estados Unidos na América Central e no Caribe"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "Na prática política, o lema 'América para os americanos' foi mobilizado para afirmar a preeminência e a hegemonia estadunidense nas Américas."
         },
 
@@ -1033,12 +1095,12 @@
           subject: "Língua Portuguesa",
           q: "Como se identifica o tema central de um texto sem cair em generalizações incorretas?",
           options: [
-            "Pela articulação lógica das ideias ao longo do texto, distinguindo o foco temático efetivo de extrapolações e generalizações indevidas",
             "Pela frequência absoluta das palavras no primeiro parágrafo, validando qualquer conclusão ampla não sustentada pelo texto",
             "Pela supressão dos conectivos do texto para reduzi-lo a uma tese sem respaldo na progressão argumentativa",
-            "Pela substituição do assunto central por impressões subjetivas alheias ao encadeamento textual"
+            "Pela substituição do assunto central por impressões subjetivas alheias ao encadeamento textual",
+            "Pela articulação lógica das ideias ao longo do texto, distinguindo o foco temático efetivo de extrapolações e generalizações indevidas"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "A identificação rigorosa do tema central exige acompanhar a articulação lógica das ideias do texto, evitando generalizações que ultrapassem o que é sustentado."
         },
         {
@@ -1051,7 +1113,7 @@
             "Demonstra que metáforas funcionam apenas como ornamento retórico sem vínculo com a crítica social do texto",
             "Exige desconsiderar o contexto histórico e social da obra para examinar apenas a morfologia isolada"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Recursos metafóricos e polissêmicos multiplicam camadas de sentido e podem evidenciar vozes e produções artísticas historicamente marginalizadas."
         },
         {
@@ -1059,12 +1121,12 @@
           subject: "Língua Portuguesa",
           q: "O que exige a análise de diferentes gêneros textuais, de reportagens a tirinhas?",
           options: [
-            "A leitura crítica dos propósitos comunicativos, dos recursos multissemióticos e da estrutura própria de cada gênero",
             "A aplicação de um critério único, pressupondo que reportagens e tirinhas cumprem idêntica função discursiva",
+            "A leitura crítica dos propósitos comunicativos, dos recursos multissemióticos e da estrutura própria de cada gênero",
             "A desconsideração dos elementos visuais, do enquadramento e da ironia das tirinhas na construção do sentido",
             "A substituição da análise discursiva pela enumeração isolada de classes gramaticais"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Analisar diferentes gêneros requer observar como propósitos comunicativos, recursos verbais/visuais e organização estrutural operam em cada caso."
         },
         {
@@ -1072,12 +1134,12 @@
           subject: "Língua Portuguesa",
           q: "Qual é a função dos pronomes e expressões de retomada na coesão referencial?",
           options: [
-            "Retomar referentes já mencionados no texto, assegurando continuidade e clareza sem gerar ambiguidades",
             "Introduzir enunciados desconectados dos trechos anteriores para interromper a progressão temática",
             "Eliminar conjunções e preposições das estruturas subordinadas do período composto",
+            "Retomar referentes já mencionados no texto, assegurando continuidade e clareza sem gerar ambiguidades",
             "Substituir os sinais de pontuação empregados no encerramento de interrogativas diretas"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A coesão referencial utiliza pronomes e expressões anafóricas para reativar referentes com precisão, evitando repetições excessivas e ambiguidades."
         },
         {
@@ -1085,12 +1147,12 @@
           subject: "Língua Portuguesa",
           q: "Em orações subordinadas adverbiais iniciadas por 'se' e 'quando', quais circunstâncias são indicadas, respectivamente?",
           options: [
-            "Condição e tempo",
             "Finalidade e consequência",
             "Concessão e causa",
-            "Comparação e conformidade"
+            "Comparação e conformidade",
+            "Condição e tempo"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Em contextos subordinativos típicos, 'se' estabelece relação condicional e 'quando' estabelece relação temporal."
         },
         {
@@ -1103,7 +1165,7 @@
             "As adverbiais completam substantivos sem preposição e as adjetivas assinalam interrogações diretas",
             "Nenhuma delas altera as relações semânticas ou sintáticas estabelecidas no período composto"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Orações subordinadas adverbiais funcionam como adjunto adverbial da principal, enquanto as adjetivas modificam um referente nominal."
         },
         {
@@ -1111,12 +1173,12 @@
           subject: "Língua Portuguesa",
           q: "Em qual frase o emprego de 'por quê' está correto no final de uma interrogação?",
           options: [
-            "A coesão referencial evita ambiguidades na progressão do texto, mas você sabe explicar por quê?",
             "Por quê o autor utilizou uma expressão metafórica para dar visibilidade às produções artísticas marginalizadas?",
+            "A coesão referencial evita ambiguidades na progressão do texto, mas você sabe explicar por quê?",
             "O fichamento ficou objetivo por quê sintetizou apenas as informações factuais mais relevantes do texto-base.",
             "Não compreendemos o por quê da exigência de preposição nesse substantivo abstrato."
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Na norma culta, emprega-se 'por quê' (separado e com acento circunflexo) ao final de frases interrogativas, diretas ou indiretas."
         },
         {
@@ -1124,12 +1186,12 @@
           subject: "Língua Portuguesa",
           q: "Como se define a regência na sintaxe da língua portuguesa?",
           options: [
-            "A relação de dependência sintática entre um termo regente (verbo ou nome) e seu termo regido, com ou sem exigência de preposição",
             "A concordância em gênero e número entre dois substantivos sem subordinação de complemento",
             "A substituição de verbos transitivos indiretos por partículas interrogativas ao fim do período",
+            "A relação de dependência sintática entre um termo regente (verbo ou nome) e seu termo regido, com ou sem exigência de preposição",
             "A síntese de parágrafos em tópicos sem considerar a obrigatoriedade de preposições"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A regência organiza a relação de subordinação/dependência entre um termo regente e o complemento que lhe completa o sentido."
         },
         {
@@ -1137,12 +1199,12 @@
           subject: "Língua Portuguesa",
           q: "Qual a diferença entre regência nominal e regência verbal?",
           options: [
-            "Na regência nominal, substantivos abstratos e adjetivos exigem preposição para completar o sentido, enquanto na verbal diferentes valências verbais podem exigir ou dispensar preposição",
             "Na regência nominal, os adjetivos jamais empregam preposição, enquanto na verbal todos os verbos exigem obrigatoriamente duas preposições",
-            "A regência nominal ocorre apenas em tirinhas e a regência verbal ocorre apenas em fichamentos",
-            "Não há distinção sintática entre nomes e verbos quanto à regência de complementos"
+            "Na regência nominal, ocorrem apenas em tirinhas e a regência verbal ocorre apenas em fichamentos",
+            "Não há distinção sintática entre nomes e verbos quanto à regência de complementos",
+            "Na regência nominal, substantivos abstratos e adjetivos exigem preposição para completar o sentido, enquanto na verbal diferentes valências verbais podem exigir ou dispensar preposição"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Na regência nominal, nomes (como substantivos abstratos e adjetivos) ligam-se ao complemento por preposição; na regência verbal, a transitividade varia conforme o verbo."
         },
         {
@@ -1155,7 +1217,7 @@
             "Transcrever todos os parágrafos na íntegra sem selecionar os pontos centrais",
             "Substituir os dados objetivos do texto por figuras de linguagem desconectadas do esquema"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Um fichamento adequado extrai e organiza as ideias nucleares com objetividade, síntese e fidelidade ao texto original."
         },
 
@@ -1165,12 +1227,12 @@
           subject: "Arte",
           q: "Qual museu criado por Dom João VI sofreu um incêndio em 2018?",
           options: [
-            "Museu Nacional, instituído por Dom João VI no Rio de Janeiro e atingido por grave incêndio em setembro de 2018",
             "Museu de Arte de São Paulo (MASP), fundado no século XX na avenida Paulista sem vínculo com a corte joanina",
+            "Museu Nacional, instituído por Dom João VI no Rio de Janeiro e atingido por grave incêndio em setembro de 2018",
             "Museu Imperial de Petrópolis, instalado no antigo palácio de verão do Segundo Reinado sem incêndio em 2018",
             "Pinacoteca do Estado de São Paulo, criada como instituição estadual paulista voltada originalmente às artes plásticas"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "O Museu Nacional, vinculado à Universidade Federal do Rio de Janeiro, originou-se do Museu Real criado por Dom João VI em 1818 e sofreu um incêndio em 2018."
         },
         {
@@ -1178,12 +1240,12 @@
           subject: "Arte",
           q: "Qual era o papel da Galeria Domus?",
           options: [
-            "Expor, difundir e comercializar obras modernistas, contribuindo para consolidar o circuito de arte moderna no Brasil",
             "Promover salões acadêmicos tradicionais restritos à pintura histórica oitocentista",
             "Montar temporadas de ópera barroca italiana sem atuação no campo das artes visuais",
+            "Expor, difundir e comercializar obras modernistas, contribuindo para consolidar o circuito de arte moderna no Brasil",
             "Atuar como repositório arquivístico exclusivo de atas da corte joanina"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A Galeria Domus teve papel relevante na circulação, exposição e comercialização de obras e projetos alinhados ao modernismo no Brasil."
         },
         {
@@ -1191,12 +1253,12 @@
           subject: "Arte",
           q: "Qual Bienal de arte foi criada em 1895?",
           options: [
-            "Bienal de Veneza, instituída em 1895 na Itália e consolidada como modelo das grandes mostras internacionais de arte",
             "Bienal Internacional de São Paulo, inaugurada em meados do século XX no parque Ibirapuera",
             "Bienal do Mercosul, criada no sul do Brasil com foco na integração artística regional",
-            "Bienal de Havana, estabelecida em Cuba no final do século XX com ênfase na arte do Sul global"
+            "Bienal de Havana, estabelecida em Cuba no final do século XX com ênfase na arte do Sul global",
+            "Bienal de Veneza, instituída em 1895 na Itália e consolidada como modelo das grandes mostras internacionais de arte"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "A Bienal de Veneza foi fundada em 1895, tornando-se referência histórica das exposições periódicas internacionais."
         },
         {
@@ -1209,7 +1271,7 @@
             "Teatros contemporâneos -> estúdios de gravação -> cortes -> praças medievais",
             "Salas de cinema -> salas de concerto -> estádios -> templos religiosos"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Ao longo do tempo, a música circulou de espaços litúrgicos e cortes aristocráticas para salas públicas, teatros, arenas e ambientes digitais."
         },
         {
@@ -1217,12 +1279,12 @@
           subject: "Arte",
           q: "Qual musical de 1927, escrito por Oscar Hammerstein II, marcou o musical moderno?",
           options: [
-            "Show Boat, obra de 1927 com libreto e letras de Oscar Hammerstein II que integrou drama social e música na cena teatral",
             "Eurídice, ópera renascentista/barroca do início do século XVII associada ao canto lírico declamado",
+            "Show Boat, obra de 1927 com libreto e letras de Oscar Hammerstein II que integrou drama social e música na cena teatral",
             "Dafne, peça musical pioneira da transição renascentista-barroca na tradição dramática europeia",
             "O Guarani, ópera romântica brasileira composta por Carlos Gomes sobre enredo indianista"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "'Show Boat' (1927), com libreto e letras de Oscar Hammerstein II e música de Jerome Kern, é reconhecido como marco na renovação do teatro musical."
         },
         {
@@ -1230,12 +1292,12 @@
           subject: "Arte",
           q: "Como se chama o profissional que cria efeitos sonoros para filmes usando objetos e gravações sincronizadas?",
           options: [
-            "Artista de Foley, especialista que recria e grava em estúdio ruídos físicos sincronizados com a ação audiovisual",
             "Maestro arranjador, responsável pela adaptação harmônica e orquestral de partituras sinfônicas",
             "Curador de exposição, encarregado da concepção conceitual e expográfica de mostras visuais",
+            "Artista de Foley, especialista que recria e grava em estúdio ruídos físicos sincronizados com a ação audiovisual",
             "Libretista de ópera, autor do texto dramático cantado em obras líricas"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "O artista de Foley produz efeitos sonoros sincronizados em estúdio utilizando objetos e superfícies para conferir realismo e textura sonora à cena."
         },
         {
@@ -1243,12 +1305,12 @@
           subject: "Arte",
           q: "O que é leitmotiv na obra de Richard Wagner?",
           options: [
-            "Um tema ou motivo musical recorrente e transformável associado a um personagem, ideia ou situação dramática ao longo da obra",
             "Um procedimento de pintura ao ar livre desenvolvido por artistas impressionistas",
             "Uma norma composicional que veda a recorrência de qualquer célula melódica na ópera",
-            "O repertório de ruídos físicos gravados em estúdio para substituir falas"
+            "O repertório de ruídos físicos gravados em estúdio para substituir falas",
+            "Um tema ou motivo musical recorrente e transformável associado a um personagem, ideia ou situação dramática ao longo da obra"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Na dramaturgia musical de Richard Wagner, o leitmotiv ('motivo condutor') vincula células melódicas ou harmônicas recorrentes a personagens, símbolos ou emoções."
         },
 
@@ -1263,7 +1325,7 @@
             "Carpinteiro, arquiteto e encanador",
             "Engenheiro, construtor e analista de redes sociais"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Em inglês: 'plumber' corresponde a encanador, 'carpenter' a carpinteiro e 'architect' a arquiteto."
         },
         {
@@ -1271,12 +1333,12 @@
           subject: "Língua Inglesa",
           q: "Qual alternativa traduz corretamente 'Responsible', 'Curious', 'Adventurous' e 'Relaxed'?",
           options: [
-            "Responsável, curioso, aventureiro e relaxado",
             "Relaxado, aventureiro, responsável e curioso",
+            "Responsável, curioso, aventureiro e relaxado",
             "Curioso, responsável, chocado e chocante",
             "Aventureiro, relaxado, curioso e responsável"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "A correspondência exata na ordem apresentada é: 'responsible' (responsável), 'curious' (curioso), 'adventurous' (aventureiro) e 'relaxed' (relaxado)."
         },
         {
@@ -1284,12 +1346,12 @@
           subject: "Língua Inglesa",
           q: "Qual frase respeita a ordem OPINION – SIZE – MATERIAL – NOUN?",
           options: [
-            "A beautiful small leather bag",
             "A leather small beautiful bag",
             "A small leather beautiful bag",
+            "A beautiful small leather bag",
             "A beautiful leather small bag"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "Na sequência 'opinion – size – material – noun', 'beautiful' indica opinião, 'small' indica tamanho, 'leather' indica material e 'bag' é o substantivo."
         },
         {
@@ -1297,12 +1359,12 @@
           subject: "Língua Inglesa",
           q: "Complete corretamente: 'The news was _____, so everyone felt _____.'",
           options: [
-            "shocking / shocked",
             "shocked / shocking",
             "shocked / shocked",
-            "shocking / shocking"
+            "shocking / shocking",
+            "shocking / shocked"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Adjetivos em '-ing' ('shocking') qualificam o estímulo ou situação que provoca a reação, enquanto adjetivos em '-ed' ('shocked') expressam o estado sentido pelo sujeito."
         },
         {
@@ -1315,7 +1377,7 @@
             "Pensamento divergente, arquiteto e encanador",
             "Hábitos passados, carpinteiro e jornalista"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "'Technological advances' significa avanços tecnológicos, 'social media analyst' é analista de redes sociais e 'app developer' é desenvolvedor de aplicativos."
         },
         {
@@ -1323,12 +1385,12 @@
           subject: "Língua Inglesa",
           q: "O que é Divergent Thinking?",
           options: [
-            "Capacidade de mobilizar a criatividade para gerar múltiplas soluções distintas e originais diante de um mesmo problema",
             "Aplicação mecânica de um único procedimento algorítmico para chegar a uma resposta fechada",
+            "Capacidade de mobilizar a criatividade para gerar múltiplas soluções distintas e originais diante de um mesmo problema",
             "Norma sintática que fixa a sequência dos modificadores antes do núcleo nominal",
             "Construção verbal empregada exclusivamente para relatar rotinas encerradas no passado"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Divergent thinking refere-se ao pensamento exploratório e criativo voltado à produção de várias ideias ou soluções possíveis para um problema."
         },
         {
@@ -1336,12 +1398,12 @@
           subject: "Língua Inglesa",
           q: "Qual é a diferença básica de uso entre 'Will' e 'Going to' para o futuro?",
           options: [
-            "'Will' para decisões imediatas, promessas e previsões; 'Going to' para planos e intenções previamente definidos",
             "'Will' apenas para planos antigos; 'Going to' apenas para hábitos do passado",
             "'Going to' exige verbo com -ing; 'Will' exige 'to be' antes do sujeito",
+            "'Will' para decisões imediatas, promessas e previsões; 'Going to' para planos e intenções previamente definidos",
             "Ambos são usados apenas em frases negativas sobre adaptação"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "Usa-se 'will' para decisões tomadas no ato da fala, promessas ou previsões, e 'be going to' para intenções ou planos já estruturados."
         },
         {
@@ -1349,12 +1411,12 @@
           subject: "Língua Inglesa",
           q: "O que indica a estrutura 'Used to + verb' em 'I used to drink coffee every morning'?",
           options: [
-            "Um hábito ou estado frequente no passado que não acontece mais no presente",
             "Uma ação que está acontecendo exatamente agora no momento da fala",
             "Um processo atual de adaptação a uma nova rotina",
-            "Uma decisão tomada na hora sobre o dia seguinte"
+            "Uma decisão tomada na hora sobre o dia seguinte",
+            "Um hábito ou estado frequente no passado que não acontece mais no presente"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "'Used to + infinitivo' indica um hábito regular ou situação do passado que deixou de ocorrer no presente."
         },
         {
@@ -1367,7 +1429,7 @@
             "Ambas usam o verbo sem -ing e têm exatamente o mesmo significado",
             "'Be used to' indica rejeição a mudanças; 'Get used to' indica promessa"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "'Be used to' expressa familiaridade consolidada ('estar acostumado'), ao passo que 'get used to' denota o processo de adaptação ('estar se acostumando')."
         },
         {
@@ -1375,12 +1437,12 @@
           subject: "Língua Inglesa",
           q: "Complete: 'At first the new job was hard, but now she is _____ early.'",
           options: [
-            "getting used to waking up",
             "used to wake up",
+            "getting used to waking up",
             "going to woke up",
             "will waking up"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "A expressão 'is getting used to waking up' indica que ela está gradualmente se adaptando ao hábito de acordar cedo."
         },
 
@@ -1390,12 +1452,12 @@
           subject: "Química",
           q: "1- Os compostos iônicos são formados a partir de ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:",
           options: [
-            "Alta temperatura de fusão, decorrente das intensas forças eletrostáticas no retículo cristalino iônico",
             "Alta taxa de inflamabilidade e combustão espontânea em condições ambientes",
             "Baixa temperatura de ebulição semelhante à de substâncias moleculares apolares leves",
+            "Alta temperatura de fusão, decorrente das intensas forças eletrostáticas no retículo cristalino iônico",
             "Facilidade de separar os íons do retículo cristalino sólido sem elevado aporte energético"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "As fortes atrações eletrostáticas entre cátions e ânions no retículo cristalino exigem muita energia térmica para fundir o composto iônico, elevando seu ponto de fusão."
         },
         {
@@ -1403,12 +1465,12 @@
           subject: "Química",
           q: "2- Quais são os tipos de ligação presentes no gás hidrogênio (H2) e no cloreto de sódio (NaCl) respectivamente?",
           options: [
-            "Covalente e iônica",
             "Covalente e covalente",
             "Covalente e metálica",
-            "Iônica e covalente"
+            "Iônica e covalente",
+            "Covalente e iônica"
           ],
-          correct: 0,
+          answerIndex: 3,
           exp: "Na molécula de H2 ocorre compartilhamento de elétrons (ligação covalente); no NaCl ocorre transferência/atração eletrostática entre íons Na+ e Cl- (ligação iônica)."
         },
         {
@@ -1422,7 +1484,7 @@
             "Ferro e carbono",
             "Ouro e cobre"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "O latão é uma liga metálica constituída fundamentalmente por cobre (Cu) e zinco (Zn)."
         },
         {
@@ -1430,13 +1492,13 @@
           subject: "Química",
           q: "4- Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os estados a seguir: 1=F2 | 2=Al | 3=CO2 | 4=CH4 | 5=NH3. O mais eficiente para a finalidade pretendida é o:",
           options: [
-            "2",
             "4",
+            "2",
             "3",
             "5",
             "1"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Entre as opções, 2 corresponde ao alumínio (Al), um metal com elétrons livres capazes de conduzir corrente elétrica."
         },
         {
@@ -1444,13 +1506,13 @@
           subject: "Química",
           q: "5- A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetido ao procedimento mencionado?",
           options: [
-            "Garrafa PET",
             "Fralda descartável",
             "Fotografia",
+            "Garrafa PET",
             "Espelho",
             "Absorvente"
           ],
-          correct: 0,
+          answerIndex: 2,
           exp: "A garrafa PET (polietileno tereftalato) é um material termoplástico passível de reciclagem."
         },
 
@@ -1461,14 +1523,14 @@
           figure: "trapezio",
           q: "1- Um terreno tem a forma de um trapézio retângulo ABCD, com as dimensões indicadas na figura. Sabendo que cada metro quadrado desse terreno vale R$ 40, o valor total do terreno é:",
           options: [
-            "R$ 6.400,00 (área de 160 m² — obtida por ((20 + 12) × 10) / 2 — multiplicada por R$ 40,00/m²)",
             "R$ 16.000,00 (correspondente a uma área hipotética de 400 m² avaliada a R$ 40,00/m²)",
             "R$ 12.000,00 (correspondente a uma área hipotética de 300 m² avaliada a R$ 40,00/m²)",
             "R$ 8.000,00 (correspondente a uma área hipotética de 200 m² avaliada a R$ 40,00/m²)",
+            "R$ 6.400,00 (área de 160 m² — obtida por ((20 + 12) × 10) / 2 — multiplicada por R$ 40,00/m²)",
             "R$ 4.800,00 (correspondente a uma área hipotética de 120 m² avaliada a R$ 40,00/m²)"
           ],
-          correct: 0,
-          exp: "A área do trapézio é A = ((B + b) × h) / 2 = ((20 + 12) × 10) / 2 = 320 / 2 = 160 m². Multiplicando por R$ 40/m²: 160 × 40 = R$ 6.400,00."
+          answerIndex: 3,
+          exp: "Área do trapézio: A = ((20 + 12) × 10) / 2 = 320 / 2 = 160 m². Valor total: 160 × R$ 40 = R$ 6.400,00."
         },
         {
           id: "mat-2",
@@ -1481,7 +1543,7 @@
             "216 cm² (equivalente a 36 quadradinhos de 6 cm², correspondente a apenas quatro faces)",
             "108 cm² (equivalente a 18 quadradinhos de 6 cm², correspondente a apenas duas faces)"
           ],
-          correct: 0,
+          answerIndex: 0,
           exp: "Como há 54 quadradinhos visíveis na superfície externa e cada um mede 6 cm², a área total externa é 54 × 6 cm² = 324 cm²."
         },
         {
@@ -1490,72 +1552,72 @@
           figure: "placa_circulos",
           q: "3- Uma indústria utiliza placas retangulares de metal, como mostra na figura, na qual toda a região (sombreada) fora do círculo é desperdiçada. Considerando π = 3, a área desperdiçada em cada placa é de:",
           options: [
-            "4,5 cm² (18 cm² da placa retangular menos 13,5 cm² da soma das áreas de dois círculos de raio 1,5 cm com π = 3)",
             "18 cm² (área total da placa retangular de 6 cm × 3 cm sem descontar os dois círculos)",
+            "4,5 cm² (18 cm² da placa retangular menos 13,5 cm² da soma das áreas de dois círculos de raio 1,5 cm com π = 3)",
             "13,5 cm² (área combinada dos dois círculos de raio 1,5 cm, dada por 2 × 3 × (1,5)²)",
             "9 cm² (metade exata da área da placa retangular de 18 cm²)",
             "6,75 cm² (área correspondente a apenas um círculo de raio 1,5 cm com π = 3)"
           ],
-          correct: 0,
+          answerIndex: 1,
           exp: "Área do retângulo: 6 × 3 = 18 cm². Cada círculo tem diâmetro 3 cm e raio r = 1,5 cm; com π = 3, dois círculos somam 2 × (3 × 1,5²) = 2 × 6,75 = 13,5 cm². Área desperdiçada: 18 - 13,5 = 4,5 cm²."
         }
       ];
 
-      // 53 Questões — Quiz Antigo (Original)
+      // 53 Questões — Quiz Antigo (Alternativas diretas e concisas; answerIndex variado entre 0 e 4)
       var LEGACY_QUESTIONS = [
-        { id: "old-geo-1", subject: "Geografia", q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?", options: ["O deserto do Kalahari, os montes Drakensberg e a mineração de diamantes", "As planícies equatoriais da bacia do Congo e a extração de petróleo offshore", "O Grande Vale do Rift e o vulcanismo ativo na costa do mar Vermelho", "Climas temperados oceânicos e a pesca industrial como única atividade econômica"], correct: 0, exp: "A África Austral reúne países como Namíbia e Botsuana, destacando-se pelo deserto do Kalahari, pelas montanhas Drakensberg e pela extração de diamantes." },
-        { id: "old-geo-2", subject: "Geografia", q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?", options: ["O afastamento de placas tectônicas ao longo do Grande Vale do Rift", "O choque frontal entre as placas Sul-Americana e Euro-Asiática no Mediterrâneo", "A erosão causada exclusivamente pelos ventos alísios do deserto do Saara", "O recuo do nível dos oceanos durante o período colonial europeu"], correct: 0, exp: "O Grande Vale do Rift é uma zona de rifteamento continental na África Oriental associada a falhas tectônicas, atividade vulcânica e abalos sísmicos." },
-        { id: "old-geo-3", subject: "Geografia", q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?", options: ["Acesso igualitário à educação, trabalho, moradia e política; liderado por Nelson Mandela", "Apenas o comércio marítimo internacional; liderado por Otto von Bismarck", "Exclusivamente a representação diplomática externa; liderado por Giuseppe Garibaldi", "A compra de terras agrícolas por imigrantes europeus; liderado na Conferência de Berlim"], correct: 0, exp: "O Apartheid impôs segregação racial institucionalizada na África do Sul, restringindo direitos civis, políticos e sociais da maioria negra, tendo Nelson Mandela como símbolo da luta contra o regime." },
-        { id: "old-geo-4", subject: "Geografia", q: "Qual é o principal objetivo do pan-africanismo?", options: ["Fortalecer a identidade, a solidariedade, a valorização cultural e a autonomia política dos povos africanos", "Manter as fronteiras artificiais traçadas pelas potências europeias na Conferência de Berlim", "Criar uma administração colonial única controlada pelas antigas metrópoles europeias", "Substituir as culturas locais africanas por modelos administrativos absolutistas"], correct: 0, exp: "O pan-africanismo busca a união, a cooperação e a emancipação política e cultural dos povos africanos e da diáspora." },
-        { id: "old-geo-5", subject: "Geografia", q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:", options: ["Norte da África e Oriente Médio, derrubando governantes em países como a Tunísia", "África Austral e América Central, encerrando o regime do Apartheid na Namíbia", "Europa Oriental e Japão, provocando o fim do sistema feudal do xogunato", "Apenas no Chifre da África, motivadas pela nacionalização de minas de diamante"], correct: 0, exp: "A Primavera Árabe começou no fim de 2010 no Norte da África e no Oriente Médio, levando à queda de regimes como o da Tunísia." },
-        { id: "old-geo-6", subject: "Geografia", q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?", options: ["Empresas estrangeiras exploram as riquezas e enviam a maior parte dos lucros ao exterior, mantendo a dependência", "Os países africanos estatizaram todo o refino mineral e eliminaram qualquer dependência externa", "A escassez de minérios obriga os países africanos a importar petróleo e diamantes", "Refere-se apenas a tratados ambientais para recuperar solos salinizados no Sahel"], correct: 0, exp: "A exploração de recursos por capitais estrangeiros com remessa de lucros para fora e pouca agregação local de valor mantém a dependência econômica neocolonial." },
-        { id: "old-geo-7", subject: "Geografia", q: "Quais são os dois maiores produtores de petróleo do continente africano?", options: ["Nigéria e Angola", "Botsuana e Namíbia", "Tunísia e África do Sul", "Etiópia e Somália"], correct: 0, exp: "Nigéria e Angola lideram a produção de petróleo no continente africano." },
-        { id: "old-geo-8", subject: "Geografia", q: "Quais regiões africanas sofrem mais intensamente com secas prolongadas e risco de desertificação?", options: ["O Sahel e o Chifre da África", "A Bacia do Congo e a costa do Golfo da Guiné", "As montanhas Drakensberg e o litoral mediterrâneo", "O delta do rio Nilo e as ilhas do oceano Índico"], correct: 0, exp: "O Sahel e o Chifre da África apresentam elevada vulnerabilidade climática às secas recorrentes e à desertificação." },
-        { id: "old-geo-9", subject: "Geografia", q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?", options: ["Desmatamento, perda de biodiversidade e erosão dos solos, agravados pelas secas", "Regeneração natural das savanas e aumento permanente dos lençóis freáticos", "Redução dos terremotos no Vale do Rift e diminuição das temperaturas médias", "Contenção imediata da desertificação no cinturão semiárido do Sahel"], correct: 0, exp: "O uso inadequado do solo acelera o desmatamento, a perda de biodiversidade e a erosão, intensificando a degradação ambiental." },
-        { id: "old-geo-10", subject: "Geografia", q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?", options: ["Cinco grandes regiões geográficas", "Três macrorregiões hidrográficas", "Sete províncias coloniais", "Duas zonas climáticas homogêneas"], correct: 0, exp: "O continente africano é dividido em cinco grandes regiões geográficas." },
-        { id: "old-his-1", subject: "História", q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:", options: ["Zollverein, a união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos", "Risorgimento, aliança militar italiana para restaurar o absolutismo na Europa Central", "Congresso de Viena, tratado criado para manter a fragmentação alfandegária alemã", "Xogunato Tokugawa, sistema comercial isolacionista adotado no Japão do século XIX"], correct: 0, exp: "O Zollverein integrou economicamente os Estados germânicos sob liderança prussiana ao eliminar barreiras alfandegárias internas." },
-        { id: "old-his-2", subject: "História", q: "A expansão imperialista contribuiu para qual tipo de modernização nas áreas colonizadas?", options: ["Modernização seletiva da infraestrutura (ferrovias, portos e telégrafos) voltada aos interesses das metrópoles", "Industrialização autônoma e distributiva que garantiu soberania tecnológica às colônias", "Reforma agrária voltada exclusivamente à segurança alimentar das populações locais", "Transformação das minas coloniais em universidades administradas pelas autoridades nativas"], correct: 0, exp: "As obras de infraestrutura implantadas pelo imperialismo visavam sobretudo escoar matérias-primas e facilitar o controle colonial." },
-        { id: "old-his-3", subject: "História", q: "O que as revoltas ocorridas na África durante o imperialismo tinham em comum?", options: ["O caráter de resistência anticolonial contra a invasão, a exploração econômica e a perda de autonomia", "O objetivo de confirmar as fronteiras traçadas na Conferência de Berlim", "A aceitação voluntária do trabalho forçado e da substituição dos idiomas locais", "A aliança militar com companhias estrangeiras para ampliar monopólios coloniais"], correct: 0, exp: "As revoltas africanas expressaram a resistência contra a dominação estrangeira, a imposição de tributos e a perda de soberania." },
-        { id: "old-his-4", subject: "História", q: "A Revolta dos Boxers, na China, foi movida principalmente pelo quê?", options: ["Pelo sentimento nacionalista e anti-imperialista contra a dominação e a ingerência estrangeira na China", "Pelo desejo camponês de entregar os portos chineses às empresas ferroviárias europeias", "Pela tentativa de restaurar a escravidão no sul dos Estados Unidos após a Guerra de Secessão", "Pela disputa entre Prússia e Áustria pelas receitas alfandegárias do Zollverein"], correct: 0, exp: "A Revolta dos Boxers manifestou forte reação anti-imperialista contra a influência e a presença estrangeira no território chinês." },
-        { id: "old-his-5", subject: "História", q: "Qual era o objetivo declarado pela Doutrina Monroe?", options: ["Opor-se a qualquer tentativa de recolonização ou intervenção das potências europeias no continente americano", "Autorizar a intervenção militar da Santa Aliança para recolonizar a América Latina", "Permitir a anexação imediata do Japão e da China ao território dos Estados Unidos", "Garantir o livre trânsito de esquadras coloniais europeias no mar do Caribe"], correct: 0, exp: "A Doutrina Monroe declarou oficialmente a oposição dos EUA à recolonização e à intervenção europeia nas Américas." },
-        { id: "old-his-6", subject: "História", q: "O que justificava a ideologia do Destino Manifesto durante a expansão dos Estados Unidos?", options: ["A crença em uma 'missão divina' e civilizatória dos estadunidenses para expandir seu território rumo ao Oeste", "O reconhecimento da soberania permanente dos povos indígenas sobre todas as terras do Oeste", "O dever diplomático de devolver ao México os territórios conquistados no sudoeste", "O plano de limitar o crescimento dos Estados Unidos às treze colônias da costa atlântica"], correct: 0, exp: "O Destino Manifesto apresentava a expansão territorial estadunidense até o Pacífico como um desígnio providencial e civilizatório." },
-        { id: "old-his-7", subject: "História", q: "Quais movimentos e práticas surgiram após a Guerra de Secessão mantendo o racismo e o que buscavam?", options: ["Grupos supremacistas como a Ku Klux Klan e as leis Jim Crow, que buscavam impor a segregação racial e restringir direitos da população negra", "Associações de libertos que promoveram reforma agrária e paridade no Senado sulista", "Sindicatos industriais europeus voltados à padronização de tarifas no Nordeste", "Movimentos pan-africanistas criados para impedir a expansão naval no Pacífico"], correct: 0, exp: "No pós-Guerra de Secessão, a Ku Klux Klan e as leis Jim Crow promoveram violência racista, segregação e restrição de direitos civis e políticos." },
-        { id: "old-his-8", subject: "História", q: "A política associada ao lema 'América para os americanos' tinha como objetivo:", options: ["Consolidar a área de influência e o predomínio político e econômico dos Estados Unidos sobre o continente americano", "Criar uma confederação continental igualitária sem qualquer influência de Washington", "Incentivar potências europeias a abrir novos protetorados comerciais na América do Sul", "Proibir investimentos comerciais dos Estados Unidos na América Central e no Caribe"], correct: 0, exp: "O lema 'América para os americanos' serviu para afirmar a hegemonia política e econômica dos EUA sobre o continente." },
-        { id: "old-lp-1", subject: "Língua Portuguesa", q: "Como se identifica o tema central de um texto sem cair em generalizações incorretas?", options: ["Pela relação lógica entre as informações ao longo do texto, distinguindo o foco principal de generalizações incorretas", "Pela contagem das palavras mais repetidas no primeiro parágrafo, aceitando qualquer generalização ampla", "Pela retirada dos conectivos do texto para resumi-lo em uma opinião sem base na leitura", "Pela substituição do assunto do texto por opiniões pessoais externas à narrativa"], correct: 0, exp: "O tema central resulta da articulação lógica das ideias apresentadas ao longo do texto, sem extrapolações indevidas." },
-        { id: "old-lp-2", subject: "Língua Portuguesa", q: "Qual é o efeito de sentido das expressões metafóricas e polissêmicas na compreensão leitora?", options: ["Permite compreender efeitos de sentido figurado que dão visibilidade a minorias e expressões artísticas marginalizadas pelo cânone", "Limita a leitura apenas ao sentido literal do dicionário, bloqueando interpretações culturais", "Mostra que metáforas são apenas enfeites sem relação com a crítica social do texto", "Exige ignorar o contexto social da obra para analisar somente a classe gramatical das palavras"], correct: 0, exp: "Metáforas e polissemia ampliam os sentidos do texto e podem evidenciar grupos e produções marginalizadas." },
-        { id: "old-lp-3", subject: "Língua Portuguesa", q: "O que exige a análise de diferentes gêneros textuais, de reportagens a tirinhas?", options: ["A percepção crítica sobre os objetivos comunicativos e a organização interna de cada discurso", "A aplicação de um modelo único, supondo que reportagens e tirinhas têm a mesma finalidade", "A desconsideração das imagens e do humor das tirinhas na construção do sentido", "A substituição da leitura crítica pela memorização isolada de listas de preposições"], correct: 0, exp: "Cada gênero textual possui objetivos comunicativos próprios e estrutura interna específica." },
-        { id: "old-lp-4", subject: "Língua Portuguesa", q: "Qual é a função dos pronomes e expressões de retomada na coesão referencial?", options: ["Resgatar termos anteriores no texto, garantindo fluência e continuidade semântica sem ambiguidades", "Inserir frases sem ligação com os parágrafos anteriores para quebrar a continuidade", "Eliminar todas as conjunções e preposições das orações subordinadas", "Substituir os sinais de pontuação no final de perguntas diretas"], correct: 0, exp: "Pronomes e expressões de retomada recuperam referentes já citados e asseguram coesão e clareza." },
-        { id: "old-lp-5", subject: "Língua Portuguesa", q: "Em orações subordinadas adverbiais iniciadas por 'se' e 'quando', quais circunstâncias são indicadas, respectivamente?", options: ["Condição e tempo", "Finalidade e consequência", "Concessão e causa", "Comparação e conformidade"], correct: 0, exp: "'Se' introduz ideia condicional e 'quando' introduz ideia temporal." },
-        { id: "old-lp-6", subject: "Língua Portuguesa", q: "Qual é o papel das orações subordinadas adverbiais e das orações adjetivas no período composto?", options: ["As adverbiais exprimem circunstâncias (tempo, causa, consequência, condição ou finalidade) modificando a oração principal, e as adjetivas qualificam nomes", "Ambas exercem apenas a função de sujeito da oração principal sem indicar circunstâncias", "As adverbiais completam substantivos sem preposição e as adjetivas marcam perguntas", "Nenhuma delas interfere nas relações de sentido dentro do período composto"], correct: 0, exp: "As adverbiais modificam a oração principal com circunstâncias e as adjetivas qualificam ou restringem termos nominais." },
-        { id: "old-lp-7", subject: "Língua Portuguesa", q: "Em qual frase o emprego de 'por quê' está correto no final de uma interrogação?", options: ["A coesão referencial evita ambiguidades na progressão do texto, mas você sabe explicar por quê?", "Por quê o autor utilizou uma expressão metafórica para dar visibilidade às produções artísticas marginalizadas?", "O fichamento ficou objetivo por quê sintetizou apenas as informações factuais mais relevantes do texto-base.", "Não compreendemos o por quê da exigência de preposição nesse substantivo abstrato."], correct: 0, exp: "Escreve-se 'por quê' (separado e com acento circunflexo) no final de frases interrogativas." },
-        { id: "old-lp-8", subject: "Língua Portuguesa", q: "Como se define a regência na sintaxe da língua portuguesa?", options: ["A relação de dependência entre um termo regente (verbo ou nome) e seu termo regido, mediada ou não por preposição", "A concordância em gênero e número entre dois substantivos sem relação de subordinação", "A troca de verbos transitivos indiretos por partículas interrogativas no fim da frase", "A síntese de parágrafos em tópicos sem observar o uso de preposições"], correct: 0, exp: "A regência trata da relação de dependência entre um termo regente e seu complemento/termo regido." },
-        { id: "old-lp-9", subject: "Língua Portuguesa", q: "Qual a diferença entre regência nominal e regência verbal?", options: ["Na regência nominal, substantivos abstratos e adjetivos exigem preposição para completar o sentido, enquanto na verbal diferentes valências verbais podem exigir ou dispensar preposição", "Na regência nominal, os adjetivos nunca usam preposição, enquanto na verbal todos os verbos exigem duas preposições", "A regência nominal aparece apenas em tirinhas e a regência verbal apenas em fichamentos", "Não há diferença sintática entre nomes e verbos quanto à exigência de complementos"], correct: 0, exp: "Nomes (como substantivos abstratos e adjetivos) demandam complementos preposicionados, ao passo que os verbos apresentam variadas transitividades." },
-        { id: "old-lp-10", subject: "Língua Portuguesa", q: "O que se exige na elaboração de fichamentos e esquemas de síntese a partir de um texto-base?", options: ["Condensar as informações mais relevantes do texto-base em tópicos, mantendo concisão e fidelidade factual", "Acrescentar opiniões pessoais e generalizações que alterem os fatos do texto-base", "Copiar todos os parágrafos integralmente sem selecionar as ideias principais", "Trocar os dados objetivos do texto por metáforas sem relação com o esquema"], correct: 0, exp: "O fichamento sintetiza os pontos principais em tópicos com concisão e fidelidade aos fatos do texto-base." },
-        { id: "old-art-1", subject: "Arte", q: "Qual museu criado por Dom João VI sofreu um incêndio em 2018?", options: ["Museu Nacional", "Museu de Arte de São Paulo (MASP)", "Museu Imperial de Petrópolis", "Pinacoteca do Estado de São Paulo"], correct: 0, exp: "O Museu Nacional, no Rio de Janeiro, foi criado por Dom João VI em 1818 e atingido por um incêndio em 2018." },
-        { id: "old-art-2", subject: "Arte", q: "Qual era o papel da Galeria Domus?", options: ["Expor, promover e comercializar obras modernistas, fortalecendo o mercado de arte moderna no Brasil", "Aplicar concursos acadêmicos conservadores voltados apenas à pintura neoclássica", "Encenar óperas barrocas italianas sem relação com as artes visuais", "Funcionar como arquivo histórico de documentos da família real portuguesa"], correct: 0, exp: "A Galeria Domus destacou-se na divulgação e comercialização da arte moderna no Brasil." },
-        { id: "old-art-3", subject: "Arte", q: "Qual Bienal de arte foi criada em 1895?", options: ["Bienal de Veneza", "Bienal Internacional de São Paulo", "Bienal do Mercosul", "Bienal de Havana"], correct: 0, exp: "A Bienal de Veneza foi fundada em 1895." },
-        { id: "old-art-4", subject: "Arte", q: "Qual alternativa mostra a evolução histórica dos espaços de apresentação musical?", options: ["Igrejas e cortes -> salas de concerto públicas (séc. XVIII) -> teatros e arenas -> meios digitais", "Meios digitais -> arenas e estádios -> salas de concerto -> igrejas e cortes", "Teatros contemporâneos -> estúdios de gravação -> cortes -> praças medievais", "Salas de cinema -> salas de concerto -> estádios -> templos religiosos"], correct: 0, exp: "Os espaços musicais evoluíram de ambientes religiosos e cortes para salas de concerto, teatros, arenas e mídias digitais." },
-        { id: "old-art-5", subject: "Arte", q: "Qual musical de 1927, escrito por Oscar Hammerstein II, marcou o musical moderno?", options: ["Show Boat", "Eurídice", "Dafne", "O Guarani"], correct: 0, exp: "'Show Boat' (1927), com libreto e letras de Oscar Hammerstein II, é um marco do musical moderno." },
-        { id: "old-art-6", subject: "Arte", q: "Como se chama o profissional que cria efeitos sonoros para filmes usando objetos e gravações sincronizadas?", options: ["Artista de Foley", "Maestro arranjador", "Curador de exposição", "Libretista de ópera"], correct: 0, exp: "O artista de Foley recria e grava sons sincronizados com a imagem audiovisual." },
-        { id: "old-art-7", subject: "Arte", q: "O que é leitmotiv na obra de Richard Wagner?", options: ["Um tema ou motivo musical recorrente associado a um personagem, ideia ou sentimento", "Uma técnica de pintura ao ar livre criada pelos impressionistas franceses", "Uma regra que proíbe a repetição de qualquer melodia dentro de uma ópera", "O conjunto de ruídos físicos gravados em estúdio para substituir diálogos"], correct: 0, exp: "Leitmotiv é um tema musical recorrente ligado a determinado personagem, emoção ou ideia." },
-        { id: "old-eng-1", subject: "Língua Inglesa", q: "O que significam 'Plumber', 'Carpenter' e 'Architect' em português?", options: ["Encanador, carpinteiro e arquiteto", "Construtor, engenheiro e desenvolvedor", "Carpinteiro, arquiteto e encanador", "Engenheiro, construtor e analista de redes"], correct: 0, exp: "'Plumber' = encanador, 'Carpenter' = carpinteiro e 'Architect' = arquiteto." },
-        { id: "old-eng-2", subject: "Língua Inglesa", q: "Qual alternativa traduz corretamente 'Responsible', 'Curious', 'Adventurous' e 'Relaxed'?", options: ["Responsável, curioso, aventureiro e relaxado", "Relaxado, aventureiro, responsável e curioso", "Curioso, responsável, chocado e chocante", "Aventureiro, relaxado, curioso e responsável"], correct: 0, exp: "'Responsible' = responsável, 'Curious' = curioso, 'Adventurous' = aventureiro e 'Relaxed' = relaxado." },
-        { id: "old-eng-3", subject: "Língua Inglesa", q: "Qual frase respeita a ordem OPINION – SIZE – MATERIAL – NOUN?", options: ["A beautiful small leather bag", "A leather small beautiful bag", "A small leather beautiful bag", "A beautiful leather small bag"], correct: 0, exp: "A ordem correta é opinião ('beautiful'), tamanho ('small'), material ('leather') e substantivo ('bag')." },
-        { id: "old-eng-4", subject: "Língua Inglesa", q: "Complete corretamente: 'The news was _____, so everyone felt _____.'", options: ["shocking / shocked", "shocked / shocking", "shocked / shocked", "shocking / shocking"], correct: 0, exp: "'Shocking' descreve o que causa o choque (a notícia) e 'shocked' descreve o sentimento das pessoas." },
-        { id: "old-eng-5", subject: "Língua Inglesa", q: "O que significam 'Technological advances', 'Social media analyst' e 'App developer'?", options: ["Avanços tecnológicos, analista de redes sociais e desenvolvedor de aplicativos", "Trabalho manual, construtor civil e engenheiro mecânico", "Pensamento divergente, arquiteto e encanador", "Hábitos passados, carpinteiro e jornalista"], correct: 0, exp: "Esses termos referem-se a avanços tecnológicos, analista de redes sociais e desenvolvedor de aplicativos." },
-        { id: "old-eng-6", subject: "Língua Inglesa", q: "O que é Divergent Thinking?", options: ["Habilidade de usar a criatividade para encontrar múltiplas soluções diferentes para um mesmo problema", "Seguir sempre uma única regra fixa para chegar a uma só resposta", "Regra gramatical sobre a ordem dos adjetivos antes do substantivo", "Tempo verbal usado para falar de hábitos antigos que acabaram"], correct: 0, exp: "Divergent Thinking é a capacidade de gerar várias soluções criativas para um mesmo problema." },
-        { id: "old-eng-7", subject: "Língua Inglesa", q: "Qual é a diferença básica de uso entre 'Will' e 'Going to' para o futuro?", options: ["'Will' para decisões imediatas, promessas e previsões; 'Going to' para planos e intenções previamente definidos", "'Will' apenas para planos antigos; 'Going to' apenas para hábitos do passado", "'Going to' exige verbo com -ing; 'Will' exige 'to be' antes do sujeito", "Ambos são usados apenas em frases negativas sobre adaptação"], correct: 0, exp: "'Will' indica decisões no momento da fala, promessas ou previsões; 'going to' expressa planos ou intenções prévias." },
-        { id: "old-eng-8", subject: "Língua Inglesa", q: "O que indica a estrutura 'Used to + verb' em 'I used to drink coffee every morning'?", options: ["Um hábito ou estado frequente no passado que não acontece mais no presente", "Uma ação que está acontecendo exatamente agora no momento da fala", "Um processo atual de adaptação a uma nova rotina", "Uma decisão tomada na hora sobre o dia seguinte"], correct: 0, exp: "'Used to + verbo' expressa hábitos ou estados do passado que não ocorrem mais." },
-        { id: "old-eng-9", subject: "Língua Inglesa", q: "Qual é a diferença entre 'Be used to + verb-ing' e 'Get used to + verb-ing'?", options: ["'Be used to + verb-ing' significa estar acostumado; 'Get used to + verb-ing' significa estar se acostumando/adaptando", "'Be used to' indica hábito passado; 'Get used to' indica previsão futura", "Ambas usam o verbo sem -ing e têm exatamente o mesmo significado", "'Be used to' indica rejeição a mudanças; 'Get used to' indica promessa"], correct: 0, exp: "'Be used to' indica já estar acostumado; 'get used to' indica estar em processo de adaptação." },
-        { id: "old-eng-10", subject: "Língua Inglesa", q: "Complete: 'At first the new job was hard, but now she is _____ early.'", options: ["getting used to waking up", "used to wake up", "going to woke up", "will waking up"], correct: 0, exp: "'Is getting used to waking up' expressa o processo atual de se acostumar a acordar cedo." },
-        { id: "old-qui-1", subject: "Química", q: "1- Os compostos iônicos são formados a partir de ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:", options: ["Alta temperatura de fusão", "Alta taxa de inflamabilidade", "Baixa temperatura de ebulição", "Facilidade de separação dos íons que constituem uma estrutura cristalina"], correct: 0, exp: "Compostos iônicos possuem fortes interações eletrostáticas, resultando em alta temperatura de fusão." },
-        { id: "old-qui-2", subject: "Química", q: "2- Quais são os tipos de ligação presentes no gás hidrogênio (H2) e no cloreto de sódio (NaCl) respectivamente?", options: ["Covalente e iônica", "Covalente e covalente", "Covalente e metálica", "Iônica e covalente"], correct: 0, exp: "H2 apresenta ligação covalente e NaCl apresenta ligação iônica." },
-        { id: "old-qui-3", subject: "Química", q: "3- Anúncio: \"Compramos sucatas em geral: alumínio, cobre, chumbo e latão\". Último item listado no anúncio é uma liga metálica formada pela mistura de:", options: ["Cobre e zinco", "Mercúrio, prata e estanho", "Aço e tungstênio", "Ferro e carbono", "Ouro e cobre"], correct: 0, exp: "O latão é uma liga metálica formada por cobre e zinco." },
-        { id: "old-qui-4", subject: "Química", q: "4- Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os estados a seguir: 1=F2 | 2=Al | 3=CO2 | 4=CH4 | 5=NH3. O mais eficiente para a finalidade pretendida é o:", options: ["2", "4", "3", "5", "1"], correct: 0, exp: "O alumínio (2 = Al) é metal e conduz corrente elétrica." },
-        { id: "old-qui-5", subject: "Química", q: "5- A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetido ao procedimento mencionado?", options: ["Garrafa PET", "Fralda descartável", "Fotografia", "Espelho", "Absorvente"], correct: 0, exp: "A garrafa PET pode ser reciclada." },
-        { id: "old-mat-1", subject: "Matemática", figure: "trapezio", q: "1- Um terreno tem a forma de um trapézio retângulo ABCD, com as dimensões indicadas na figura. Sabendo que cada metro quadrado desse terreno vale R$ 40, o valor total do terreno é:", options: ["R$ 6.400,00", "R$ 16.000,00", "R$ 12.000,00", "R$ 8.000,00", "R$ 4.800,00"], correct: 0, exp: "Área = ((20 + 12) x 10) / 2 = 160 m²; valor = 160 x R$ 40 = R$ 6.400,00." },
-        { id: "old-mat-2", subject: "Matemática", q: "2- Um cubo mágico tradicional tem 6 faces, e cada face é formada por 9 quadradinhos coloridos, totalizando 54 quadradinhos visíveis na superfície externa. Sabendo que cada quadradinho tem 6 cm², a área da superfície externa desse cubo mágico é:", options: ["324 cm²", "486 cm²", "432 cm²", "216 cm²", "108 cm²"], correct: 0, exp: "54 quadradinhos x 6 cm² = 324 cm²." },
-        { id: "old-mat-3", subject: "Matemática", figure: "placa_circulos", q: "3- Uma indústria utiliza placas retangulares de metal, como mostra na figura, na qual toda a região (sombreada) fora do círculo é desperdiçada. Considerando π = 3, a área desperdiçada em cada placa é de:", options: ["4,5 cm²", "18 cm²", "13,5 cm²", "9 cm²", "6,75 cm²"], correct: 0, exp: "Retângulo: 6 x 3 = 18 cm². Dois círculos de raio 1,5 cm (π = 3): 2 x (3 x 1,5²) = 13,5 cm². Desperdício: 18 - 13,5 = 4,5 cm²." }
+        { id: "old-geo-1", subject: "Geografia", q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?", options: ["As planícies equatoriais da bacia do Congo e a extração de petróleo offshore", "O Grande Vale do Rift e o vulcanismo ativo na costa do mar Vermelho", "O deserto do Kalahari, os montes Drakensberg e a mineração de diamantes", "Climas temperados oceânicos e a pesca industrial como única atividade econômica"], answerIndex: 2, exp: "A África Austral reúne países como Namíbia e Botsuana, destacando-se pelo deserto do Kalahari, pelas montanhas Drakensberg e pela extração de diamantes." },
+        { id: "old-geo-2", subject: "Geografia", q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?", options: ["O choque frontal entre as placas Sul-Americana e Euro-Asiática no Mediterrâneo", "A erosão causada exclusivamente pelos ventos alísios do deserto do Saara", "O recuo do nível dos oceanos durante o período colonial europeu", "O afastamento de placas tectônicas ao longo do Grande Vale do Rift"], answerIndex: 3, exp: "O Grande Vale do Rift é uma zona de rifteamento continental na África Oriental associada a falhas tectônicas, atividade vulcânica e abalos sísmicos." },
+        { id: "old-geo-3", subject: "Geografia", q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?", options: ["Acesso igualitário à educação, trabalho, moradia e política; liderado por Nelson Mandela", "Apenas o comércio marítimo internacional; liderado por Otto von Bismarck", "Exclusivamente a representação diplomática externa; liderado por Giuseppe Garibaldi", "A compra de terras agrícolas por imigrantes europeus; liderado na Conferência de Berlim"], answerIndex: 0, exp: "O Apartheid impôs segregação racial institucionalizada na África do Sul, restringindo direitos civis, políticos e sociais da maioria negra, tendo Nelson Mandela como símbolo da luta contra o regime." },
+        { id: "old-geo-4", subject: "Geografia", q: "Qual é o principal objetivo do pan-africanismo?", options: ["Manter as fronteiras artificiais traçadas pelas potências europeias na Conferência de Berlim", "Fortalecer a identidade, a solidariedade, a valorização cultural e a autonomia política dos povos africanos", "Criar uma administração colonial única controlada pelas antigas metrópoles europeias", "Substituir as culturas locais africanas por modelos administrativos absolutistas"], answerIndex: 1, exp: "O pan-africanismo busca a união, a cooperação e a emancipação política e cultural dos povos africanos e da diáspora." },
+        { id: "old-geo-5", subject: "Geografia", q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:", options: ["África Austral e América Central, encerrando o regime do Apartheid na Namíbia", "Europa Oriental e Japão, provocando o fim do sistema feudal do xogunato", "Norte da África e Oriente Médio, derrubando governantes em países como a Tunísia", "Apenas no Chifre da África, motivadas pela nacionalização de minas de diamante"], answerIndex: 2, exp: "A Primavera Árabe começou no fim de 2010 no Norte da África e no Oriente Médio, levando à queda de regimes como o da Tunísia." },
+        { id: "old-geo-6", subject: "Geografia", q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?", options: ["Os países africanos estatizaram todo o refino mineral e eliminaram qualquer dependência externa", "A escassez de minérios obriga os países africanos a importar petróleo e diamantes", "Refere-se apenas a tratados ambientais para recuperar solos salinizados no Sahel", "Empresas estrangeiras exploram as riquezas e enviam a maior parte dos lucros ao exterior, mantendo a dependência"], answerIndex: 3, exp: "A exploração de recursos por capitais estrangeiros com remessa de lucros para fora e pouca agregação local de valor mantém a dependência econômica neocolonial." },
+        { id: "old-geo-7", subject: "Geografia", q: "Quais são os dois maiores produtores de petróleo do continente africano?", options: ["Nigéria e Angola", "Botsuana e Namíbia", "Tunísia e África do Sul", "Etiópia e Somália"], answerIndex: 0, exp: "Nigéria e Angola lideram a produção de petróleo no continente africano." },
+        { id: "old-geo-8", subject: "Geografia", q: "Quais regiões africanas sofrem mais intensamente com secas prolongadas e risco de desertificação?", options: ["A Bacia do Congo e a costa do Golfo da Guiné", "O Sahel e o Chifre da África", "As montanhas Drakensberg e o litoral mediterrâneo", "O delta do rio Nilo e as ilhas do oceano Índico"], answerIndex: 1, exp: "O Sahel e o Chifre da África apresentam elevada vulnerabilidade climática às secas recorrentes e à desertificação." },
+        { id: "old-geo-9", subject: "Geografia", q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?", options: ["Regeneração natural das savanas e aumento permanente dos lençóis freáticos", "Redução dos terremotos no Vale do Rift e diminuição das temperaturas médias", "Desmatamento, perda de biodiversidade e erosão dos solos, agravados pelas secas", "Contenção imediata da desertificação no cinturão semiárido do Sahel"], answerIndex: 2, exp: "O uso inadequado do solo acelera o desmatamento, a perda de biodiversidade e a erosão, intensificando a degradação ambiental." },
+        { id: "old-geo-10", subject: "Geografia", q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?", options: ["Três macrorregiões hidrográficas", "Sete províncias coloniais", "Duas zonas climáticas homogêneas", "Cinco grandes regiões geográficas"], answerIndex: 3, exp: "O continente africano é dividido em cinco grandes regiões geográficas." },
+        { id: "old-his-1", subject: "História", q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:", options: ["Zollverein, a união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos", "Risorgimento, aliança militar italiana para restaurar o absolutismo na Europa Central", "Congresso de Viena, tratado criado para manter a fragmentação alfandegária alemã", "Xogunato Tokugawa, sistema comercial isolacionista adotado no Japão do século XIX"], answerIndex: 0, exp: "O Zollverein integrou economicamente os Estados germânicos sob liderança prussiana ao eliminar barreiras alfandegárias internas." },
+        { id: "old-his-2", subject: "História", q: "A expansão imperialista contribuiu para qual tipo de modernização nas áreas colonizadas?", options: ["Industrialização autônoma e distributiva que garantiu soberania tecnológica às colônias", "Modernização seletiva da infraestrutura (ferrovias, portos e telégrafos) voltada aos interesses das metrópoles", "Reforma agrária voltada exclusivamente à segurança alimentar das populações locais", "Transformação das minas coloniais em universidades administradas pelas autoridades nativas"], answerIndex: 1, exp: "As obras de infraestrutura implantadas pelo imperialismo visavam sobretudo escoar matérias-primas e facilitar o controle colonial." },
+        { id: "old-his-3", subject: "História", q: "O que as revoltas ocorridas na África durante o imperialismo tinham em comum?", options: ["O objetivo de confirmar as fronteiras traçadas na Conferência de Berlim", "A aceitação voluntária do trabalho forçado e da substituição dos idiomas locais", "O caráter de resistência anticolonial contra a invasão, a exploração econômica e a perda de autonomia", "A aliança militar com companhias estrangeiras para ampliar monopólios coloniais"], answerIndex: 2, exp: "As revoltas africanas expressaram a resistência contra a dominação estrangeira, a imposição de tributos e a perda de soberania." },
+        { id: "old-his-4", subject: "História", q: "A Revolta dos Boxers, na China, foi movida principalmente pelo quê?", options: ["Pelo desejo camponês de entregar os portos chineses às empresas ferroviárias europeias", "Pela tentativa de restaurar a escravidão no sul dos Estados Unidos após a Guerra de Secessão", "Pela disputa entre Prússia e Áustria pelas receitas alfandegárias do Zollverein", "Pelo sentimento nacionalista e anti-imperialista contra a dominação e a ingerência estrangeira na China"], answerIndex: 3, exp: "A Revolta dos Boxers manifestou forte reação anti-imperialista contra a influência e a presença estrangeira no território chinês." },
+        { id: "old-his-5", subject: "História", q: "Qual era o objetivo declarado pela Doutrina Monroe?", options: ["Opor-se a qualquer tentativa de recolonização ou intervenção das potências europeias no continente americano", "Autorizar a intervenção militar da Santa Aliança para recolonizar a América Latina", "Permitir a anexação imediata do Japão e da China ao território dos Estados Unidos", "Garantir o livre trânsito de esquadras coloniais europeias no mar do Caribe"], answerIndex: 0, exp: "A Doutrina Monroe declarou oficialmente a oposição dos EUA à recolonização e à intervenção europeia nas Américas." },
+        { id: "old-his-6", subject: "História", q: "O que justificava a ideologia do Destino Manifesto durante a expansão dos Estados Unidos?", options: ["O reconhecimento da soberania permanente dos povos indígenas sobre todas as terras do Oeste", "A crença em uma 'missão divina' e civilizatória dos estadunidenses para expandir seu território rumo ao Oeste", "O dever diplomático de devolver ao México os territórios conquistados no sudoeste", "O plano de limitar o crescimento dos Estados Unidos às treze colônias da costa atlântica"], answerIndex: 1, exp: "O Destino Manifesto apresentava a expansão territorial estadunidense até o Pacífico como um desígnio providencial e civilizatório." },
+        { id: "old-his-7", subject: "História", q: "Quais movimentos e práticas surgiram após a Guerra de Secessão mantendo o racismo e o que buscavam?", options: ["Associações de libertos que promoveram reforma agrária e paridade no Senado sulista", "Sindicatos industriais europeus voltados à padronização de tarifas no Nordeste", "Grupos supremacistas como a Ku Klux Klan e as leis Jim Crow, que buscavam impor a segregação racial e restringir direitos da população negra", "Movimentos pan-africanistas criados para impedir a expansão naval no Pacífico"], answerIndex: 2, exp: "No pós-Guerra de Secessão, a Ku Klux Klan e as leis Jim Crow promoveram violência racista, segregação e restrição de direitos civis e políticos." },
+        { id: "old-his-8", subject: "História", q: "A política associada ao lema 'América para os americanos' tinha como objetivo:", options: ["Criar uma confederação continental igualitária sem qualquer influência de Washington", "Incentivar potências europeias a abrir novos protetorados comerciais na América do Sul", "Proibir investimentos comerciais dos Estados Unidos na América Central e no Caribe", "Consolidar a área de influência e o predomínio político e econômico dos Estados Unidos sobre o continente americano"], answerIndex: 3, exp: "O lema 'América para os americanos' serviu para afirmar a hegemonia política e econômica dos EUA sobre o continente." },
+        { id: "old-lp-1", subject: "Língua Portuguesa", q: "Como se identifica o tema central de um texto sem cair em generalizações incorretas?", options: ["Pela relação lógica entre as informações ao longo do texto, distinguindo o foco principal de generalizações incorretas", "Pela contagem das palavras mais repetidas no primeiro parágrafo, aceitando qualquer generalização ampla", "Pela retirada dos conectivos do texto para resumi-lo em uma opinião sem base na leitura", "Pela substituição do assunto do texto por opiniões pessoais externas à narrativa"], answerIndex: 0, exp: "O tema central resulta da articulação lógica das ideias apresentadas ao longo do texto, sem extrapolações indevidas." },
+        { id: "old-lp-2", subject: "Língua Portuguesa", q: "Qual é o efeito de sentido das expressões metafóricas e polissêmicas na compreensão leitora?", options: ["Limita a leitura apenas ao sentido literal do dicionário, bloqueando interpretações culturais", "Permite compreender efeitos de sentido figurado que dão visibilidade a minorias e expressões artísticas marginalizadas pelo cânone", "Mostra que metáforas são apenas enfeites sem relação com a crítica social do texto", "Exige ignorar o contexto social da obra para analisar somente a classe gramatical das palavras"], answerIndex: 1, exp: "Metáforas e polissemia ampliam os sentidos do texto e podem evidenciar grupos e produções marginalizadas." },
+        { id: "old-lp-3", subject: "Língua Portuguesa", q: "O que exige a análise de diferentes gêneros textuais, de reportagens a tirinhas?", options: ["A aplicação de um modelo único, supondo que reportagens e tirinhas têm a mesma finalidade", "A desconsideração das imagens e do humor das tirinhas na construção do sentido", "A percepção crítica sobre os objetivos comunicativos e a organização interna de cada discurso", "A substituição da leitura crítica pela memorização isolada de listas de preposições"], answerIndex: 2, exp: "Cada gênero textual possui objetivos comunicativos próprios e estrutura interna específica." },
+        { id: "old-lp-4", subject: "Língua Portuguesa", q: "Qual é a função dos pronomes e expressões de retomada na coesão referencial?", options: ["Inserir frases sem ligação com os parágrafos anteriores para quebrar a continuidade", "Eliminar todas as conjunções e preposições das orações subordinadas", "Substituir os sinais de pontuação no final de perguntas diretas", "Resgatar termos anteriores no texto, garantindo fluência e continuidade semântica sem ambiguidades"], answerIndex: 3, exp: "Pronomes e expressões de retomada recuperam referentes já citados e asseguram coesão e clareza." },
+        { id: "old-lp-5", subject: "Língua Portuguesa", q: "Em orações subordinadas adverbiais iniciadas por 'se' e 'quando', quais circunstâncias são indicadas, respectivamente?", options: ["Condição e tempo", "Finalidade e consequência", "Concessão e causa", "Comparação e conformidade"], answerIndex: 0, exp: "'Se' introduz ideia condicional e 'quando' introduz ideia temporal." },
+        { id: "old-lp-6", subject: "Língua Portuguesa", q: "Qual é o papel das orações subordinadas adverbiais e das orações adjetivas no período composto?", options: ["Ambas exercem apenas a função de sujeito da oração principal sem indicar circunstâncias", "As adverbiais exprimem circunstâncias (tempo, causa, consequência, condição ou finalidade) modificando a oração principal, e as adjetivas qualificam nomes", "As adverbiais completam substantivos sem preposição e as adjetivas marcam perguntas", "Nenhuma delas interfere nas relações de sentido dentro do período composto"], answerIndex: 1, exp: "As adverbiais modificam a oração principal com circunstâncias e as adjetivas qualificam ou restringem termos nominais." },
+        { id: "old-lp-7", subject: "Língua Portuguesa", q: "Em qual frase o emprego de 'por quê' está correto no final de uma interrogação?", options: ["Por quê o autor utilizou uma expressão metafórica para dar visibilidade às produções artísticas marginalizadas?", "O fichamento ficou objetivo por quê sintetizou apenas as informações factuais mais relevantes do texto-base.", "A coesão referencial evita ambiguidades na progressão do texto, mas você sabe explicar por quê?", "Não compreendemos o por quê da exigência de preposição nesse substantivo abstrato."], answerIndex: 2, exp: "Escreve-se 'por quê' (separado e com acento circunflexo) no final de frases interrogativas." },
+        { id: "old-lp-8", subject: "Língua Portuguesa", q: "Como se define a regência na sintaxe da língua portuguesa?", options: ["A concordância em gênero e número entre dois substantivos sem relação de subordinação", "A troca de verbos transitivos indiretos por partículas interrogativas no fim da frase", "A síntese de parágrafos em tópicos sem observar o uso de preposições", "A relação de dependência entre um termo regente (verbo ou nome) e seu termo regido, mediada ou não por preposição"], answerIndex: 3, exp: "A regência trata da relação de dependência entre um termo regente e seu complemento/termo regido." },
+        { id: "old-lp-9", subject: "Língua Portuguesa", q: "Qual a diferença entre regência nominal e regência verbal?", options: ["Na regência nominal, substantivos abstratos e adjetivos exigem preposição para completar o sentido, enquanto na verbal diferentes valências verbais podem exigir ou dispensar preposição", "Na regência nominal, os adjetivos nunca usam preposição, enquanto na verbal todos os verbos exigem duas preposições", "A regência nominal aparece apenas em tirinhas e a regência verbal apenas em fichamentos", "Não há diferença sintática entre nomes e verbos quanto à exigência de complementos"], answerIndex: 0, exp: "Nomes (como substantivos abstratos e adjetivos) demandam complementos preposicionados, ao passo que os verbos apresentam variadas transitividades." },
+        { id: "old-lp-10", subject: "Língua Portuguesa", q: "O que se exige na elaboração de fichamentos e esquemas de síntese a partir de um texto-base?", options: ["Acrescentar opiniões pessoais e generalizações que alterem os fatos do texto-base", "Condensar as informações mais relevantes do texto-base em tópicos, mantendo concisão e fidelidade factual", "Copiar todos os parágrafos integralmente sem selecionar as ideias principais", "Trocar os dados objetivos do texto por metáforas sem relação com o esquema"], answerIndex: 1, exp: "O fichamento sintetiza os pontos principais em tópicos com concisão e fidelidade aos fatos do texto-base." },
+        { id: "old-art-1", subject: "Arte", q: "Qual museu criado por Dom João VI sofreu um incêndio em 2018?", options: ["Museu de Arte de São Paulo (MASP)", "Museu Imperial de Petrópolis", "Museu Nacional", "Pinacoteca do Estado de São Paulo"], answerIndex: 2, exp: "O Museu Nacional, no Rio de Janeiro, foi criado por Dom João VI em 1818 e atingido por um incêndio em 2018." },
+        { id: "old-art-2", subject: "Arte", q: "Qual era o papel da Galeria Domus?", options: ["Aplicar concursos acadêmicos conservadores voltados apenas à pintura neoclássica", "Encenar óperas barrocas italianas sem relação com as artes visuais", "Funcionar como arquivo histórico de documentos da família real portuguesa", "Expor, promover e comercializar obras modernistas, fortalecendo o mercado de arte moderna no Brasil"], answerIndex: 3, exp: "A Galeria Domus destacou-se na divulgação e comercialização da arte moderna no Brasil." },
+        { id: "old-art-3", subject: "Arte", q: "Qual Bienal de arte foi criada em 1895?", options: ["Bienal de Veneza", "Bienal Internacional de São Paulo", "Bienal do Mercosul", "Bienal de Havana"], answerIndex: 0, exp: "A Bienal de Veneza foi fundada em 1895." },
+        { id: "old-art-4", subject: "Arte", q: "Qual alternativa mostra a evolução histórica dos espaços de apresentação musical?", options: ["Meios digitais -> arenas e estádios -> salas de concerto -> igrejas e cortes", "Igrejas e cortes -> salas de concerto públicas (séc. XVIII) -> teatros e arenas -> meios digitais", "Teatros contemporâneos -> estúdios de gravação -> cortes -> praças medievais", "Salas de cinema -> salas de concerto -> estádios -> templos religiosos"], answerIndex: 1, exp: "Os espaços musicais evoluíram de ambientes religiosos e cortes para salas de concerto, teatros, arenas e mídias digitais." },
+        { id: "old-art-5", subject: "Arte", q: "Qual musical de 1927, escrito por Oscar Hammerstein II, marcou o musical moderno?", options: ["Eurídice", "Dafne", "Show Boat", "O Guarani"], answerIndex: 2, exp: "'Show Boat' (1927), com libreto e letras de Oscar Hammerstein II, é um marco do musical moderno." },
+        { id: "old-art-6", subject: "Arte", q: "Como se chama o profissional que cria efeitos sonoros para filmes usando objetos e gravações sincronizadas?", options: ["Maestro arranjador", "Curador de exposição", "Libretista de ópera", "Artista de Foley"], answerIndex: 3, exp: "O artista de Foley recria e grava sons sincronizados com a imagem audiovisual." },
+        { id: "old-art-7", subject: "Arte", q: "O que é leitmotiv na obra de Richard Wagner?", options: ["Um tema ou motivo musical recorrente associado a um personagem, ideia ou sentimento", "Uma técnica de pintura ao ar livre criada pelos impressionistas franceses", "Uma regra que proíbe a repetição de qualquer melodia dentro de uma ópera", "O conjunto de ruídos físicos gravados em estúdio para substituir diálogos"], answerIndex: 0, exp: "Leitmotiv é um tema musical recorrente ligado a determinado personagem, emoção ou ideia." },
+        { id: "old-eng-1", subject: "Língua Inglesa", q: "O que significam 'Plumber', 'Carpenter' e 'Architect' em português?", options: ["Construtor, engenheiro e desenvolvedor", "Encanador, carpinteiro e arquiteto", "Carpinteiro, arquiteto e encanador", "Engenheiro, construtor e analista de redes"], answerIndex: 1, exp: "'Plumber' = encanador, 'Carpenter' = carpinteiro e 'Architect' = arquiteto." },
+        { id: "old-eng-2", subject: "Língua Inglesa", q: "Qual alternativa traduz corretamente 'Responsible', 'Curious', 'Adventurous' e 'Relaxed'?", options: ["Relaxado, aventureiro, responsável e curioso", "Curioso, responsável, chocado e chocante", "Responsável, curioso, aventureiro e relaxado", "Aventureiro, relaxado, curioso e responsável"], answerIndex: 2, exp: "'Responsible' = responsável, 'Curious' = curioso, 'Adventurous' = aventureiro e 'Relaxed' = relaxado." },
+        { id: "old-eng-3", subject: "Língua Inglesa", q: "Qual frase respeita a ordem OPINION – SIZE – MATERIAL – NOUN?", options: ["A leather small beautiful bag", "A small leather beautiful bag", "A beautiful leather small bag", "A beautiful small leather bag"], answerIndex: 3, exp: "A ordem correta é opinião ('beautiful'), tamanho ('small'), material ('leather') e substantivo ('bag')." },
+        { id: "old-eng-4", subject: "Língua Inglesa", q: "Complete corretamente: 'The news was _____, so everyone felt _____.'", options: ["shocking / shocked", "shocked / shocking", "shocked / shocked", "shocking / shocking"], answerIndex: 0, exp: "'Shocking' descreve o que causa o choque (a notícia) e 'shocked' descreve o sentimento das pessoas." },
+        { id: "old-eng-5", subject: "Língua Inglesa", q: "O que significam 'Technological advances', 'Social media analyst' e 'App developer'?", options: ["Trabalho manual, construtor civil e engenheiro mecânico", "Avanços tecnológicos, analista de redes sociais e desenvolvedor de aplicativos", "Pensamento divergente, arquiteto e encanador", "Hábitos passados, carpinteiro e jornalista"], answerIndex: 1, exp: "Esses termos referem-se a avanços tecnológicos, analista de redes sociais e desenvolvedor de aplicativos." },
+        { id: "old-eng-6", subject: "Língua Inglesa", q: "O que é Divergent Thinking?", options: ["Seguir sempre uma única regra fixa para chegar a uma só resposta", "Regra gramatical sobre a ordem dos adjetivos antes do substantivo", "Habilidade de usar a criatividade para encontrar múltiplas soluções diferentes para um mesmo problema", "Tempo verbal usado para falar de hábitos antigos que acabaram"], answerIndex: 2, exp: "Divergent Thinking é a capacidade de gerar várias soluções criativas para um mesmo problema." },
+        { id: "old-eng-7", subject: "Língua Inglesa", q: "Qual é a diferença básica de uso entre 'Will' e 'Going to' para o futuro?", options: ["'Will' apenas para planos antigos; 'Going to' apenas para hábitos do passado", "'Going to' exige verbo com -ing; 'Will' exige 'to be' antes do sujeito", "Ambos são usados apenas em frases negativas sobre adaptação", "'Will' para decisões imediatas, promessas e previsões; 'Going to' para planos e intenções previamente definidos"], answerIndex: 3, exp: "'Will' indica decisões no momento da fala, promessas ou previsões; 'going to' expressa planos ou intenções prévias." },
+        { id: "old-eng-8", subject: "Língua Inglesa", q: "O que indica a estrutura 'Used to + verb' em 'I used to drink coffee every morning'?", options: ["Um hábito ou estado frequente no passado que não acontece mais no presente", "Uma ação que está acontecendo exatamente agora no momento da fala", "Um processo atual de adaptação a uma nova rotina", "Uma decisão tomada na hora sobre o dia seguinte"], answerIndex: 0, exp: "'Used to + verbo' expressa hábitos ou estados do passado que não ocorrem mais." },
+        { id: "old-eng-9", subject: "Língua Inglesa", q: "Qual é a diferença entre 'Be used to + verb-ing' e 'Get used to + verb-ing'?", options: ["'Be used to' indica hábito passado; 'Get used to' indica previsão futura", "'Be used to + verb-ing' significa estar acostumado; 'Get used to + verb-ing' significa estar se acostumando/adaptando", "Ambas usam o verbo sem -ing e têm exatamente o mesmo significado", "'Be used to' indica rejeição a mudanças; 'Get used to' indica promessa"], answerIndex: 1, exp: "'Be used to' indica já estar acostumado; 'get used to' indica estar em processo de adaptação." },
+        { id: "old-eng-10", subject: "Língua Inglesa", q: "Complete: 'At first the new job was hard, but now she is _____ early.'", options: ["used to wake up", "going to woke up", "getting used to waking up", "will waking up"], answerIndex: 2, exp: "'Is getting used to waking up' expressa o processo atual de se acostumar a acordar cedo." },
+        { id: "old-qui-1", subject: "Química", q: "1- Os compostos iônicos são formados a partir de ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:", options: ["Alta taxa de inflamabilidade", "Baixa temperatura de ebulição", "Facilidade de separação dos íons que constituem uma estrutura cristalina", "Alta temperatura de fusão"], answerIndex: 3, exp: "Compostos iônicos possuem fortes interações eletrostáticas, resultando em alta temperatura de fusão." },
+        { id: "old-qui-2", subject: "Química", q: "2- Quais são os tipos de ligação presentes no gás hidrogênio (H2) e no cloreto de sódio (NaCl) respectivamente?", options: ["Covalente e iônica", "Covalente e covalente", "Covalente e metálica", "Iônica e covalente"], answerIndex: 0, exp: "H2 apresenta ligação covalente e NaCl apresenta ligação iônica." },
+        { id: "old-qui-3", subject: "Química", q: "3- Anúncio: \"Compramos sucatas em geral: alumínio, cobre, chumbo e latão\". Último item listado no anúncio é uma liga metálica formada pela mistura de:", options: ["Mercúrio, prata e estanho", "Cobre e zinco", "Aço e tungstênio", "Ferro e carbono", "Ouro e cobre"], answerIndex: 1, exp: "O latão é uma liga metálica formada por cobre e zinco." },
+        { id: "old-qui-4", subject: "Química", q: "4- Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os estados a seguir: 1=F2 | 2=Al | 3=CO2 | 4=CH4 | 5=NH3. O mais eficiente para a finalidade pretendida é o:", options: ["4", "3", "2", "5", "1"], answerIndex: 2, exp: "O alumínio (2 = Al) é metal e conduz corrente elétrica." },
+        { id: "old-qui-5", subject: "Química", q: "5- A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetido ao procedimento mencionado?", options: ["Fralda descartável", "Fotografia", "Espelho", "Garrafa PET", "Absorvente"], answerIndex: 3, exp: "A garrafa PET pode ser reciclada." },
+        { id: "old-mat-1", subject: "Matemática", figure: "trapezio", q: "1- Um terreno tem a forma de um trapézio retângulo ABCD, com as dimensões indicadas na figura. Sabendo que cada metro quadrado desse terreno vale R$ 40, o valor total do terreno é:", options: ["R$ 6.400,00", "R$ 16.000,00", "R$ 12.000,00", "R$ 8.000,00", "R$ 4.800,00"], answerIndex: 0, exp: "Área = ((20 + 12) x 10) / 2 = 160 m²; valor = 160 x R$ 40 = R$ 6.400,00." },
+        { id: "old-mat-2", subject: "Matemática", q: "2- Um cubo mágico tradicional tem 6 faces, e cada face é formada por 9 quadradinhos coloridos, totalizando 54 quadradinhos visíveis na superfície externa. Sabendo que cada quadradinho tem 6 cm², a área da superfície externa desse cubo mágico é:", options: ["486 cm²", "324 cm²", "432 cm²", "216 cm²", "108 cm²"], answerIndex: 1, exp: "54 quadradinhos x 6 cm² = 324 cm²." },
+        { id: "old-mat-3", subject: "Matemática", figure: "placa_circulos", q: "3- Uma indústria utiliza placas retangulares de metal, como mostra na figura, na qual toda a região (sombreada) fora do círculo é desperdiçada. Considerando π = 3, a área desperdiçada em cada placa é de:", options: ["18 cm²", "13,5 cm²", "4,5 cm²", "9 cm²", "6,75 cm²"], answerIndex: 2, exp: "Retângulo: 6 x 3 = 18 cm². Dois círculos de raio 1,5 cm (π = 3): 2 x (3 x 1,5²) = 13,5 cm². Desperdício: 18 - 13,5 = 4,5 cm²." }
       ];
 
       // Estado da aplicação
@@ -1566,13 +1628,14 @@
         index: 0,
         answers: {},
         finished: false,
+        showAnswerKey: false,
         uploadedPdfUrl: null,
         uploadedPdfName: "",
         pdfError: "",
         nextRefreshAt: Date.now() + REFRESH_INTERVAL_MS
       };
 
-      // Elementos do DOM
+      // Referências de elementos do DOM
       var quizSelectorEl = document.getElementById("quiz-selector");
       var subjectSectionEl = document.getElementById("subject-filter-section");
       var subjectPillsEl = document.getElementById("subject-pills");
@@ -1585,10 +1648,12 @@
       var progressPctEl = document.getElementById("progress-pct");
       var progressFillEl = document.getElementById("progress-fill");
       var mainStageEl = document.getElementById("main-stage");
+      var btnAnswerKeyEl = document.getElementById("btn-answer-key");
       var btnPdfViewEl = document.getElementById("btn-pdf-view");
       var btnShuffleEl = document.getElementById("btn-shuffle");
       var btnRestartEl = document.getElementById("btn-restart");
 
+      // Embaralhamento Fisher-Yates
       function shuffleArray(arr) {
         var copy = arr.slice();
         for (var i = copy.length - 1; i > 0; i--) {
@@ -1604,25 +1669,28 @@
         return state.mode === "antigo" ? LEGACY_QUESTIONS : CURRENT_QUESTIONS;
       }
 
+      // Garante que answerIndex seja sempre válido e atualizado ao embaralhar alternativas
       function buildQuestionInstance(qObj, shouldShuffleOptions) {
+        var baseAnswerIndex = typeof qObj.answerIndex === "number" ? qObj.answerIndex : 0;
         var indexed = qObj.options.map(function (txt, idx) {
-          return { text: txt, isCorrect: idx === qObj.correct };
+          return { text: txt, isCorrect: idx === baseAnswerIndex };
         });
         var ordered = shouldShuffleOptions ? shuffleArray(indexed) : indexed;
-        var newCorrect = 0;
+        var resolvedAnswerIndex = 0;
         var newOptions = ordered.map(function (item, idx) {
           if (item.isCorrect) {
-            newCorrect = idx;
+            resolvedAnswerIndex = idx;
           }
           return item.text;
         });
+
         return {
           id: qObj.id,
           subject: qObj.subject,
           figure: qObj.figure || null,
           q: qObj.q,
           options: newOptions,
-          correct: newCorrect,
+          answerIndex: resolvedAnswerIndex,
           exp: qObj.exp
         };
       }
@@ -1652,13 +1720,18 @@
           }
           counts[item.subject] += 1;
         });
-        var out = [{ name: "Todas", count: pool.length }];
+        var out = [{ name: "Todas", label: SUBJECT_FILTER_LABELS["Todas"], count: pool.length }];
         order.forEach(function (subj) {
-          out.push({ name: subj, count: counts[subj] });
+          out.push({
+            name: subj,
+            label: SUBJECT_FILTER_LABELS[subj] || subj,
+            count: counts[subj]
+          });
         });
         return out;
       }
 
+      // Constrói diagramas geométricos SVG via DOM seguro (createElementNS)
       function createSvgFigure(type) {
         var svgNS = "http://www.w3.org/2000/svg";
         var svg = document.createElementNS(svgNS, "svg");
@@ -1788,7 +1861,7 @@
           var chosen = state.answers[qObj.id];
           if (typeof chosen === "number") {
             answered += 1;
-            if (chosen === qObj.correct) {
+            if (chosen === qObj.answerIndex) {
               correct += 1;
             }
           }
@@ -1803,9 +1876,9 @@
           state.finished = false;
           if (prevMode !== newMode) {
             state.answers = {};
-            prepareList(newMode === "atual", newMode === "atual");
+            prepareList(false, true);
           } else if (!state.list.length) {
-            prepareList(newMode === "atual", newMode === "atual");
+            prepareList(false, true);
           }
         }
         renderAll();
@@ -1816,7 +1889,7 @@
           state.mode = "atual";
         }
         state.subject = subjName;
-        prepareList(state.mode === "atual", state.mode === "atual");
+        prepareList(false, true);
         renderAll();
       }
 
@@ -1836,17 +1909,17 @@
           {
             id: "atual",
             title: "Quiz Atual — Detalhado (53)",
-            desc: "Alternativas analíticas e complexas nas 7 disciplinas (Geografia, História, Português, Arte, Inglês, Química e Matemática)"
+            desc: "Alternativas elaboradas e analíticas nas 7 disciplinas com gabarito distribuído entre A, B, C, D e E"
           },
           {
             id: "antigo",
             title: "Quiz Antigo — Original (53)",
-            desc: "Versão original do quiz com as perguntas, alternativas e sequência clássicas"
+            desc: "Alternativas diretas e concisas mantendo os 53 enunciados originais e gabarito variado"
           },
           {
             id: "pdf",
             title: "Resumo em PDF (1 Página)",
-            desc: "Síntese compacta e detalhada das 5 primeiras matérias + impressão/PDF + abrir PDF local"
+            desc: "Síntese de uma página das 5 primeiras matérias + imprimir/salvar PDF + abrir PDF local"
           }
         ];
 
@@ -1880,7 +1953,7 @@
           var pill = document.createElement("button");
           pill.type = "button";
           pill.className = "pill" + (state.subject === s.name ? " active" : "");
-          pill.textContent = s.name + " (" + s.count + ")";
+          pill.textContent = s.label + " (" + s.count + ")";
           pill.addEventListener("click", function () {
             handleSelectSubject(s.name);
           });
@@ -1904,7 +1977,7 @@
 
           var chosen = state.answers[qObj.id];
           if (typeof chosen === "number") {
-            if (chosen === qObj.correct) {
+            if (chosen === qObj.answerIndex) {
               dot.classList.add("correct");
             } else {
               dot.classList.add("wrong");
@@ -1931,8 +2004,9 @@
         var total = stats.total;
         var currentNum = total > 0 ? state.index + 1 : 0;
         var pct = total > 0 ? Math.round((stats.answered / total) * 100) : 0;
+        var subjLabel = SUBJECT_FILTER_LABELS[state.subject] || state.subject;
 
-        progressLabelEl.textContent = "Questão " + currentNum + " de " + total + " (" + state.subject + ")";
+        progressLabelEl.textContent = "Questão " + currentNum + " de " + total + " (" + subjLabel + ")";
         progressPctEl.textContent = pct + "% respondido (" + stats.correct + " acertos)";
         progressFillEl.style.width = pct + "%";
       }
@@ -1960,7 +2034,7 @@
 
         var badge = document.createElement("span");
         badge.className = "subject-badge";
-        badge.textContent = currentQ.subject;
+        badge.textContent = SUBJECT_FILTER_LABELS[currentQ.subject] || currentQ.subject;
 
         var counter = document.createElement("span");
         counter.className = "q-counter";
@@ -1992,7 +2066,7 @@
           btn.disabled = isAnswered;
 
           if (isAnswered) {
-            if (idx === currentQ.correct) {
+            if (idx === currentQ.answerIndex) {
               btn.classList.add("correct-ans");
             } else if (idx === chosen) {
               btn.classList.add("wrong-ans");
@@ -2019,15 +2093,15 @@
         card.appendChild(optList);
 
         if (isAnswered) {
-          var isRight = chosen === currentQ.correct;
+          var isRight = chosen === currentQ.answerIndex;
           var fb = document.createElement("div");
           fb.className = "feedback-box " + (isRight ? "ok" : "err");
 
           var fbTitle = document.createElement("span");
           fbTitle.className = "feedback-title";
           fbTitle.textContent = isRight
-            ? "Resposta correta! Alternativa " + LETTERS[currentQ.correct]
-            : "Resposta incorreta. Alternativa correta: " + LETTERS[currentQ.correct];
+            ? "Resposta correta! Alternativa " + LETTERS[currentQ.answerIndex]
+            : "Resposta incorreta. Alternativa correta: " + LETTERS[currentQ.answerIndex];
 
           var fbExp = document.createElement("p");
           fbExp.textContent = currentQ.exp;
@@ -2059,6 +2133,16 @@
           }
         });
 
+        var keyBtn = document.createElement("button");
+        keyBtn.type = "button";
+        keyBtn.className = "btn btn-accent";
+        keyBtn.textContent = "Ver Gabarito Comentado";
+        keyBtn.addEventListener("click", function () {
+          state.showAnswerKey = true;
+          state.finished = true;
+          renderAll();
+        });
+
         var nextBtn = document.createElement("button");
         nextBtn.type = "button";
         nextBtn.className = "btn btn-primary";
@@ -2074,6 +2158,7 @@
         });
 
         navBtns.appendChild(prevBtn);
+        navBtns.appendChild(keyBtn);
         navBtns.appendChild(nextBtn);
         footer.appendChild(hint);
         footer.appendChild(navBtns);
@@ -2086,6 +2171,7 @@
         mainStageEl.innerHTML = "";
         var stats = computeStats();
         var pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+        var subjLabel = SUBJECT_FILTER_LABELS[state.subject] || state.subject;
 
         var card = document.createElement("div");
         card.className = "summary-card";
@@ -2094,7 +2180,7 @@
         header.className = "summary-header";
 
         var title = document.createElement("h2");
-        title.textContent = "Resultado — " + (state.mode === "antigo" ? "Quiz Antigo" : "Quiz Atual") + " (" + state.subject + ")";
+        title.textContent = "Resultado — " + (state.mode === "antigo" ? "Quiz Antigo — Original" : "Quiz Atual — Detalhado") + " (" + subjLabel + ")";
 
         var big = document.createElement("div");
         big.className = "summary-score-big";
@@ -2115,7 +2201,7 @@
             bySubj[qObj.subject] = { total: 0, correct: 0 };
           }
           bySubj[qObj.subject].total += 1;
-          if (state.answers[qObj.id] === qObj.correct) {
+          if (state.answers[qObj.id] === qObj.answerIndex) {
             bySubj[qObj.subject].correct += 1;
           }
         });
@@ -2129,7 +2215,7 @@
 
           var sName = document.createElement("div");
           sName.className = "summary-stat-subj";
-          sName.textContent = subj;
+          sName.textContent = SUBJECT_FILTER_LABELS[subj] || subj;
 
           var sVal = document.createElement("div");
           sVal.className = "summary-stat-val";
@@ -2151,8 +2237,18 @@
         reviewBtn.className = "btn";
         reviewBtn.textContent = "Revisar Questões";
         reviewBtn.addEventListener("click", function () {
+          state.showAnswerKey = false;
           state.finished = false;
           state.index = 0;
+          renderAll();
+        });
+
+        var toggleKeyBtn = document.createElement("button");
+        toggleKeyBtn.type = "button";
+        toggleKeyBtn.className = "btn btn-accent";
+        toggleKeyBtn.textContent = state.showAnswerKey ? "Ocultar Gabarito Comentado" : "Exibir Gabarito Comentado";
+        toggleKeyBtn.addEventListener("click", function () {
+          state.showAnswerKey = !state.showAnswerKey;
           renderAll();
         });
 
@@ -2161,15 +2257,59 @@
         retryBtn.className = "btn btn-primary";
         retryBtn.textContent = "Refazer Simulado";
         retryBtn.addEventListener("click", function () {
+          state.showAnswerKey = false;
           state.answers = {};
-          prepareList(state.mode === "atual", state.mode === "atual");
+          prepareList(false, true);
           resetCycleDeadline();
           renderAll();
         });
 
         actions.appendChild(reviewBtn);
+        actions.appendChild(toggleKeyBtn);
         actions.appendChild(retryBtn);
         card.appendChild(actions);
+
+        if (state.showAnswerKey) {
+          var keySection = document.createElement("div");
+          keySection.className = "answer-key-list";
+
+          var keyTitle = document.createElement("h3");
+          keyTitle.className = "q-text";
+          keyTitle.style.marginBottom = "4px";
+          keyTitle.textContent = "Gabarito Comentado (" + state.list.length + " questões)";
+          keySection.appendChild(keyTitle);
+
+          state.list.forEach(function (qObj, idx) {
+            var item = document.createElement("div");
+            item.className = "answer-key-item";
+
+            var head = document.createElement("div");
+            head.className = "answer-key-head";
+            head.textContent = "Questão " + (idx + 1) + " • " + (SUBJECT_FILTER_LABELS[qObj.subject] || qObj.subject);
+
+            var qLine = document.createElement("p");
+            qLine.className = "answer-key-q";
+            qLine.textContent = qObj.q;
+
+            var rightLetter = LETTERS[qObj.answerIndex] || "A";
+            var rightText = qObj.options[qObj.answerIndex] || "";
+            var ansLine = document.createElement("p");
+            ansLine.className = "answer-key-ans";
+            ansLine.textContent = "Gabarito: " + rightLetter + ") " + rightText;
+
+            var expLine = document.createElement("p");
+            expLine.className = "answer-key-exp";
+            expLine.textContent = qObj.exp;
+
+            item.appendChild(head);
+            item.appendChild(qLine);
+            item.appendChild(ansLine);
+            item.appendChild(expLine);
+            keySection.appendChild(item);
+          });
+
+          card.appendChild(keySection);
+        }
 
         mainStageEl.appendChild(card);
       }
@@ -2313,8 +2453,8 @@
           {
             heading: "1. Geografia — Continente Africano (5 Regiões Geográficas)",
             items: [
-              "Relevo e Meio Físico: Origem ligada ao Gondwana; Grande Vale do Rift na África Oriental (falhas tectônicas, vulcanismo e sismos); África Austral (Namíbia e Botsuana: deserto do Kalahari e montes Drakensberg); Sahel e Chifre da África (secas severas e risco de desertificação).",
-              "Recursos e Neocolonialismo: População jovem e alto crescimento demográfico; maiores produtores de petróleo: Nigéria e Angola; extração mineral e neocolonialismo econômico com remessa de lucros ao exterior.",
+              "Meio Físico e Relevo: Origem ligada ao Gondwana; Grande Vale do Rift na África Oriental (falhas tectônicas, vulcanismo e sismos); África Austral (Namíbia e Botsuana: deserto do Kalahari e montes Drakensberg); Sahel e Chifre da África (secas severas e risco de desertificação).",
+              "Recursos e Neocolonialismo: População jovem e elevado crescimento demográfico; maiores produtores de petróleo: Nigéria e Angola; extração mineral e neocolonialismo econômico com remessa de lucros ao exterior.",
               "Geopolítica e Movimentos: Fronteiras artificiais da Conferência de Berlim; luta contra o Apartheid na África do Sul (Nelson Mandela); Pan-Africanismo (união e autonomia); Primavera Árabe (iniciada em 2010, com queda de governantes como na Tunísia)."
             ]
           },
@@ -2414,11 +2554,21 @@
       }
 
       function triggerAutoRefreshCycle() {
+        state.showAnswerKey = false;
         state.answers = {};
         prepareList(true, true);
         resetCycleDeadline();
         renderAll();
       }
+
+      btnAnswerKeyEl.addEventListener("click", function () {
+        if (state.mode === "pdf") {
+          state.mode = "atual";
+        }
+        state.showAnswerKey = true;
+        state.finished = true;
+        renderAll();
+      });
 
       btnPdfViewEl.addEventListener("click", function () {
         handleSwitchMode("pdf");
@@ -2428,6 +2578,7 @@
         if (state.mode === "pdf") {
           state.mode = "atual";
         }
+        state.showAnswerKey = false;
         state.answers = {};
         prepareList(true, true);
         resetCycleDeadline();
@@ -2438,8 +2589,9 @@
         if (state.mode === "pdf") {
           state.mode = "atual";
         }
+        state.showAnswerKey = false;
         state.answers = {};
-        prepareList(false, false);
+        prepareList(false, true);
         resetCycleDeadline();
         renderAll();
       });
@@ -2478,8 +2630,8 @@
         }
       });
 
-      // Inicialização imediata com todas as 53 questões de Conhecimentos Gerais
-      prepareList(true, true);
+      // Inicialização com as 53 questões e gabarito distribuído entre A, B, C, D e E
+      prepareList(false, true);
       resetCycleDeadline();
       renderAll();
     })();
