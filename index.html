@@ -3,41 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Quizzes Interativos — 53 Questões</title>
+  <title>Portal de Quizzes Interativos — Conhecimentos Gerais (53 Questões)</title>
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --text-main: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
       --border: #e2e8f0;
-
-      --accent: #d94832;
-      --accent-hover: #b93622;
-      --accent-soft: #fef2f0;
-      --accent-border: #fecaca;
-
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
       --blue-border: #bfdbfe;
-
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --success-border: #6ee7b7;
-      --success-text: #064e3b;
-
-      --danger: #e11d48;
-      --danger-bg: #fff1f2;
-      --danger-border: #fda4af;
-      --danger-text: #881337;
-
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -47,59 +43,69 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
-      padding: 18px 14px 48px;
+      padding-bottom: 40px;
     }
 
     .container {
-      max-width: 880px;
+      width: 100%;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 0 16px;
     }
 
     /* Cabeçalho */
-    .header-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
     }
 
-    .top-bar-accent {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #d94832 0%, #f97316 50%, #1d4ed8 100%);
-    }
-
-    .header-top {
+    .topbar-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-top: 4px;
     }
 
-    .title-group h1 {
-      font-size: 1.22rem;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--text-main);
+      letter-spacing: -0.01em;
     }
 
-    .title-group p {
-      font-size: 0.85rem;
+    .brand-subtitle {
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
     .top-actions {
@@ -110,18 +116,18 @@
     }
 
     .score-box {
-      background: var(--bg-subtle);
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 6px 14px;
+      padding: 6px 12px;
       text-align: right;
     }
 
     .score-box-label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-light);
       text-transform: uppercase;
     }
 
@@ -131,24 +137,50 @@
       color: var(--text-main);
     }
 
+    .cycle-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      text-align: right;
+    }
+
+    .cycle-box-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .cycle-box-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Botões Gerais */
     .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 10px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
     }
 
     .btn:disabled {
@@ -156,162 +188,138 @@
       cursor: not-allowed;
     }
 
-    .btn-soft {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
-    .btn-soft:hover:not(:disabled) {
-      background: #fee2e2;
-    }
-
-    .btn-neutral {
-      background: #f1f5f9;
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-
-    .btn-neutral:hover:not(:disabled) {
-      background: #e2e8f0;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      border-color: #cbd5e1;
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
     .btn-blue {
       background: var(--blue-soft);
-      color: var(--blue);
       border-color: var(--blue-border);
+      color: var(--blue);
     }
 
     .btn-blue:hover:not(:disabled) {
       background: #dbeafe;
+      border-color: #93c5fd;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 12px 22px;
-      font-size: 0.94rem;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    /* Seções do Cabeçalho */
-    .block-section {
-      margin-top: 15px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .block-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-    }
-
-    .quiz-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    /* Seletor de Modo / Quiz */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .quiz-tab-btn {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
+    .mode-tab {
+      flex: 1 1 240px;
+      background: var(--surface);
       border: 2px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-family: inherit;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
     }
 
-    .quiz-tab-btn:hover {
-      border-color: var(--accent);
-      background: #fff8f7;
+    .mode-tab:hover {
+      border-color: #93c5fd;
     }
 
-    .quiz-tab-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+    .mode-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .quiz-tab-title {
+    .mode-tab-title {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
-      margin-bottom: 2px;
+      color: var(--text-main);
     }
 
-    .quiz-tab-desc {
+    .mode-tab-desc {
       display: block;
       font-size: 0.78rem;
       color: var(--text-muted);
-      line-height: 1.35;
+      margin-top: 2px;
     }
 
-    .subject-pills {
+    /* Painéis de Filtro e Navegação */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .pills-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .subject-pill-btn {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-secondary);
-      font-family: inherit;
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .subject-pill-btn:hover {
-      border-color: var(--blue);
-      color: var(--blue);
+    .pill:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
     }
 
-    .subject-pill-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
     }
 
-    /* Grade de Navegação Rápida */
-    .quick-nav-grid {
+    /* Navegação rápida numerada */
+    .quick-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      max-height: 112px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
-    .nav-num-btn {
+    .q-dot {
       width: 32px;
       height: 32px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-secondary);
-      font-family: inherit;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -321,51 +329,43 @@
       transition: all 0.12s ease;
     }
 
-    .nav-num-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .q-dot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .nav-num-btn.is-correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success-text);
-    }
-
-    .nav-num-btn.is-wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger-text);
-    }
-
-    .nav-num-btn.is-current {
-      box-shadow: 0 0 0 2.5px rgba(217, 72, 50, 0.35);
-      border-color: var(--accent);
+    .q-dot.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
       font-weight: 800;
     }
 
-    .nav-num-btn.is-current:not(.is-correct):not(.is-wrong) {
-      background: var(--accent);
-      color: #ffffff;
+    .q-dot.correct {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .q-dot.wrong {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
     }
 
     /* Barra de Progresso */
-    .progress-wrap {
-      margin-bottom: 14px;
-    }
-
-    .progress-info {
+    .progress-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      align-items: center;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -374,20 +374,21 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #d94832 0%, #f97316 100%);
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
-    /* Card Principal */
-    .main-card {
-      background: var(--bg-card);
+    /* Cartão da Questão */
+    .question-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px 22px;
+      padding: 22px;
       box-shadow: var(--shadow-md);
     }
 
-    .q-header {
+    .q-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -396,219 +397,159 @@
       margin-bottom: 14px;
     }
 
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge-quiz {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .badge-subject {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid var(--blue-border);
-    }
-
-    .badge-counter {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
-    .q-title {
-      font-size: 1.1rem;
+    .q-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .q-text {
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 16px;
-      line-height: 1.52;
+      line-height: 1.5;
     }
 
-    .q-figure-box {
-      margin: 0 auto 20px;
-      padding: 14px;
-      background: var(--bg-subtle);
+    .figure-box {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: center;
       align-items: center;
-      max-width: 440px;
     }
 
-    .q-figure-box svg {
+    .figure-box svg {
       width: 100%;
+      max-width: 380px;
       height: auto;
-      max-height: 210px;
       display: block;
     }
 
-    /* Alternativas */
-    .options-col {
+    .options-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
-    .opt-btn {
+    .option-btn {
+      appearance: none;
       width: 100%;
       text-align: left;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
       display: flex;
       align-items: flex-start;
-      gap: 13px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 2px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.95rem;
-      line-height: 1.48;
+      gap: 12px;
       cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
+      transition: all 0.15s ease;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.45;
     }
 
-    .opt-btn:not(:disabled):hover {
-      border-color: var(--accent);
-      background: #fff8f7;
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
     }
 
-    .opt-btn:disabled {
+    .option-btn:disabled {
       cursor: default;
     }
 
-    .opt-letter {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      background: #f1f5f9;
-      color: var(--text-secondary);
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
       font-weight: 800;
-      font-size: 0.86rem;
-      display: flex;
+      font-size: 0.82rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .opt-btn:not(:disabled):hover .opt-letter {
-      background: var(--accent);
+    .option-btn.correct-ans {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #14532d;
+    }
+
+    .option-btn.correct-ans .option-letter {
+      background: var(--green);
+      border-color: var(--green);
       color: #ffffff;
     }
 
-    .opt-text {
-      flex: 1;
-      padding-top: 2px;
-      font-weight: 500;
+    .option-btn.wrong-ans {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #7f1d1d;
     }
 
-    .opt-mark {
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .opt-btn.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: var(--success-text);
-    }
-
-    .opt-btn.correct .opt-letter {
-      background: var(--success);
+    .option-btn.wrong-ans .option-letter {
+      background: var(--red);
+      border-color: var(--red);
       color: #ffffff;
     }
 
-    .opt-btn.wrong {
-      border-color: var(--danger);
-      background: var(--danger-bg);
-      color: var(--danger-text);
+    .option-btn.dimmed {
+      opacity: 0.65;
     }
 
-    .opt-btn.wrong .opt-letter {
-      background: var(--danger);
-      color: #ffffff;
-    }
-
-    .opt-btn.muted {
-      background: #f8fafc;
-      border-color: #e2e8f0;
-      color: #64748b;
-      opacity: 0.8;
-    }
-
-    /* Explicação */
-    .exp-box {
-      margin-top: 20px;
-      padding: 16px 18px;
+    /* Gabarito comentado */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
       border-radius: var(--radius-md);
-      border: 1px solid transparent;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-alt);
+      font-size: 0.9rem;
     }
 
-    .exp-box.correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
+    .feedback-box.ok {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+      color: #14532d;
     }
 
-    .exp-box.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
+    .feedback-box.err {
+      background: var(--red-soft);
+      border-left-color: var(--red);
+      color: #7f1d1d;
     }
 
-    .exp-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+    .feedback-title {
       font-weight: 800;
-      font-size: 0.96rem;
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .exp-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      color: #ffffff;
-    }
-
-    .exp-box.correct .exp-tag {
-      background: var(--success);
-    }
-
-    .exp-box.wrong .exp-tag {
-      background: var(--danger);
-    }
-
-    .exp-body {
-      font-size: 0.92rem;
-      line-height: 1.52;
-    }
-
-    /* Rodapé do Card */
-    .card-nav {
-      margin-top: 24px;
+    .card-footer {
+      margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -618,186 +559,75 @@
       gap: 10px;
     }
 
-    .hint-msg {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
     .kbd-hint {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--text-light);
     }
 
-    kbd {
-      display: inline-block;
-      padding: 2px 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 5px;
+    .nav-btns {
+      display: flex;
+      gap: 8px;
     }
 
-    /* Tela Final */
-    .summary-top {
-      text-align: center;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .summary-pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      margin-bottom: 10px;
-    }
-
-    .summary-heading {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .summary-sub {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .stats-row {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      background: var(--bg-subtle);
+    /* Tela de Resultado Final */
+    .summary-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 28px;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
     }
 
-    .stat-cell span {
-      display: block;
+    .summary-score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 6px 0;
     }
 
-    .stat-lbl {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .stat-val {
-      font-size: 1.55rem;
-      font-weight: 800;
-    }
-
-    .c-green { color: var(--success); }
-    .c-red { color: var(--danger); }
-    .c-dark { color: var(--text-main); }
-
-    .summary-btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .sub-heading {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 22px 0 12px;
-    }
-
-    .subj-breakdown-grid {
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
+      margin-bottom: 20px;
     }
 
-    .subj-card {
-      background: var(--bg-subtle);
+    .summary-stat {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
     }
 
-    .review-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .rev-card {
-      padding: 15px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-    }
-
-    .rev-card.ok {
-      background: #f6fef9;
-      border-color: #bbf7d0;
-    }
-
-    .rev-card.err {
-      background: #fff8f9;
-      border-color: #fecdd3;
-    }
-
-    .rev-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .rev-status {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      color: #ffffff;
-    }
-
-    .rev-card.ok .rev-status { background: var(--success); }
-    .rev-card.err .rev-status { background: var(--danger); }
-
-    .rev-question {
+    .summary-stat-subj {
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .rev-ans {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .rev-exp {
-      font-size: 0.84rem;
       color: var(--text-muted);
-      padding-top: 6px;
-      border-top: 1px dashed rgba(100, 116, 139, 0.25);
     }
 
-    /* Visualizador Integrado de Resumo em PDF */
+    .summary-stat-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Leitor de Resumo em PDF Integrado */
+    .pdf-viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
     .pdf-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -805,45 +635,16 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
-    }
-
-    .pdf-toolbar-title h2 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .pdf-toolbar-title p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .pdf-toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pdf-file-label {
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .pdf-hidden-input {
-      display: none;
     }
 
     .pdf-sheet {
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 22px 24px;
+      padding: 24px 28px;
       box-shadow: var(--shadow-sm);
-      color: #1e293b;
     }
 
     .pdf-sheet-header {
@@ -852,260 +653,158 @@
       margin-bottom: 14px;
     }
 
-    .pdf-sheet-kicker {
-      font-size: 0.72rem;
+    .pdf-kicker {
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 3px;
+      color: #b91c1c;
     }
 
-    .pdf-sheet-title {
-      font-size: 1.32rem;
+    .pdf-title {
+      font-size: 1.35rem;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.25;
+      margin-top: 2px;
     }
 
-    .pdf-sheet-sub {
+    .pdf-subtitle {
       font-size: 0.86rem;
       color: #475569;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .pdf-section-title {
       font-size: 0.98rem;
       font-weight: 800;
       color: #1e3a8a;
-      border-left: 3.5px solid var(--accent);
-      padding-left: 9px;
-      margin: 12px 0 6px;
-      line-height: 1.25;
+      border-left: 4px solid #b91c1c;
+      padding-left: 8px;
+      margin: 16px 0 6px 0;
     }
 
     .pdf-list {
-      margin: 0;
       padding-left: 18px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      line-height: 1.48;
     }
 
     .pdf-list li {
-      font-size: 0.88rem;
-      line-height: 1.42;
-      color: #1e293b;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .pdf-sheet-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .local-pdf-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .local-pdf-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .local-pdf-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .local-pdf-frame {
+    .pdf-embed {
       width: 100%;
-      height: 540px;
-      border: 1px solid var(--border);
+      height: 640px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      background: #f8fafc;
-    }
-
-    .pdf-error-msg {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-top: 10px;
     }
 
     @media print {
       body {
-        background: #ffffff !important;
-        padding: 0 !important;
+        background: #ffffff;
+        padding: 0;
       }
-
-      .container {
-        max-width: 100% !important;
-      }
-
-      .header-card,
-      .progress-wrap,
-      .kbd-hint,
-      .pdf-toolbar,
-      .local-pdf-box {
+      header.topbar,
+      #quiz-selector,
+      #subject-filter-section,
+      #quick-nav-section,
+      #progress-section,
+      .pdf-toolbar {
         display: none !important;
       }
-
-      .main-card {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
+      .container {
+        max-width: 100%;
+        padding: 0;
       }
-
+      .pdf-viewer-card,
       .pdf-sheet {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
+        border: none;
+        box-shadow: none;
+        padding: 0;
       }
     }
 
-    @media (max-width: 720px) {
-      .quiz-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .question-card,
+      .pdf-viewer-card,
+      .summary-card {
+        padding: 16px;
       }
-
       .pdf-sheet {
-        padding: 16px 14px;
+        padding: 16px;
       }
-
-      .local-pdf-frame {
-        height: 400px;
+      .q-text {
+        font-size: 0.98rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header-card">
-      <div class="top-bar-accent"></div>
-      <div class="header-top">
-        <div class="title-group">
-          <h1>Portal de Quizzes Interativos</h1>
-          <p>53 questões divididas por disciplina com feedback imediato e gabarito comentado</p>
-        </div>
-        <div class="top-actions">
-          <div class="score-box">
-            <span class="score-box-label">Acertos / Respondidas</span>
-            <span id="score-display" class="score-box-val">0 / 0</span>
-          </div>
-          <button type="button" id="btn-pdf-view" class="btn btn-blue">Resumo em PDF</button>
-          <button type="button" id="btn-shuffle" class="btn btn-soft">Embaralhar</button>
-          <button type="button" id="btn-restart" class="btn btn-neutral">Reiniciar</button>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-badge">QZ</div>
+        <div>
+          <h1 class="brand-title">Portal de Quizzes Interativos</h1>
+          <p class="brand-subtitle">Simulado Geral de Revisão • 53 Questões Comentadas</p>
         </div>
       </div>
 
-      <div class="block-section">
-        <span class="block-label">1. Selecione o Questionário ou Resumo</span>
-        <div id="quiz-selector" class="quiz-grid"></div>
+      <div class="top-actions">
+        <div class="cycle-box" title="As questões são renovadas e reembaralhadas automaticamente a cada 30 minutos">
+          <span class="cycle-box-label">Atualização (30 min)</span>
+          <span id="cycle-timer" class="cycle-box-val">30:00</span>
+        </div>
+        <div class="score-box">
+          <span class="score-box-label">Acertos / Respondidas</span>
+          <span id="score-display" class="score-box-val">0 / 0</span>
+        </div>
+        <button type="button" id="btn-pdf-view" class="btn btn-blue">Resumo em PDF</button>
+        <button type="button" id="btn-shuffle" class="btn">Embaralhar</button>
+        <button type="button" id="btn-restart" class="btn btn-primary">Reiniciar</button>
       </div>
+    </div>
+  </header>
 
-      <div id="subject-filter-section" class="block-section">
-        <span class="block-label">2. Filtrar por Disciplina</span>
-        <div id="subject-pills" class="subject-pills"></div>
-      </div>
+  <main class="container">
+    <!-- Seletor Principal -->
+    <section id="quiz-selector" class="mode-bar" aria-label="Modo de estudo"></section>
 
-      <div id="quick-nav-section" class="block-section">
-        <span class="block-label">3. Navegação Rápida entre Questões</span>
-        <div id="quick-nav" class="quick-nav-grid"></div>
-      </div>
-    </header>
+    <!-- Filtro por Disciplina -->
+    <section id="subject-filter-section" class="panel">
+      <span class="panel-label">Filtrar por Disciplina</span>
+      <div id="subject-pills" class="pills-row"></div>
+    </section>
 
-    <section id="progress-section" class="progress-wrap">
-      <div class="progress-info">
+    <!-- Navegação Rápida por Questão -->
+    <section id="quick-nav-section" class="panel">
+      <span class="panel-label">Navegação Rápida das Questões</span>
+      <div id="quick-nav" class="quick-nav"></div>
+    </section>
+
+    <!-- Barra de Progresso -->
+    <section id="progress-section" class="panel">
+      <div class="progress-header">
         <span id="progress-label">Questão 1 de 53</span>
-        <span id="progress-percent">0% concluído</span>
+        <span id="progress-pct">0% respondido</span>
       </div>
       <div class="progress-track">
-        <div id="progress-bar" class="progress-fill"></div>
+        <div id="progress-fill" class="progress-fill"></div>
       </div>
     </section>
 
-    <main id="main-card" class="main-card"></main>
-
-    <p id="keyboard-tip" class="kbd-hint">
-      Atalhos de teclado: pressione <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd>, <kbd>D</kbd> (ou <kbd>E</kbd>) para responder e <kbd>Enter</kbd> para avançar.
-    </p>
-  </div>
+    <!-- Área Dinâmica Principal (Questão, Resultado Final ou Resumo em PDF) -->
+    <section id="main-stage" aria-live="polite"></section>
+  </main>
 
   <script>
     (function () {
+      "use strict";
+
       var LETTERS = ["A", "B", "C", "D", "E"];
-
-      var QUIZ_CONFIGS = [
-        {
-          id: "gerais",
-          title: "Conhecimentos Gerais (53)",
-          desc: "Geografia (10), História (8), Língua Portuguesa (10), Arte (7), Língua Inglesa (10), Química (5) e Matemática (3)"
-        },
-        {
-          id: "pdf_resumo",
-          title: "Resumo em PDF (5 Primeiras Matérias)",
-          desc: "Leitura integrada de 1 página (Geografia, História, Língua Portuguesa, Arte e Língua Inglesa), impressão/PDF e abertura de PDF local"
-        }
-      ];
-
-      var SUMMARY_SECTIONS = [
-        {
-          title: "1. Geografia — Continente Africano (5 Regiões Geográficas)",
-          items: [
-            { strong: "Relevo e Meio Físico:", text: "Origem ligada ao supercontinente Gondwana; Grande Vale do Rift (falha tectônica divergente na África Oriental com vulcanismo e sismos); África Austral (Namíbia/Botsuana: deserto do Kalahari e montes Drakensberg); Sahel e Chifre da África (secas severas, erosão e desertificação agravadas pela agropecuária sem manejo)." },
-            { strong: "Recursos e Neocolonialismo:", text: "População jovem e alto crescimento demográfico; maiores produtores de petróleo: Nigéria e Angola; extração de diamantes, ouro, platina e cobalto controlada por corporações estrangeiras que remetem lucros ao exterior (neocolonialismo econômico)." },
-            { strong: "Geopolítica e Movimentos:", text: "Fronteiras artificiais da Conferência de Berlim; luta contra o Apartheid na África do Sul (segregação em educação, trabalho, moradia e voto combatida por Nelson Mandela); Pan-Africanismo (união política/cultural e autonomia); Primavera Árabe (iniciada em 2010 no Norte da África/Oriente Médio, derrubando governantes como na Tunísia)." }
-          ]
-        },
-        {
-          title: "2. História — Imperialismo e Expansão dos EUA (Século XIX)",
-          items: [
-            { strong: "Imperialismo na Europa, África e Ásia:", text: "Zollverein (1834: união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos); modernização seletiva de infraestrutura colonial (ferrovias, portos e telégrafos voltados ao escoamento de matérias-primas); resistência anticolonial na África contra expropriação e impostos; Revolta dos Boxers na China (1899–1901: movimento nacionalista anti-imperialista contra a ingerência estrangeira)." },
-            { strong: "Doutrina Monroe e Destino Manifesto:", text: "Doutrina Monroe (1823) e lema “América para os americanos” (oposição formal à recolonização europeia para consolidar a hegemonia política e econômica dos EUA nas Américas); Destino Manifesto (crença religiosa/nacionalista de “missão divina” que legitimou a Marcha para o Oeste até o Pacífico)." },
-            { strong: "Pós-Guerra de Secessão:", text: "Criação de grupos supremacistas brancos como a Ku Klux Klan e das leis Jim Crow, impondo segregação racial e restringindo direitos civis e o voto da população negra." }
-          ]
-        },
-        {
-          title: "3. Língua Portuguesa — Leitura, Coesão e Sintaxe",
-          items: [
-            { strong: "Interpretação e Gêneros:", text: "Identificação do tema central pela relação lógica entre ideias (sem generalizações indevidas); metáforas e polissemia (efeitos de sentido que dão visibilidade a minorias e obras marginalizadas pelo cânone); análise crítica de propósitos comunicativos em reportagens e tirinhas." },
-            { strong: "Coesão, Orações Subordinadas e Ortografia:", text: "Coesão referencial por pronomes e expressões de retomada (evita repetições e ambiguidades); orações subordinadas adverbiais (condicionais com se, temporais com quando, finais, causais e consecutivas) e adjetivas (qualificam nomes); uso de por quê (separado e com acento) no final de frases interrogativas." },
-            { strong: "Regência e Fichamento:", text: "Dependência entre termo regente e termo regido — na regência nominal, substantivos abstratos e adjetivos exigem preposição; na verbal, diferentes valências exigem ou dispensam preposição. Fichamentos organizam dados em tópicos com concisão e fidelidade factual ao texto-base." }
-          ]
-        },
-        {
-          title: "4. Arte — Espaços Culturais, Música e Audiovisual",
-          items: [
-            { strong: "Instituições e Exposições:", text: "Museu Nacional (criado por Dom João VI em 1818 como Museu Real; sofreu incêndio em 2018); Galeria Domus (pioneira em São Paulo a partir de 1947 na difusão e comercialização do modernismo brasileiro); Bienal de Veneza (criada em 1895, referência internacional na arte moderna e contemporânea)." },
-            { strong: "Espaços Musicais e Musical Moderno:", text: "Evolução das apresentações de igrejas e cortes palacianas para salas de concerto públicas (séc. XVIII), teatros, arenas e meios digitais; Show Boat (1927), de Oscar Hammerstein II e Jerome Kern, integrou drama sério, canções e dança, fundando o musical moderno." },
-            { strong: "Efeitos Sonoros e Ópera:", text: "Leitmotiv (“motivo condutor” de Richard Wagner: tema musical recorrente ligado a personagem, ideia ou sentimento); artista de Foley (cria e grava ruídos cotidianos em estúdio com objetos físicos sincronizados à imagem)." }
-          ]
-        },
-        {
-          title: "5. Língua Inglesa — Vocabulário e Estruturas Gramaticais",
-          items: [
-            { strong: "Vocabulário e Pensamento Divergente:", text: "Profissões: Builder (construtor), Plumber (encanador), Engineer (engenheiro), Architect (arquiteto), Carpenter (carpinteiro). Personalidade: Responsible (responsável), Curious (curioso), Adventurous (aventureiro), Relaxed (relaxado). Trabalho/Tech: Job (trabalho), Technological advances (avanços tecnológicos), Social media analyst (analista de redes sociais), App developer (desenvolvedor de aplicativos). Divergent Thinking: encontrar múltiplas soluções criativas para um mesmo problema." },
-            { strong: "Ordem dos Adjetivos e Sufixos -ED / -ING:", text: "Ordem: Opinion – Size – Material – Noun (ex.: A beautiful small leather bag). Sufixos: -ing descreve a causa da sensação (shocking = chocante); -ed descreve como alguém se sente (shocked = chocado)." },
-            { strong: "Futuro e Expressões de Hábito:", text: "Will + verb (decisões imediatas, promessas e previsões: The sun will rise tomorrow) vs. To be + going to + verb (planos e intenções: She is going to travel); Used to + verb (hábito passado: I used to drink); Be used to + verb-ing (estar acostumado: I am used to drinking); Get used to + verb-ing (adaptar-se: I am getting used to drinking)." }
-          ]
-        }
-      ];
+      var REFRESH_INTERVAL_MS = 30 * 60 * 1000; // 30 minutos
 
       // Banco de 53 questões (10 Geografia, 8 História, 10 Língua Portuguesa, 7 Arte, 10 Inglês, 5 Química e 3 Matemática)
       var QUESTIONS = [
@@ -1114,10 +813,10 @@
           id: "geo-1", quizId: "gerais", subject: "Geografia",
           q: "Na regionalização do continente africano, quais características naturais e econômicas marcam a África Austral em países como Namíbia e Botsuana?",
           options: [
-            "A presença do deserto do Kalahari, das montanhas Drakensberg e de expressivas áreas voltadas à mineração e à extração de diamantes",
-            "O domínio de florestas equatoriais úmidas na bacia do Congo combinado à extração intensiva de petróleo offshore no Golfo da Guiné",
-            "A ocorrência do Grande Vale do Rift com intenso vulcanismo ativo e planícies aluviais destinadas exclusivamente à rizicultura irrigada",
-            "A predominância de climas mediterrâneos no extremo sul associada à ausência de jazidas minerais e à dependência exclusiva da pesca"
+            "O predomínio de planaltos áridos e semiáridos com o deserto do Kalahari e a cadeia dos montes Drakensberg, articulados a economias fortemente baseadas na mineração de diamantes e metais estratégicos",
+            "O domínio de planícies equatoriais hiperúmidas na bacia hidrográfica do Congo associado à extração de petróleo em águas ultraprofundas no litoral do Golfo da Guiné",
+            "A ocorrência do eixo tectônico do Grande Vale do Rift com vulcanismo ativo recente e solos vulcânicos dedicados exclusivamente à rizicultura inundada de subsistência",
+            "A prevalência de climas temperados oceânicos no extremo meridional combinada à escassez estrutural de jazidas minerais e à especialização exclusiva na pesca industrial"
           ],
           correct: 0,
           exp: "A África Austral (ao sul do continente, reunindo países como Namíbia e Botsuana) caracteriza-se pelo deserto do Kalahari, pelas montanhas Drakensberg e pela forte atividade mineradora, especialmente de diamantes."
@@ -1126,10 +825,10 @@
           id: "geo-2", quizId: "gerais", subject: "Geografia",
           q: "Qual fenômeno geológico explica a ocorrência de terremotos, vulcões e grandes transformações no relevo da África Oriental?",
           options: [
-            "A formação do Grande Vale do Rift, uma extensa falha geológica originada pelo movimento divergente de afastamento entre placas tectônicas",
-            "O dobramento moderno provocado pela colisão frontal entre a placa Sul-Americana e a placa Euro-Asiática no litoral mediterrâneo",
-            "A erosão eólica contínua causada pelos ventos alísios do deserto do Saara sobre escudos cristalinos totalmente estáveis",
-            "O rebaixamento do nível médio dos oceanos durante o período colonial, que expôs planícies sedimentares sem atividade sísmica"
+            "A dinâmica tectônica divergente do Grande Vale do Rift, onde a litosfera continental sofre distensão e fraturamento progressivo, originando fossas tectônicas, lagos profundos, vulcanismo e sismicidade",
+            "O processo de orogênese por dobramento moderno resultante da convergência frontal entre as placas Sul-Americana e Euro-Asiática junto à margem continental mediterrânea",
+            "A denudação eólica diferencial promovida pelos ventos alísios procedentes do Saara sobre escudos cristalinos arqueanos tectonicamente inertes desde o Pré-Cambriano",
+            "A regressão eustática do nível médio dos oceanos durante o período neocolonial, que expôs plataformas sedimentares rasas desprovidas de instabilidade sísmica"
           ],
           correct: 0,
           exp: "A África Oriental abriga o Grande Vale do Rift, extensa falha geológica provocada pelo afastamento de placas tectônicas, gerando sismos, vulcanismo e modificações no relevo."
@@ -1138,10 +837,10 @@
           id: "geo-3", quizId: "gerais", subject: "Geografia",
           q: "Durante grande parte do século XX, o regime do Apartheid na África do Sul impôs segregação racial. Quais direitos eram restringidos à população negra e quem foi uma das principais lideranças contra esse sistema?",
           options: [
-            "Restringia o acesso igualitário à educação, ao trabalho, à moradia e à participação política, tendo Nelson Mandela como uma das principais lideranças na luta contra o regime",
-            "Limitava apenas a representação diplomática no exterior sem interferir na moradia ou no voto interno, tendo sido combatido por Otto von Bismarck",
-            "Impedia exclusivamente o comércio marítimo nos portos do Cabo, enquanto assegurava plena igualdade educacional sob liderança de Giuseppe Garibaldi",
-            "Proibia a propriedade privada para imigrantes europeus na África Austral, sendo derrubado por meio da Conferência de Berlim"
+            "Suprimia a cidadania plena e o sufrágio, segregava o acesso à educação, ao mercado de trabalho qualificado e à propriedade fundiária por meio dos bantustões, tendo Nelson Mandela como símbolo central da resistência",
+            "Restringia exclusivamente a representação diplomática externa sem interferir na liberdade de circulação interna ou no direito ao voto municipal, tendo sido combatido por Otto von Bismarck",
+            "Limitava apenas o comércio marítimo nos entrepostos portuários do Cabo, enquanto assegurava paridade salarial e educacional sob a liderança política de Giuseppe Garibaldi",
+            "Interditava a aquisição de terras agrícolas por imigrantes europeus na África Austral, sendo revogado por deliberação multilateral durante a Conferência de Berlim"
           ],
           correct: 0,
           exp: "O Apartheid separava brancos e negros na África do Sul, negando à população negra acesso igualitário à educação, trabalho, moradia e política; Nelson Mandela destacou-se como liderança central da resistência."
@@ -1150,10 +849,10 @@
           id: "geo-4", quizId: "gerais", subject: "Geografia",
           q: "Qual é o objetivo central do movimento conhecido como pan-africanismo?",
           options: [
-            "Fortalecer a solidariedade e a união política e cultural entre os povos da África, valorizando suas identidades e buscando maior autonomia frente às potências externas",
-            "Consolidar as fronteiras artificiais traçadas pelas metrópoles europeias em 1885 para facilitar o escoamento de matérias-primas",
-            "Estabelecer uma administração centralizada sob tutela das antigas potências coloniais para padronizar a exploração mineral do continente",
-            "Substituir as tradições culturais e linguísticas locais por um modelo uniforme baseado exclusivamente nas instituições europeias do século XIX"
+            "Articular a solidariedade transnacional, a valorização das identidades histórico-culturais e a cooperação política entre os povos africanos e da diáspora para superar a herança colonial e alcançar autodeterminação",
+            "Legitimar e perenizar as fronteiras geométricas impostas pelas potências europeias na Conferência de Berlim (1884–1885) para otimizar a logística de exportação primária",
+            "Instituir uma governança supranacional tutelada pelas antigas metrópoles coloniais com o propósito de padronizar a tributação sobre a mineração continental",
+            "Substituir a diversidade linguística e as instituições comunitárias tradicionais por um modelo administrativo homogêneo inspirado no Estado absolutista europeu"
           ],
           correct: 0,
           exp: "O pan-africanismo surgiu para fortalecer a identidade e a união dos povos africanos, promovendo solidariedade, valorização cultural e autonomia política."
@@ -1162,10 +861,10 @@
           id: "geo-5", quizId: "gerais", subject: "Geografia",
           q: "Iniciada no final de 2010, a Primavera Árabe consistiu em manifestações populares contra governos autoritários em quais regiões, provocando queda de governantes em países como qual exemplo?",
           options: [
-            "No Norte da África e no Oriente Médio, desencadeando transformações políticas e a queda de governantes autoritários em países como a Tunísia",
-            "Na África Austral e na América Central, resultando na abolição imediata do Apartheid e na independência da Namíbia e de Botsuana",
-            "Na Europa Oriental e no arquipélago japonês, impulsionando a abertura dos portos comerciais e o fim do isolamento feudal",
-            "Exclusivamente no Chifre da África e na Bacia do Congo, motivadas pela disputa de jazidas de diamantes e platina"
+            "No Norte da África (Magreb) e no Oriente Médio, impulsionando mobilizações pró-democracia e contra o desemprego estrutural que culminaram na deposição de autocratas em países como a Tunísia",
+            "Na África Austral e na América Central, desencadeando a revogação imediata da legislação do Apartheid e a emancipação política simultânea da Namíbia e de Botsuana",
+            "Na Europa Oriental e no arquipélago japonês, forçando a abertura dos portos comerciais ao capitalismo industrial e o colapso do sistema feudal do xogunato",
+            "Exclusivamente no Chifre da África e na Bacia do Congo, motivadas pela nacionalização imediata das reservas continentais de diamantes e platina"
           ],
           correct: 0,
           exp: "A Primavera Árabe mobilizou protestos populares contra regimes autoritários no Norte da África e no Oriente Médio a partir do fim de 2010, resultando na queda de governantes em países como a Tunísia."
@@ -1174,10 +873,10 @@
           id: "geo-6", quizId: "gerais", subject: "Geografia",
           q: "Como o neocolonialismo econômico se relaciona à exploração de recursos naturais africanos (como ouro, diamantes, petróleo, platina e cobalto)?",
           options: [
-            "Corporações estrangeiras controlam grande parte da extração desses recursos e remetem a maior parcela dos lucros ao exterior, perpetuando a dependência econômica local",
-            "Os Estados africanos nacionalizaram integralmente todas as cadeias produtivas minerais, eliminando qualquer participação ou remessa de lucros estrangeiros",
-            "A escassez de minérios estratégicos no subsolo africano obriga o continente a importar petróleo e diamantes das potências europeias",
-            "O conceito designa apenas acordos ambientais internacionais voltados à recuperação de solos degradados pela agricultura extensiva"
+            "Conglomerados transnacionais detêm o capital e a tecnologia de extração de commodities de alto valor, repatriando a maior parcela dos lucros e mantendo os países africanos na condição de exportadores primários dependentes",
+            "Os Estados nacionais africanos estatizaram integralmente todas as etapas de refino e comercialização mineral, eliminando a dependência tecnológica e a remessa de dividendos ao exterior",
+            "A escassez geológica de minerais energéticos e metálicos no subsolo africano obriga as economias locais a importar petróleo bruto e pedras preciosas das potências industriais",
+            "O termo designa exclusivamente tratados multilaterais de cooperação ambiental destinados à recuperação de solos salinizados pela agricultura irrigada no Sahel"
           ],
           correct: 0,
           exp: "Apesar das vastas riquezas naturais africanas, a exploração por empresas estrangeiras com remessa da maior parte dos lucros ao exterior caracteriza o neocolonialismo econômico e perpetua a dependência."
@@ -1186,10 +885,10 @@
           id: "geo-7", quizId: "gerais", subject: "Geografia",
           q: "Quais são os dois maiores produtores de petróleo do continente africano?",
           options: [
-            "Nigéria e Angola, que concentram as maiores reservas e volumes de extração petrolífera no continente",
-            "Botsuana e Namíbia, cuja economia se baseia exclusivamente no refino de petróleo na África Austral",
-            "Tunísia e África do Sul, responsáveis pela maior parte da exportação de petróleo bruto do hemisfério sul",
-            "Etiópia e Somália, situadas no Chifre da África e líderes na produção de combustíveis fósseis"
+            "Nigéria e Angola, que reúnem as maiores reservas provadas e os maiores volumes de extração e exportação de hidrocarbonetos da África Subsaariana",
+            "Botsuana e Namíbia, cujas pautas exportadoras são dominadas pelo refino petroquímico integrado aos portos da África Austral",
+            "Tunísia e África do Sul, responsáveis pela maior parcela da oferta mundial de petróleo bruto comercializado no hemisfério sul",
+            "Etiópia e Somália, localizadas no Chifre da África e detentoras das principais bacias sedimentares petrolíferas do continente"
           ],
           correct: 0,
           exp: "Nigéria e Angola destacam-se como os maiores produtores de petróleo do continente africano."
@@ -1198,10 +897,10 @@
           id: "geo-8", quizId: "gerais", subject: "Geografia",
           q: "Quais áreas geográficas africanas apresentam maior vulnerabilidade a secas prolongadas, erosão do solo e risco de desertificação?",
           options: [
-            "O Sahel e o Chifre da África, onde a irregularidade pluviométrica e a fragilidade ambiental dificultam a agropecuária e aceleram a degradação do solo",
-            "A Bacia Hidrográfica do Congo e o litoral equatorial úmido, caracterizados por índices pluviométricos elevados durante todo o ano",
-            "As cadeias das montanhas Drakensberg e o litoral mediterrâneo do norte, onde o excesso de umidade impede qualquer processo de erosão",
-            "As planícies fluviais do delta do Nilo e as ilhas vulcânicas do Índico, protegidas contra variações climáticas extremas"
+            "O Sahel (faixa de transição semiárida ao sul do Saara) e o Chifre da África, onde a variabilidade climática e a pressão antrópica sobre solos frágeis comprometem a agropecuária e aceleram a desertificação",
+            "A Bacia Hidrográfica do Congo e a faixa costeira equatorial do Golfo da Guiné, caracterizadas por excedente hídrico anual e densa cobertura florestal latifoliada",
+            "As escarpas das montanhas Drakensberg e a planície costeira mediterrânea setentrional, onde a umidade constante neutraliza processos erosivos eólicos",
+            "As planícies aluviais do baixo Nilo e os arquipélagos vulcânicos do oceano Índico, resguardados contra anomalias pluviométricas prolongadas"
           ],
           correct: 0,
           exp: "O Sahel e o Chifre da África enfrentam condições climáticas severas, com secas prolongadas que dificultam a agropecuária e intensificam a desertificação."
@@ -1210,10 +909,10 @@
           id: "geo-9", quizId: "gerais", subject: "Geografia",
           q: "Quais impactos ambientais estão associados à expansão da agropecuária sem manejo adequado em regiões frágeis da África?",
           options: [
-            "O avanço do desmatamento, a perda de biodiversidade e a erosão acentuada do solo, efeitos agravados em zonas sujeitas a secas prolongadas",
-            "A recomposição espontânea da cobertura vegetal nativa acompanhada do aumento permanente dos lençóis freáticos superficiais",
-            "A estabilização tectônica das falhas geológicas e a redução imediata das temperaturas médias em áreas semiáridas",
-            "O bloqueio natural da desertificação no Sahel graças à remoção contínua da vegetação rasteira para pastagens"
+            "A supressão acelerada da vegetação nativa, o declínio da biodiversidade, o empobrecimento orgânico e a erosão laminar e eólica dos solos, agravados sob regimes de estiagem severa",
+            "A regeneração espontânea das savanas arbóreas acompanhada da recarga permanente dos aquíferos freáticos em zonas de transição climática",
+            "O amortecimento da atividade sísmica nas falhas tectônicas orientais e a redução gradual das amplitudes térmicas diárias nas áreas semiáridas",
+            "A contenção natural da desertificação no cinturão do Sahel promovida pelo sobrepastoreio contínuo e pela retirada da cobertura herbácea"
           ],
           correct: 0,
           exp: "A expansão agrícola sem conservação provoca desmatamento, perda de biodiversidade e erosão dos solos, efeitos ainda mais críticos no Sahel e no Chifre da África."
@@ -1222,10 +921,10 @@
           id: "geo-10", quizId: "gerais", subject: "Geografia",
           q: "Quantas grandes regiões geográficas compõem a divisão regional clássica do continente africano mencionada no resumo de estudos?",
           options: [
-            "Cinco grandes regiões geográficas, entre as quais se destacam a África Austral e a África Oriental",
-            "Três macrorregiões continentais delimitadas exclusivamente pelas bacias hidrográficas do Nilo, do Congo e do Níger",
-            "Sete províncias econômicas instituídas durante a Conferência de Berlim para administrar o comércio marítimo",
-            "Duas grandes zonas climáticas homogêneas separadas apenas pela linha do Trópico de Capricórnio"
+            "Cinco grandes regiões geográficas (África do Norte, África Ocidental, África Central, África Oriental e África Austral), articulando critérios físicos, históricos e socioeconômicos",
+            "Três macrorregiões hidrográficas delimitadas exclusivamente pelos divisores de águas das bacias dos rios Nilo, Congo e Níger",
+            "Sete circunscrições administrativas instituídas na Conferência de Berlim para regulamentar o livre comércio fluvial internacional",
+            "Duas grandes províncias climáticas homogêneas separadas unicamente pelo paralelo do Trópico de Capricórnio"
           ],
           correct: 0,
           exp: "A África é dividida em cinco grandes regiões geográficas, entre as quais se destacam a África Austral e a África Oriental."
@@ -1236,10 +935,10 @@
           id: "his-eva-1", quizId: "historia_eva", subject: "História",
           q: "Como ficou conhecida a união aduaneira liderada pela Prússia no processo de Unificação Alemã e o que ela representava?",
           options: [
-            "Ficou conhecida como Zollverein, uma liga alfandegária entre Estados germânicos que eliminou barreiras internas e estabeleceu tarifas externas comuns para integrar economicamente a região",
-            "Ficou conhecida como Risorgimento, um pacto militar entre os reinos italianos para expulsar a França e restaurar o absolutismo na Europa Central",
-            "Ficou conhecida como Congresso de Viena, uma aliança monárquica destinada a manter as alfândegas fragmentadas e impedir a industrialização prussiana",
-            "Ficou conhecida como Xogunato Tokugawa, um tratado comercial que fechou os portos europeus às mercadorias britânicas no século XIX"
+            "Zollverein (1834), liga alfandegária capitaneada pela Prússia que aboliu tarifas internas entre Estados germânicos e impôs barreiras protecionistas externas, criando um mercado integrado prévio à unificação política",
+            "Risorgimento, coalizão militar articulada pelos reinos italianos do norte para expulsar as tropas francesas e restaurar o absolutismo dinástico na Europa Central",
+            "Congresso de Viena, tratado diplomático restaurador destinado a preservar a fragmentação aduaneira germânica e conter o avanço da Segunda Revolução Industrial prussiana",
+            "Xogunato Tokugawa, sistema mercantil isolacionista que interditou o acesso de navios mercantes europeus aos portos asiáticos ao longo do século XIX"
           ],
           correct: 0,
           exp: "O Zollverein (1834) foi a união aduaneira liderada pela Prússia que suprimiu tarifas alfandegárias entre diversos Estados germânicos, preparando a integração econômica antes da unificação política."
@@ -1248,10 +947,10 @@
           id: "his-eva-2", quizId: "historia_eva", subject: "História",
           q: "A expansão imperialista europeia na África e na Ásia contribuiu para qual tipo de modernização nos territórios colonizados?",
           options: [
-            "Uma modernização seletiva e dependente da infraestrutura de transportes e comunicações (ferrovias, portos e telégrafos), voltada prioritariamente a escoar matérias-primas e controlar as colônias",
-            "Uma industrialização pesada autônoma e igualitária que garantiu soberania tecnológica e pleno bem-estar social às populações nativas",
-            "Uma reforma agrária redistributiva que eliminou as monoculturas de exportação e fortaleceu exclusivamente o mercado interno africano",
-            "A substituição completa da exploração mineral por universidades e centros científicos dirigidos pelas lideranças tradicionais locais"
+            "Uma modernização seletiva, exógena e funcional ao capital metropolitano (ferrovias, portos e redes telegráficas), projetada para drenar matérias-primas e assegurar o controle militar sem promover industrialização autônoma",
+            "Uma industrialização de base autossustentável e distributiva que consolidou a soberania tecnológica e elevou os indicadores sociais das populações colonizadas",
+            "Uma reestruturação agrária voltada à segurança alimentar interna que substituiu as monoculturas de exportação por cooperativas camponesas autônomas",
+            "A conversão integral dos enclaves mineradores em polos universitários e centros de pesquisa administrados pelas autoridades tradicionais locais"
           ],
           correct: 0,
           exp: "O imperialismo promoveu uma modernização parcial da infraestrutura (ferrovias, portos, telégrafos), concebida para atender aos interesses econômicos e militares das metrópoles, e não ao desenvolvimento autônomo local."
@@ -1260,10 +959,10 @@
           id: "his-eva-3", quizId: "historia_eva", subject: "História",
           q: "O que as diversas revoltas e levantes que aconteceram na África durante o período imperialista tinham em comum?",
           options: [
-            "O caráter de resistência anticolonial contra a ocupação estrangeira, a expropriação de terras, os impostos abusivos e a imposição cultural das potências europeias",
-            "A defesa da ampliação das fronteiras traçadas na Conferência de Berlim para acelerar a entrega de riquezas minerais às metrópoles",
-            "A submissão voluntária ao trabalho forçado em troca da substituição imediata das línguas nativas pelos idiomas europeus",
-            "O apoio militar às companhias monopolistas estrangeiras para derrotar os reinos vizinhos e consolidar o domínio colonial"
+            "A natureza de resistência anticolonial contra a usurpação territorial, a tributação compulsória, o trabalho forçado e a desestruturação das instituições políticas e culturais locais pelas potências europeias",
+            "O propósito de consolidar os traçados fronteiriços definidos na Conferência de Berlim para agilizar o escoamento de minérios estratégicos até os portos atlânticos",
+            "A adesão voluntária aos regimes de trabalho compulsório em troca da substituição imediata dos idiomas nativos pelas línguas administrativas europeias",
+            "A aliança militar com as companhias majestáticas estrangeiras visando subjugar reinos africanos vizinhos e ampliar os monopólios comerciais coloniais"
           ],
           correct: 0,
           exp: "Apesar das diferenças regionais, as revoltas africanas compartilhavam a luta contra a invasão imperialista, a perda de autonomia política, a exploração econômica e a aculturação forçada."
@@ -1272,10 +971,10 @@
           id: "his-eva-4", quizId: "historia_eva", subject: "História",
           q: "A Revolta dos Boxers (1899–1901), ocorrida na China, foi movida principalmente pelo quê?",
           options: [
-            "Pelo forte sentimento nacionalista e anti-imperialista contra a interferência estrangeira, os tratados desiguais, a partilha de áreas de influência e a imposição cultural ocidental na China",
-            "Pelo desejo dos camponeses chineses de entregar os portos imperiais ao controle direto das potências europeias e dos Estados Unidos",
-            "Pela tentativa de restaurar o regime escravista agrário no sul dos Estados Unidos após o término da Guerra de Secessão",
-            "Pela disputa entre a Prússia e a Áustria pelo controle das tarifas alfandegárias do Zollverein na Europa Central"
+            "Pela reação nacionalista, popular e anti-imperialista contra a partilha informal da China em zonas de influência, os tratados desiguais impostos após as Guerras do Ópio e a ingerência cultural ocidental",
+            "Pela mobilização do campesinato chinês em favor da concessão direta dos portos imperiais às companhias ferroviárias europeias e estadunidenses",
+            "Pela tentativa dos grandes proprietários rurais de restaurar o regime escravista de plantation no sul dos Estados Unidos após a Guerra de Secessão",
+            "Pela disputa diplomática entre a Prússia e o Império Austro-Húngaro pelo controle das receitas alfandegárias do Zollverein na Europa Central"
           ],
           correct: 0,
           exp: "Liderada pela sociedade secreta dos 'Punhos Harmoniosos e Justiceiros' (Boxers), a revolta teve caráter nacionalista e xenófobo contra a dominação imperialista e a influência ocidental na China."
@@ -1284,10 +983,10 @@
           id: "his-eva-5", quizId: "historia_eva", subject: "História",
           q: "Qual era o objetivo declarado pela Doutrina Monroe, formulada pelo presidente estadunidense James Monroe em 1823?",
           options: [
-            "Declarar a oposição dos Estados Unidos a qualquer tentativa de recolonização ou interferência política e militar das potências europeias no continente americano",
-            "Autorizar as monarquias europeias da Santa Aliança a reconquistar as antigas colônias recém-emancipadas da América Latina",
-            "Determinar a anexação imediata do arquipélago japonês e da China ao território continental dos Estados Unidos",
-            "Estabelecer a livre circulação de exércitos europeus no Caribe para garantir o equilíbrio comercial após o Congresso de Viena"
+            "Proclamar a oposição formal dos Estados Unidos a qualquer tentativa de recolonização, intervenção militar ou extensão do sistema político das potências europeias no continente americano",
+            "Legitimar a intervenção armada das monarquias da Santa Aliança para restaurar o pacto colonial sobre as repúblicas recém-emancipadas da América Latina",
+            "Autorizar a anexação imediata do arquipélago japonês e das províncias costeiras chinesas ao território federativo dos Estados Unidos",
+            "Garantir a livre circulação de esquadras navais europeias na bacia do Caribe para preservar o equilíbrio comercial estabelecido no Congresso de Viena"
           ],
           correct: 0,
           exp: "Em 1823, a Doutrina Monroe declarou oficialmente que o continente americano não deveria mais ser objeto de colonização ou intervenção europeia."
@@ -1296,10 +995,10 @@
           id: "his-eva-6", quizId: "historia_eva", subject: "História",
           q: "Explique o que justificava a ideologia do Destino Manifesto durante a expansão territorial dos Estados Unidos no século XIX.",
           options: [
-            "A crença religiosa e nacionalista de que os estadunidenses foram escolhidos por Deus para expandir suas fronteiras até o Oceano Pacífico e levar sua suposta 'civilização' ao continente",
-            "A defesa jurídica da soberania permanente dos povos indígenas sobre as terras do Oeste, proibindo a mineração de ouro e prata",
-            "A necessidade de devolver os territórios anexados do México e restaurar o domínio colonial britânico na América do Norte",
-            "O compromisso diplomático de restringir o crescimento populacional e econômico dos Estados Unidos às treze colônias originais"
+            "A concepção providencialista e nacionalista de que os estadunidenses possuíam uma 'missão divina' para expandir seu território do Atlântico ao Pacífico, legitimando a expropriação indígena e guerras contra o México",
+            "O reconhecimento jurídico da soberania inalienável das nações indígenas sobre as Grandes Planícies do Oeste, interditando a exploração aurífera na Califórnia",
+            "A obrigação diplomática de restituir ao México os territórios anexados no sudoeste e restabelecer a tutela colonial britânica na América do Norte",
+            "O projeto político de conter o crescimento demográfico e industrial dos Estados Unidos dentro dos limites históricos das treze colônias atlânticas"
           ],
           correct: 0,
           exp: "O Destino Manifesto baseava-se na ideia de uma missão divina e civilizatória atribuída ao povo estadunidense, utilizada para legitimar a Marcha para o Oeste, guerras e a expulsão de povos indígenas."
@@ -1308,10 +1007,10 @@
           id: "his-eva-7", quizId: "historia_eva", subject: "História",
           q: "Quais foram os movimentos e práticas institucionalizadas que nasceram após a Guerra de Secessão nos Estados Unidos perpetuando o racismo e o que eles buscavam?",
           options: [
-            "Organizações supremacistas brancas (como a Ku Klux Klan) e as leis de segregação racial (leis Jim Crow), que buscavam intimidar a população negra, anular seus direitos civis e impedir o voto e a igualdade social",
-            "Associações abolicionistas lideradas por ex-escravizados que buscavam distribuir terras gratuitamente e garantir plena representação política no Sul",
-            "Movimentos sindicais europeus voltados exclusivamente à regulamentação das tarifas alfandegárias entre os estados industriais do Norte",
-            "Ligas anticoloniais pan-africanistas criadas para impedir a expansão estadunidense sobre o Havaí, Porto Rico e Filipinas"
+            "Milícias terroristas supremacistas brancas (como a Ku Klux Klan) e o aparato legal de segregação racial (leis Jim Crow), que buscavam intimidar a população negra, suprimir seus direitos civis e anular o exercício do voto no Sul",
+            "Associações abolicionistas lideradas por libertos que buscavam executar uma reforma agrária radical e assegurar representação paritária no Senado sulista",
+            "Organizações sindicais europeias dedicadas exclusivamente à padronização das tarifas industriais entre os estados manufatureiros do Nordeste",
+            "Movimentos diplomáticos pan-africanistas estruturados para impedir a expansão naval estadunidense sobre o Caribe, o Havaí e as Filipinas"
           ],
           correct: 0,
           exp: "Após o fim da escravidão (1865), surgiram grupos terroristas supremacistas como a Ku Klux Klan e regimes legais de segregação (leis Jim Crow), que buscavam manter a subordinação racial e restringir direitos civis e políticos da população negra."
@@ -1320,10 +1019,10 @@
           id: "his-eva-8", quizId: "historia_eva", subject: "História",
           q: "A política externa associada ao lema 'América para os americanos' tinha como principal objetivo prático o quê?",
           options: [
-            "Afastar a influência das potências europeias do continente americano para consolidar a hegemonia política, econômica e estratégica dos Estados Unidos sobre as Américas",
-            "Promover uma federação igualitária entre todos os países latino-americanos sem qualquer interferência diplomática ou militar de Washington",
-            "Incentivar as nações europeias a estabelecer novas colônias comerciais na América do Sul e no Caribe em parceria com os Estados Unidos",
-            "Isolar completamente os Estados Unidos do comércio marítimo internacional, proibindo investimentos no Caribe e na América Central"
+            "Neutralizar a concorrência e a presença político-militar das potências europeias no hemisfério ocidental para consolidar a hegemonia geopolítica, comercial e estratégica dos Estados Unidos sobre as Américas",
+            "Construir uma confederação continental igualitária entre os países latino-americanos sem qualquer ingerência diplomática, financeira ou militar de Washington",
+            "Estimular os impérios industriais europeus a estabelecer novos protetorados comerciais na América do Sul em regime de condomínio com os Estados Unidos",
+            "Promover o isolacionismo econômico absoluto dos Estados Unidos, proibindo investimentos de capital estadunidense no Caribe e na América Central"
           ],
           correct: 0,
           exp: "Sob a aparência de defesa continental contra a Europa, o lema 'América para os americanos' visava assegurar a área de influência e o predomínio geopolítico e econômico dos Estados Unidos no continente."
@@ -1334,10 +1033,10 @@
           id: "lp-1", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Na leitura analítica de um texto, como se identifica corretamente o tema central e por que é essencial diferenciá-lo de generalizações incorretas?",
           options: [
-            "Por meio da articulação lógica entre as informações apresentadas ao longo do texto, evitando ampliar ou distorcer o foco específico efetivamente desenvolvido pelo autor",
-            "Através da contagem isolada das palavras mais longas do primeiro parágrafo, considerando qualquer hipótese abrangente como equivalente à tese principal",
-            "Pela eliminação de todos os conectivos lógicos e circunstanciais, reduzindo o texto a uma opinião genérica desvinculada dos argumentos apresentados",
-            "Por meio da substituição do assunto específico tratado na narrativa por julgamentos externos que não encontram respaldo na progressão textual"
+            "Pela apreensão da articulação lógica entre as informações e argumentos desenvolvidos ao longo do texto, evitando extrapolações ou reduções que distorçam o recorte temático efetivamente abordado",
+            "Pela identificação estatística dos substantivos mais recorrentes no parágrafo introdutório, assumindo qualquer inferência ampla como equivalente à tese central",
+            "Pela supressão dos operadores argumentativos e conectivos circunstanciais, sintetizando o discurso em uma opinião genérica desvinculada da progressão textual",
+            "Pela substituição do eixo temático específico construído pelo autor por juízos de valor externos sem ancoragem na materialidade linguística do texto"
           ],
           correct: 0,
           exp: "Identificar o tema central exige compreender a relação lógica entre as informações ao longo do texto, distinguindo o foco real da narrativa de generalizações incorretas."
@@ -1346,10 +1045,10 @@
           id: "lp-2", quizId: "gerais", subject: "Língua Portuguesa",
           q: "De que maneira o reconhecimento de expressões metafóricas e polissêmicas contribui para a compreensão crítica de um texto?",
           options: [
-            "Permite captar sentidos figurados e múltiplos significados contextuais, como construções linguísticas que dão visibilidade a minorias ou a produções artísticas marginalizadas pelo cânone tradicional",
-            "Restringe a interpretação exclusivamente ao sentido literal do dicionário, impedindo que termos polissêmicos assumam nuances sociais ou culturais no discurso",
-            "Comprova que as metáforas servem apenas como ornamento superficial sem relação com o posicionamento crítico ou com a valorização de grupos invisibilizados",
-            "Obriga o leitor a desconsiderar o contexto histórico e social da obra para priorizar apenas a classificação morfológica isolada dos substantivos"
+            "Permite desvelar sentidos figurados e deslocamentos semânticos contextuais, como construções discursivas que conferem visibilidade social a minorias ou a expressões artísticas marginalizadas pelo cânone",
+            "Delimita a leitura estritamente ao sentido denotativo dicionarizado, impedindo que itens lexicais polissêmicos assumam valores ideológicos ou culturais no enunciado",
+            "Demonstra que os recursos metafóricos operam apenas como adorno estilístico acessório, desprovido de vínculo com o posicionamento crítico ou com a representação de grupos minoritários",
+            "Exige do leitor o abandono do contexto histórico-social de produção da obra para privilegiar exclusivamente a análise morfológica isolada dos vocábulos"
           ],
           correct: 0,
           exp: "A compreensão leitora abrange o reconhecimento de metáforas e polissemia, essenciais para interpretar efeitos de sentido que dão visibilidade a minorias e expressões artísticas marginalizadas pelo cânone."
@@ -1358,10 +1057,10 @@
           id: "lp-3", quizId: "gerais", subject: "Língua Portuguesa",
           q: "O que demanda a análise comparativa de gêneros textuais variados, desde reportagens até tirinhas?",
           options: [
-            "A percepção crítica sobre os objetivos comunicativos de cada gênero e sobre a organização interna específica do discurso verbal e não verbal",
-            "A aplicação de um único molde estrutural rígido, pressupondo que reportagens jornalísticas e tirinhas humorísticas possuem a mesma finalidade comunicativa",
-            "A supressão dos elementos visuais e situacionais das tirinhas para analisá-las exclusivamente como textos científicos de divulgação acadêmica",
-            "O abandono da análise da organização discursiva em favor da memorização isolada de listas de preposições e conjunções"
+            "A avaliação crítica dos propósitos comunicativos específicos de cada gênero, de sua esfera de circulação e da arquitetura interna que articula recursos verbais e não verbais na construção do sentido",
+            "A aplicação de um paradigma estrutural único e invariável, pressupondo que reportagens informativas e tirinhas humorísticas compartilham a mesma finalidade sociocomunicativa",
+            "A abstração dos elementos icônicos, gestuais e situacionais das tirinhas para interpretá-las exclusivamente sob os critérios formais de um artigo científico",
+            "A substituição da análise da organização discursiva e pragmática pela memorização taxonômica isolada de listas de preposições e conjunções"
           ],
           correct: 0,
           exp: "Analisar gêneros diversos (como reportagens e tirinhas) exige compreender criticamente seus propósitos comunicativos e o modo como cada discurso se organiza internamente."
@@ -1370,10 +1069,10 @@
           id: "lp-4", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Qual é a função desempenhada pelos pronomes e pelas expressões de retomada na coesão textual referencial?",
           options: [
-            "Resgatar termos mencionados anteriormente no texto, assegurando a fluência da leitura e a continuidade semântica sem gerar ambiguidades",
-            "Introduzir informações inteiramente desconexas dos parágrafos anteriores para romper a progressão temática e criar ambiguidade intencional",
-            "Substituir obrigatoriamente todas as conjunções subordinativas e preposições do período, eliminando a relação de dependência sintática",
-            "Atuar exclusivamente no encerramento de frases interrogativas diretas para dispensar o emprego de sinais de pontuação"
+            "Reativar referentes introduzidos anteriormente na cadeia discursiva por meio de substituição ou encapsulamento, garantindo progressão temática, fluência e precisão sem ambiguidade",
+            "Inserir enunciados semanticamente autônomos e desconexos dos parágrafos antecedentes para interromper a continuidade referencial e instaurar polissemia intencional",
+            "Substituir sistematicamente todas as conjunções subordinativas e preposições do período composto, neutralizando as relações de dependência sintática",
+            "Ocorrer exclusivamente no fechamento de enunciados interrogativos diretos com a finalidade de dispensar o emprego normativo dos sinais de pontuação"
           ],
           correct: 0,
           exp: "Na coesão referencial, pronomes e expressões de retomada recuperam referentes anteriores, garantindo continuidade semântica, fluência e clareza sem ambiguidades."
@@ -1382,10 +1081,10 @@
           id: "lp-5", quizId: "gerais", subject: "Língua Portuguesa",
           q: "No período 'Se a revisão textual for feita com atenção, o estudante compreenderá as relações lógicas quando analisar o texto', os conectivos 'Se' e 'quando' introduzem, respectivamente, orações subordinadas adverbiais com sentido de:",
           options: [
-            "Condição (hipótese necessária para a realização da oração principal) e tempo (circunstância temporal em que ocorre a ação)",
-            "Finalidade (objetivo intencional da ação) e consequência (resultado imediato provocado pela oração principal)",
-            "Concessão (oposição que não impede o fato principal) e causa (motivo determinante anterior à ação verbal)",
-            "Comparação (analogia entre dois termos) e conformidade (acordo segundo uma norma estabelecida)"
+            "Condição (hipótese ou requisito indispensável para o cumprimento da oração principal) e tempo (marco temporal em que se realiza a ação verbal)",
+            "Finalidade (propósito intencional da declaração) e consequência (efeito direto desencadeado pelo fato expresso na oração principal)",
+            "Concessão (ressalva contrária que não inviabiliza o fato principal) e causa (fator determinante logicamente anterior à ação principal)",
+            "Comparação (relação de analogia entre dois elementos) e conformidade (adequação de um fato a um modelo ou norma estabelecida)"
           ],
           correct: 0,
           exp: "Conectivos como 'se' introduzem orações subordinadas adverbiais condicionais, enquanto 'quando' introduz orações subordinadas adverbiais temporais, modificando a oração principal."
@@ -1394,10 +1093,10 @@
           id: "lp-6", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Qual é o papel das orações subordinadas adverbiais (temporais, condicionais, finais, causais e consecutivas) e das orações adjetivas na construção do discurso?",
           options: [
-            "As adverbiais modificam a oração principal exprimindo circunstâncias (como tempo, causa, consequência, condição ou finalidade), enquanto as adjetivas caracterizam e especificam termos nominais",
-            "Ambas funcionam exclusivamente como sujeito simples do verbo principal, sem acrescentar circunstâncias lógicas nem qualificar substantivos",
-            "As adverbiais restringem o sentido de substantivos abstratos sem preposição, enquanto as adjetivas expressam apenas dúvida no final de perguntas",
-            "Nenhuma delas interfere na interpretação textual, pois servem apenas para alongar períodos compostos sem alterar o sentido do enunciado"
+            "As adverbiais funcionam como adjuntos adverbiais oracionais que acrescentam circunstâncias (tempo, causa, consequência, condição ou finalidade) à oração principal, enquanto as adjetivas atuam como adjuntos adnominais que qualificam ou restringem nomes",
+            "Ambas exercem exclusivamente a função sintática de sujeito oracional do verbo principal, sem introduzir circunstâncias lógicas nem especificar substantivos",
+            "As adverbiais delimitam o sentido de substantivos abstratos desacompanhados de preposição, enquanto as adjetivas marcam apenas entonação interrogativa",
+            "Nenhuma delas altera a arquitetura semântica do período composto, servindo apenas como recurso de expansão retórica sem impacto na interpretação"
           ],
           correct: 0,
           exp: "As orações subordinadas adverbiais expressam circunstâncias (tempo, causa, consequência, condição, finalidade) que modificam a oração principal, enquanto as adjetivas qualificam ou restringem nomes."
@@ -1418,10 +1117,10 @@
           id: "lp-8", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Na sintaxe de regência (nominal e verbal), como se define a relação entre termo regente e termo regido?",
           options: [
-            "É a relação de dependência sintática e semântica em que um termo regente (verbo ou nome) exige ou não uma preposição específica para ligar-se ao seu termo regido",
-            "É a concordância obrigatória em gênero e número entre dois substantivos abstratos que não mantêm vínculo de subordinação entre si",
-            "É a substituição de verbos transitivos por pronomes interrogativos acentuados no encerramento de períodos compostos por coordenação",
-            "É a técnica de resumir parágrafos extensos em tópicos numerados sem considerar a transitividade verbal ou nominal"
+            "É o vínculo de subordinação sintática e semântica no qual um termo regente (verbo ou nome) exige ou dispensa determinada preposição para integrar seu complemento (termo regido)",
+            "É a flexão obrigatória de concordância em gênero e número entre dois substantivos abstratos coordenados que não mantêm relação de subordinação",
+            "É a substituição normativa de verbos transitivos indiretos por partículas interrogativas tônicas no encerramento de períodos compostos por coordenação",
+            "É o procedimento metodológico de condensar parágrafos argumentativos em tópicos esquemáticos sem observar a transitividade verbal ou nominal"
           ],
           correct: 0,
           exp: "A regência fundamenta-se na dependência entre um termo regente (verbo ou nome) e seu termo regido, mediada ou não por preposição."
@@ -1430,10 +1129,10 @@
           id: "lp-9", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Como se distingue o comportamento sintático na regência nominal em contraponto à regência verbal?",
           options: [
-            "Na regência nominal, substantivos abstratos, adjetivos ou advérbios exigem complementos obrigatoriamente preposicionados para completar seu sentido; na verbal, diferentes valências verbais podem exigir ou dispensar preposição",
-            "Na regência nominal, os adjetivos dispensam qualquer preposição ao se ligarem a seus complementos, enquanto na verbal todo verbo exige sempre duas preposições",
-            "A regência nominal ocorre apenas em tirinhas humorísticas, ao passo que a regência verbal se restringe exclusivamente a fichamentos acadêmicos",
-            "Não há distinção sintática entre nomes e verbos, pois substantivos abstratos possuem valência verbal idêntica à dos verbos intransitivos"
+            "Na regência nominal, substantivos abstratos, adjetivos ou advérbios transitivos exigem complementos obrigatoriamente preposicionados para saturar seu sentido; na verbal, diferentes valências verbais podem exigir ou dispensar preposição",
+            "Na regência nominal, os adjetivos vinculam-se diretamente a seus complementos sem preposição, enquanto na verbal todo verbo exige sempre dupla preposição",
+            "A regência nominal manifesta-se exclusivamente em gêneros humorísticos como tirinhas, ao passo que a regência verbal restringe-se a fichamentos acadêmicos",
+            "Não existe diferenciação sintática entre nomes e verbos, visto que substantivos abstratos possuem valência argumental idêntica à dos verbos intransitivos"
           ],
           correct: 0,
           exp: "Substantivos abstratos e adjetivos (termos regentes nominais) necessitam de preposição para completar seu sentido, contrastando com verbos de diferentes valências (transitivos diretos, indiretos ou intransitivos)."
@@ -1442,10 +1141,10 @@
           id: "lp-10", quizId: "gerais", subject: "Língua Portuguesa",
           q: "Quais critérios devem orientar a elaboração de um fichamento e a complementação de esquemas de síntese a partir de um texto-base?",
           options: [
-            "Condensar as informações mais relevantes em tópicos estruturados, mantendo rigorosa fidelidade factual ao texto-base e concisão na redação",
-            "Expandir o texto original com opiniões pessoais e generalizações amplas, mesmo que alterem os dados factuais apresentados pelo autor",
-            "Copiar integralmente todos os parágrafos sem hierarquia temática, evitando sintetizar ideias para preservar a extensão original",
-            "Suprimir os conceitos centrais do texto-base e substituí-los por metáforas polissêmicas sem relação com o esquema proposto"
+            "Condensar os conceitos nucleares e dados essenciais em tópicos hierarquizados, preservando rigorosa fidelidade factual ao texto-base, objetividade e concisão",
+            "Ampliar o texto original com juízos subjetivos e generalizações extensivas, ainda que modifiquem os dados factuais apresentados pelo autor",
+            "Transcrever integralmente todos os parágrafos sem seleção temática, evitando sintetizar ideias para conservar a extensão discursiva original",
+            "Substituir as informações centrais do texto-base por construções metafóricas polissêmicas desvinculadas da estrutura lógica do esquema"
           ],
           correct: 0,
           exp: "O fichamento e a complementação de esquemas organizam dados textuais em tópicos de síntese acadêmica, exigindo concisão e fiel preservação dos fatos do texto-base."
@@ -1456,10 +1155,10 @@
           id: "art-1", quizId: "gerais", subject: "Arte",
           q: "Qual é o museu criado por Dom João VI que sofreu um incêndio em 2018, perdendo parte do seu acervo?",
           options: [
-            "O Museu Nacional, fundado no Rio de Janeiro em 1818 (como Museu Real), que perdeu parcela expressiva de seu acervo histórico e científico no incêndio de 2018",
-            "O Museu de Arte de São Paulo (MASP), criado no século XIX por Dom João VI e atingido por um incêndio em sua pinacoteca em 2018",
-            "O Museu Imperial de Petrópolis, instituído por Dom João VI no Rio de Janeiro e destruído parcialmente por um incêndio em 2018",
-            "A Pinacoteca do Estado de São Paulo, fundada pela família real portuguesa em 1818 e interditada após o incêndio de 2018"
+            "O Museu Nacional, instituído no Rio de Janeiro em 1818 por Dom João VI (como Museu Real), que teve parcela significativa de seu acervo histórico, antropológico e científico destruída no incêndio de 2018",
+            "O Museu de Arte de São Paulo (MASP), fundado no início do século XIX por Dom João VI e atingido por um incêndio em sua pinacoteca modernista em 2018",
+            "O Museu Imperial de Petrópolis, criado por Dom João VI no Rio de Janeiro e parcialmente destruído por um incêndio em suas galerias em 2018",
+            "A Pinacoteca do Estado de São Paulo, inaugurada pela corte portuguesa em 1818 e interditada após o incêndio ocorrido em 2018"
           ],
           correct: 0,
           exp: "Fundado por Dom João VI em 1818 (como Museu Real), o Museu Nacional, no Rio de Janeiro, foi atingido por um grande incêndio em 2018 que destruiu parcela expressiva de seu acervo."
@@ -1468,10 +1167,10 @@
           id: "art-2", quizId: "gerais", subject: "Arte",
           q: "Qual era a função da Galeria Domus no circuito artístico brasileiro?",
           options: [
-            "Atuar como espaço pioneiro em São Paulo (a partir de 1947) dedicado a expor, divulgar e comercializar obras modernistas, consolidando o mercado de arte moderna no Brasil",
-            "Funcionar como academia oficial responsável por aplicar júris rígidos e premiar exclusivamente pinturas neoclássicas do século XIX",
-            "Servir como sala de concertos barrocos voltada à apresentação de óperas italianas da Camerata Fiorentina sem vínculo com artes visuais",
-            "Operar como arquivo público destinado à guarda de documentos imperiais após o incêndio do Museu Nacional"
+            "Atuar como espaço expositivo pioneiro em São Paulo (a partir de 1947) voltado à exibição, difusão e comercialização de obras modernistas, profissionalizando o mercado de arte moderna no Brasil",
+            "Funcionar como academia imperial encarregada de aplicar júris conservadores e premiar exclusivamente pinturas acadêmicas neoclássicas do século XIX",
+            "Servir como teatro lírico barroco dedicado à encenação de óperas italianas da Camerata Fiorentina sem relação com as artes plásticas",
+            "Operar como arquivo público destinado à salvaguarda de documentos monárquicos após o incêndio ocorrido no Museu Nacional"
           ],
           correct: 0,
           exp: "A Galeria Domus desempenhou papel pioneiro no circuito artístico moderno brasileiro ao expor, promover e comercializar obras modernistas, fortalecendo o mercado de arte moderna."
@@ -1480,10 +1179,10 @@
           id: "art-3", quizId: "gerais", subject: "Arte",
           q: "Qual Bienal de arte foi criada em 1895 e se tornou referência na divulgação da arte moderna?",
           options: [
-            "A Bienal de Veneza, fundada na Itália em 1895 e consolidada como um dos principais eventos internacionais de difusão da arte moderna e contemporânea",
-            "A Bienal Internacional de São Paulo, criada em 1895 como desdobramento direto do Salão dos Recusados de Paris",
-            "A Bienal do Mercosul, inaugurada em 1895 para promover exclusivamente a escultura acadêmica renascentista",
-            "A Bienal de Havana, fundada em 1895 com o objetivo de substituir os salões oficiais das academias francesas"
+            "A Bienal de Veneza, fundada na Itália em 1895 e consolidada como um dos mais influentes fóruns internacionais de consagração e difusão da arte moderna e contemporânea",
+            "A Bienal Internacional de São Paulo, inaugurada em 1895 como desdobramento institucional direto do Salão dos Recusados de Paris",
+            "A Bienal do Mercosul, criada em 1895 com o propósito de valorizar exclusivamente a estatuária acadêmica de tradição renascentista",
+            "A Bienal de Havana, fundada em 1895 para substituir os salões oficiais das academias de belas-artes francesas"
           ],
           correct: 0,
           exp: "Criada em 1895 na Itália, a Bienal de Veneza consolidou-se como uma das mais importantes referências internacionais para a divulgação da arte moderna e contemporânea."
@@ -1492,10 +1191,10 @@
           id: "art-4", quizId: "gerais", subject: "Arte",
           q: "Qual sequência representa a evolução histórica dos espaços de apresentação musical?",
           options: [
-            "Igrejas e cortes palacianas -> salas de concerto públicas com cobrança de entrada (século XVIII) -> teatros e casas de espetáculo -> grandes arenas/estádios e plataformas digitais",
+            "Templos religiosos e cortes aristocráticas -> salas de concerto públicas com venda de ingressos (século XVIII) -> teatros modernos e casas de espetáculo -> grandes arenas/estádios e plataformas digitais",
             "Plataformas digitais de streaming -> grandes estádios e arenas -> salas de concerto burguesas -> igrejas e cortes palacianas",
-            "Teatros líricos modernos -> estúdios de gravação fonográfica -> cortes renascentistas -> praças públicas medievais",
-            "Cinemas sonoros -> salas de concerto exclusivas do século XVIII -> arenas esportivas -> templos e cortes reais"
+            "Teatros líricos contemporâneos -> estúdios de gravação fonográfica -> cortes renascentistas -> praças públicas medievais",
+            "Salas de cinema sonoro -> salas de concerto restritas do século XVIII -> arenas esportivas -> templos e cortes reais"
           ],
           correct: 0,
           exp: "Historicamente, a apresentação musical migrou de espaços religiosos e palacianos para salas de concerto pagas (no século XVIII, voltadas ao público burguês), teatros, grandes arenas e mídias digitais."
@@ -1504,10 +1203,10 @@
           id: "art-5", quizId: "gerais", subject: "Arte",
           q: "Qual é o espetáculo de 1927 escrito por Oscar Hammerstein II (com música de Jerome Kern) que estabeleceu as bases do musical moderno?",
           options: [
-            "Show Boat, obra de 1927 que integrou enredo dramático consistente, canções e dança, estabelecendo os fundamentos do teatro musical moderno",
-            "Eurídice, composição de 1927 criada na Camerata Fiorentina para resgatar o teatro trágico da Grécia Antiga",
-            "Dafne, espetáculo de 1927 em que a narrativa era conduzida exclusivamente pelo canto lírico sem diálogos falados",
-            "O Guarani, musical de 1927 escrito por Oscar Hammerstein II e arranjado por Pixinguinha para a era do rádio"
+            "Show Boat, produção de 1927 que articulou dramaturgia séria de temática social, canções e coreografia à narrativa, inaugurando os paradigmas do teatro musical moderno",
+            "Eurídice, obra de 1927 concebida na Camerata Fiorentina para reconstituir a declamação trágica da Grécia Antiga",
+            "Dafne, espetáculo de 1927 cuja dramaturgia era conduzida integralmente pelo canto lírico contínuo sem diálogos falados",
+            "O Guarani, musical de 1927 escrito por Oscar Hammerstein II e orquestrado por Pixinguinha para transmissões radiofônicas"
           ],
           correct: 0,
           exp: "Estreado em 1927, 'Show Boat', com libreto e letras de Oscar Hammerstein II, estabeleceu as bases do teatro musical moderno ao integrar enredo dramático sério, música e dança."
@@ -1516,10 +1215,10 @@
           id: "art-6", quizId: "gerais", subject: "Arte",
           q: "Qual profissional é responsável pela criação de ruídos para filmes utilizando objetos físicos e gravações sincronizadas à imagem?",
           options: [
-            "O artista de Foley (sonoplasta de Foley), que recria e grava em estúdio sons cotidianos com objetos diversos sincronizados às cenas audiovisuais",
-            "O maestro arranjador, encarregado de reescrever a harmonia e a instrumentação da música-tema sem produzir efeitos sonoros",
-            "O curador de exposição, responsável por selecionar obras plásticas e organizar o catálogo crítico de uma bienal",
-            "O libretista de ópera, que escreve os textos cantados pelos solistas e pelo coro antes da composição da partitura"
+            "O artista de Foley (sonoplasta de Foley), especialista que performa e grava em estúdio efeitos sonoros cotidianos com objetos físicos em sincronia precisa com a imagem audiovisual",
+            "O maestro arranjador, encarregado de reorquestrar a harmonia e a instrumentação da trilha musical sem produzir efeitos sonoros incidentais",
+            "O curador de exposição, responsável pela seleção conceitual das obras plásticas e pela edição do catálogo crítico de uma bienal",
+            "O libretista de ópera, autor dos textos dramáticos cantados pelos solistas e pelo coro antes da composição da partitura"
           ],
           correct: 0,
           exp: "O artista de Foley reproduz e grava ruídos cotidianos e efeitos sonoros em estúdio com objetos diversos, sincronizando-os às cenas de filmes e séries."
@@ -1528,10 +1227,10 @@
           id: "art-7", quizId: "gerais", subject: "Arte",
           q: "O que é leitmotiv, recurso amplamente utilizado por Richard Wagner?",
           options: [
-            "Um tema ou motivo musical recorrente associado a um personagem, ideia, objeto ou sentimento que retorna e se transforma ao longo da obra dramática",
-            "Uma técnica de pintura ao ar livre empregada pelos artistas recusados nos salões oficiais franceses do século XIX",
-            "A regra dramática que proíbe a repetição de qualquer célula melódica ou harmônica durante uma ópera completa",
-            "O conjunto de ruídos incidentais gravados em estúdio com objetos físicos para substituir os diálogos no cinema"
+            "Um motivo ou tema musical recorrente associado a um personagem, ideia dramática, objeto ou emoção que reaparece e sofre variações ao longo da composição",
+            "Uma técnica pictórica de observação ao ar livre adotada pelos artistas excluídos dos salões oficiais franceses do século XIX",
+            "A convenção formal que interdita a repetição de qualquer célula melódica ou rítmica ao longo de uma ópera completa",
+            "O conjunto de ruídos cotidianos gravados em estúdio com objetos físicos para substituir os diálogos falados no cinema"
           ],
           correct: 0,
           exp: "O leitmotiv ('motivo condutor'), desenvolvido por Richard Wagner, é uma frase ou tema musical recorrente vinculado a personagens, situações ou ideias que reaparece e se transforma na obra."
@@ -1542,10 +1241,10 @@
           id: "eng-1", quizId: "ingles", subject: "Língua Inglesa",
           q: "Associe corretamente as profissões em inglês ao seu significado em português: 'Plumber', 'Carpenter' e 'Architect'.",
           options: [
-            "Encanador ('Plumber'), carpinteiro ('Carpenter') e arquiteto ('Architect'), distinguindo-se de 'Builder' (construtor) e 'Engineer' (engenheiro)",
-            "Construtor ('Plumber'), engenheiro ('Carpenter') e desenvolvedor ('Architect'), termos ligados exclusivamente à área de tecnologia",
-            "Carpinteiro ('Plumber'), arquiteto ('Carpenter') e encanador ('Architect'), formando uma sequência invertida em relação ao inglês",
-            "Engenheiro ('Plumber'), construtor ('Carpenter') e analista de redes ('Architect'), profissões típicas do setor digital"
+            "Encanador ('Plumber'), carpinteiro ('Carpenter') e arquiteto ('Architect'), diferenciando-se lexicalmente de 'Builder' (construtor) e 'Engineer' (engenheiro)",
+            "Construtor ('Plumber'), engenheiro ('Carpenter') e desenvolvedor ('Architect'), termos associados exclusivamente ao setor de tecnologia da informação",
+            "Carpinteiro ('Plumber'), arquiteto ('Carpenter') e encanador ('Architect'), formando uma correspondência semanticamente invertida em relação ao inglês",
+            "Engenheiro ('Plumber'), construtor ('Carpenter') e analista de redes ('Architect'), ocupações características da economia digital"
           ],
           correct: 0,
           exp: "No vocabulário de profissões: 'Plumber' significa encanador, 'Carpenter' significa carpinteiro e 'Architect' significa arquiteto (já 'Builder' é construtor e 'Engineer' é engenheiro)."
@@ -1554,10 +1253,10 @@
           id: "eng-2", quizId: "ingles", subject: "Língua Inglesa",
           q: "Qual alternativa apresenta a tradução correta dos adjetivos de personalidade: 'Responsible', 'Curious', 'Adventurous' e 'Relaxed'?",
           options: [
-            "Responsável ('Responsible'), curioso ('Curious'), aventureiro ('Adventurous') e relaxado ('Relaxed')",
-            "Relaxado ('Responsible'), aventureiro ('Curious'), responsável ('Adventurous') e curioso ('Relaxed')",
-            "Curioso ('Responsible'), responsável ('Curious'), chocado ('Adventurous') e chocante ('Relaxed')",
-            "Aventureiro ('Responsible'), relaxado ('Curious'), curioso ('Adventurous') e responsável ('Relaxed')"
+            "Responsável ('Responsible'), curioso ('Curious'), aventureiro ('Adventurous') e relaxado ('Relaxed'), adjetivos qualificadores de traços comportamentais",
+            "Relaxado ('Responsible'), aventureiro ('Curious'), responsável ('Adventurous') e curioso ('Relaxed'), correspondência invertida dos traços de personalidade",
+            "Curioso ('Responsible'), responsável ('Curious'), chocado ('Adventurous') e chocante ('Relaxed'), misturando traços de caráter com adjetivos participiais",
+            "Aventureiro ('Responsible'), relaxado ('Curious'), curioso ('Adventurous') e responsável ('Relaxed'), permutando os significados originais"
           ],
           correct: 0,
           exp: "'Responsible' = responsável, 'Curious' = curioso, 'Adventurous' = aventureiro e 'Relaxed' = relaxado."
@@ -1566,10 +1265,10 @@
           id: "eng-3", quizId: "ingles", subject: "Língua Inglesa",
           q: "Seguindo a ordem correta dos adjetivos em inglês (OPINION – SIZE – MATERIAL – NOUN), qual frase está gramaticalmente correta?",
           options: [
-            "A beautiful small leather bag (Opinion: 'beautiful' + Size: 'small' + Material: 'leather' + Noun: 'bag')",
-            "A leather small beautiful bag (Material + Size + Opinion + Noun, invertendo a hierarquia padrão do inglês)",
-            "A small leather beautiful bag (Size + Material + Opinion + Noun, colocando a opinião imediatamente antes do substantivo)",
-            "A beautiful leather small bag (Opinion + Material + Size + Noun, posicionando o material antes do tamanho)"
+            "A beautiful small leather bag (Opinion: 'beautiful' + Size: 'small' + Material: 'leather' + Noun: 'bag', respeitando a hierarquia sintática do sintagma nominal)",
+            "A leather small beautiful bag (Material + Size + Opinion + Noun, subvertendo a ordem canônica dos modificadores pré-nominais)",
+            "A small leather beautiful bag (Size + Material + Opinion + Noun, posicionando o adjetivo de opinião imediatamente antes do núcleo nominal)",
+            "A beautiful leather small bag (Opinion + Material + Size + Noun, antepondo o substantivo adjunto de material ao adjetivo de dimensão)"
           ],
           correct: 0,
           exp: "A sequência correta antes do substantivo ('bag' - NOUN) é: opinião ('beautiful' - OPINION) + tamanho ('small' - SIZE) + material ('leather' - MATERIAL)."
@@ -1578,10 +1277,10 @@
           id: "eng-4", quizId: "ingles", subject: "Língua Inglesa",
           q: "Sobre o uso dos adjetivos terminados em -ED e -ING (como 'Shocked' e 'Shocking'), assinale a alternativa que completa corretamente: 'The news was _____, so everyone felt _____.'",
           options: [
-            "shocking / shocked — pois '-ing' descreve a característica do que provoca a sensação e '-ed' expressa como a pessoa se sente",
-            "shocked / shocking — pois '-ed' qualifica eventos ou notícias e '-ing' indica o estado emocional de quem recebe a informação",
-            "shocked / shocked — pois ambos os adjetivos terminados em '-ed' servem tanto para a causa quanto para o sentimento provocado",
-            "shocking / shocking — pois a terminação '-ing' substitui qualquer adjetivo participial na descrição de emoções humanas"
+            "shocking / shocked — pois o sufixo '-ing' qualifica o agente ou evento causador da sensação e o sufixo '-ed' descreve o estado emocional experimentado pelo sujeito",
+            "shocked / shocking — pois o sufixo '-ed' caracteriza acontecimentos externos e o sufixo '-ing' expressa a reação psicológica de quem recebe a notícia",
+            "shocked / shocked — pois os adjetivos participiais terminados em '-ed' aplicam-se indistintamente tanto à fonte quanto ao receptor da emoção",
+            "shocking / shocking — pois a forma em '-ing' substitui integralmente o particípio passado na descrição de estados emocionais humanos"
           ],
           correct: 0,
           exp: "Adjetivos com -ING ('shocking' = chocante) descrevem o que provoca a sensação (a notícia), enquanto -ED ('shocked' = chocado) expressa como a pessoa se sente."
@@ -1602,10 +1301,10 @@
           id: "eng-6", quizId: "ingles", subject: "Língua Inglesa",
           q: "What is Divergent Thinking (Pensamento Divergente)?",
           options: [
-            "É a capacidade cognitiva de explorar múltiplas possibilidades e encontrar diferentes soluções para o mesmo problema utilizando a criatividade",
-            "É a aplicação rígida de uma única fórmula padronizada para chegar sempre ao mesmo resultado sem variação criativa",
-            "É a regra gramatical da língua inglesa que determina a ordem fixa entre tamanho, material e substantivo",
-            "É o tempo verbal utilizado exclusivamente para descrever hábitos antigos que deixaram de ocorrer no presente"
+            "É o processo cognitivo não linear que permite gerar múltiplas hipóteses e encontrar diferentes soluções originais para um mesmo problema por meio da criatividade",
+            "É a aplicação algorítmica de uma única regra padronizada para convergir sempre a uma resposta única sem variação criativa",
+            "É a norma sintática da língua inglesa que fixa a posição relativa entre tamanho, material e núcleo substantivo",
+            "É a construção verbal empregada exclusivamente para relatar rotinas habituais do passado que cessaram no presente"
           ],
           correct: 0,
           exp: "Divergent Thinking (pensamento divergente) é a habilidade de explorar múltiplas ideias e encontrar diferentes soluções criativas para um mesmo problema."
@@ -1614,10 +1313,10 @@
           id: "eng-7", quizId: "ingles", subject: "Língua Inglesa",
           q: "Quando usamos 'Will' (S + will + verb) e quando usamos 'Going to' (S + to be + going to + verb) para falar do futuro em inglês?",
           options: [
-            "'Will' expressa decisões imediatas, promessas e previsões (ex.: 'The sun will rise tomorrow'), enquanto 'Going to' expressa planos e intenções futuras (ex.: 'She is going to travel')",
-            "'Will' é empregado exclusivamente para planos previamente organizados, enquanto 'Going to' indica apenas hábitos encerrados no passado",
-            "'Going to' exige o verbo principal flexionado no gerúndio (-ing), ao passo que 'Will' exige o verbo auxiliar 'to be' antes do sujeito",
-            "Ambas as estruturas são intercambiáveis apenas em frases negativas sobre adaptação a novas rotinas de trabalho"
+            "'Will' expressa decisões espontâneas tomadas no momento da fala, promessas e previsões (ex.: 'The sun will rise tomorrow'), enquanto 'Going to' expressa planos e intenções previamente deliberados (ex.: 'She is going to travel')",
+            "'Will' restringe-se exclusivamente a planos agendados com antecedência, enquanto 'Going to' indica apenas hábitos encerrados no passado",
+            "'Going to' exige o verbo principal flexionado no gerúndio (-ing), ao passo que 'Will' demanda o verbo auxiliar 'to be' anteposto ao sujeito",
+            "Ambas as construções são intercambiáveis apenas em sentenças negativas sobre adaptação gradual a novas rotinas profissionais"
           ],
           correct: 0,
           exp: "Usa-se 'will' + verbo base para decisões tomadas na hora, promessas e previsões; usa-se 'to be + going to' + verbo base para planos e intenções previamente decididos."
@@ -1626,10 +1325,10 @@
           id: "eng-8", quizId: "ingles", subject: "Língua Inglesa",
           q: "Observe a frase: 'I used to drink coffee every morning.' Qual ideia a estrutura 'Used to + verb' expressa?",
           options: [
-            "Um hábito ou rotina frequente que acontecia no passado, mas que não faz mais parte do presente do falante",
-            "Uma ação que está em pleno andamento no exato momento em que a frase está sendo pronunciada",
-            "Um processo gradual de adaptação a uma nova rotina de trabalho que começou recentemente",
-            "Uma decisão espontânea tomada no momento da fala sobre o que fazer na manhã seguinte"
+            "Um hábito, rotina ou estado recorrente situado no passado que já foi interrompido e não ocorre mais no presente do falante",
+            "Uma atividade que está em curso contínuo no exato instante em que o enunciado está sendo articulado",
+            "Um processo progressivo de familiarização com uma nova rotina que ainda causa estranhamento ao sujeito",
+            "Uma deliberação instantânea tomada no momento da enunciação a respeito de uma ação na manhã seguinte"
           ],
           correct: 0,
           exp: "'Used to + verbo na forma base' ('I used to drink') indica um hábito ou estado frequente no passado que não faz mais parte do presente."
@@ -1638,10 +1337,10 @@
           id: "eng-9", quizId: "ingles", subject: "Língua Inglesa",
           q: "Qual é a diferença de sentido e estrutura entre 'I am used to drinking' e 'I am getting used to drinking'?",
           options: [
-            "'Be used to + verb-ing' indica que o sujeito já está acostumado a algo, enquanto 'Get used to + verb-ing' expressa o processo de acostumar-se ou adaptar-se",
-            "'Be used to' refere-se a um hábito abandonado no passado, enquanto 'Get used to' expressa uma previsão futura sem evidências",
-            "Ambas exigem o verbo principal no infinitivo sem '-ing' e possuem exatamente o mesmo significado de hábito passado",
-            "'Be used to + verb-ing' indica rejeição a uma mudança, enquanto 'Get used to + verb-ing' marca uma promessa feita com 'will'"
+            "'Be used to + verb-ing' expressa um estado já consolidado de estar acostumado a algo, enquanto 'Get used to + verb-ing' denota o processo dinâmico de acostumar-se ou adaptar-se",
+            "'Be used to' remete a um hábito abandonado no passado distante, enquanto 'Get used to' formula uma previsão futura sem evidências",
+            "Ambas as perífrases exigem o verbo principal no infinitivo sem '-ing' e compartilham exatamente o mesmo valor semântico de hábito passado",
+            "'Be used to + verb-ing' indica rejeição definitiva a uma mudança, enquanto 'Get used to + verb-ing' expressa uma promessa com 'will'"
           ],
           correct: 0,
           exp: "'Be used to + verb-ing' ('I am used to drinking') expressa estar acostumado; 'Get used to + verb-ing' ('I am getting used to drinking') indica estar em processo de adaptação."
@@ -1650,10 +1349,10 @@
           id: "eng-10", quizId: "ingles", subject: "Língua Inglesa",
           q: "Complete a frase corretamente de acordo com as regras de 'used to / be used to / get used to': 'At first the new job was hard, but now she is _____ early.'",
           options: [
-            "getting used to waking up — pois 'get used to' seguido de verbo com '-ing' expressa o processo atual de adaptação à nova rotina",
-            "used to wake up — pois 'used to' seguido de infinitivo indica que a ação acontece apenas no futuro planejado",
-            "going to woke up — pois 'going to' exige o verbo principal conjugado no passado simples após o auxiliar 'to be'",
-            "will waking up — pois 'will' combinado com '-ing' expressa um hábito passado que já foi completamente superado"
+            "getting used to waking up — pois 'get used to' acompanhado de verbo no gerúndio ('-ing') expressa o processo em curso de adaptação à nova rotina",
+            "used to wake up — pois 'used to' seguido de infinitivo denota uma ação que ocorrerá apenas no futuro planejado",
+            "going to woke up — pois a estrutura 'going to' exige o verbo principal flexionado no passado simples após 'to be'",
+            "will waking up — pois o modal 'will' combinado ao sufixo '-ing' expressa um hábito passado já completamente abandonado"
           ],
           correct: 0,
           exp: "Como indica o processo de adaptação ('acostumando-se a acordar cedo'), emprega-se 'is getting used to' seguido do verbo com -ing ('waking up')."
@@ -1664,10 +1363,10 @@
           id: "qui-1", quizId: "quimica", subject: "Química",
           q: "Os compostos iônicos são formados a partir de ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:",
           options: [
-            "Alta temperatura de fusão",
-            "Alta taxa de inflamabilidade",
-            "Baixa temperatura de ebulição",
-            "Facilidade de separação dos íons que constituem uma estrutura cristalina"
+            "Alta temperatura de fusão (decorrente da intensa energia reticular necessária para romper as atrações eletrostáticas entre cátions e ânions)",
+            "Alta taxa de inflamabilidade (característica típica de compostos orgânicos moleculares voláteis com ligações covalentes apolares)",
+            "Baixa temperatura de ebulição (própria de substâncias moleculares unidas por interações intermoleculares fracas)",
+            "Facilidade de separação dos íons que constituem uma estrutura cristalina (contrariando a elevada rigidez dos retículos iônicos sólidos)"
           ],
           correct: 0,
           exp: "Devido às fortes atrações eletrostáticas entre cátions e ânions no retículo cristalino, os compostos iônicos apresentam elevadas temperaturas de fusão e ebulição."
@@ -1676,10 +1375,10 @@
           id: "qui-2", quizId: "quimica", subject: "Química",
           q: "Quais são os tipos de ligação presentes no gás hidrogênio (H₂) e no cloreto de sódio (NaCl), respectivamente?",
           options: [
-            "Covalente e iônica",
-            "Covalente e covalente",
-            "Covalente e metálica",
-            "Iônica e covalente"
+            "Covalente (compartilhamento de par eletrônico entre dois átomos de hidrogênio) e iônica (transferência eletrônica entre Na⁺ e Cl⁻)",
+            "Covalente e covalente (pressupondo compartilhamento de elétrons entre o metal alcalino sódio e o halogênio cloro)",
+            "Covalente e metálica (atribuindo ao cloreto de sódio sólido uma nuvem de elétrons livres típica de metais puros)",
+            "Iônica e covalente (invertendo a natureza das interações interatômicas presentes na molécula diatômica H₂ e no sal NaCl)"
           ],
           correct: 0,
           exp: "No gás hidrogênio (H₂), dois átomos de ametal compartilham pares de elétrons (ligação covalente). No cloreto de sódio (NaCl), há transferência de elétron do metal sódio (Na⁺) para o ametal cloro (Cl⁻), formando ligação iônica."
@@ -1688,11 +1387,11 @@
           id: "qui-3", quizId: "quimica", subject: "Química",
           q: "Anúncio: \"Compramos sucatas em geral: alumínio, cobre, chumbo e latão\". O último item listado no anúncio é uma liga metálica formada pela mistura de:",
           options: [
-            "Cobre e zinco",
-            "Mercúrio, prata e estanho",
-            "Aço e tungstênio",
-            "Ferro e carbono",
-            "Ouro e cobre"
+            "Cobre e zinco (solução sólida metálica de elevada maleabilidade e resistência à corrosão)",
+            "Mercúrio, prata e estanho (composição característica das amálgamas metálicas odontológicas)",
+            "Aço e tungstênio (liga ultradura empregada em ferramentas de corte de alta velocidade)",
+            "Ferro e carbono (composição fundamental dos aços e ferros fundidos siderúrgicos)",
+            "Ouro e cobre (liga utilizada em ourivesaria para elevar a dureza mecânica do ouro)"
           ],
           correct: 0,
           exp: "O latão é uma liga metálica amplamente utilizada na indústria e em ferragens, composta principalmente pela mistura de cobre (Cu) e zinco (Zn)."
@@ -1701,11 +1400,11 @@
           id: "qui-4", quizId: "quimica", subject: "Química",
           q: "Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os listados a seguir: 1 = F₂ | 2 = Al | 3 = CO₂ | 4 = CH₄ | 5 = NH₃. O mais eficiente para a finalidade pretendida é o:",
           options: [
-            "2 (Al — alumínio, metal com elétrons livres na ligação metálica)",
-            "4 (CH₄ — metano, composto molecular)",
-            "3 (CO₂ — dióxido de carbono, composto molecular)",
-            "5 (NH₃ — amônia, composto molecular)",
-            "1 (F₂ — gás flúor, substância simples molecular)"
+            "2 (Al — alumínio metálico, cuja estrutura apresenta cátions imersos em um mar de elétrons deslocalizados de alta mobilidade)",
+            "4 (CH₄ — metano, hidrocarboneto molecular apolar sem portadores de carga livres)",
+            "3 (CO₂ — dióxido de carbono, substância molecular covalente isolante)",
+            "5 (NH₃ — amônia, composto molecular polar que não conduz corrente elétrica na forma pura)",
+            "1 (F₂ — gás flúor, substância simples diatômica molecular isolante)"
           ],
           correct: 0,
           exp: "Entre as opções, apenas o alumínio (item 2, Al) é um metal, possuindo elétrons livres em sua rede metálica que garantem excelente condução de corrente elétrica no estado sólido. Os demais são compostos moleculares isolantes."
@@ -1714,11 +1413,11 @@
           id: "qui-5", quizId: "quimica", subject: "Química",
           q: "A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetido ao procedimento mencionado?",
           options: [
-            "Garrafa PET",
-            "Fralda descartável",
-            "Fotografia",
-            "Espelho",
-            "Absorvente"
+            "Garrafa PET (polímero termoplástico reprocessável mecanicamente ou quimicamente na cadeia de reciclagem)",
+            "Fralda descartável (rejeito sanitário composto por celulose contaminada e polímeros superabsorventes não recicláveis)",
+            "Fotografia (papel revestido por emulsões químicas e sais de prata que inviabilizam a reciclagem convencional)",
+            "Espelho (vidro plano com película metálica de prata/alumínio e verniz protetor incompatíveis com o reprocessamento comum)",
+            "Absorvente (resíduo higiênico contaminado classificado como rejeito sem reaproveitamento reciclável)"
           ],
           correct: 0,
           exp: "A garrafa PET (politereftalato de etileno) é um plástico amplamente reciclável. Já fraldas descartáveis, absorventes, fotografias e espelhos (devido ao revestimento metálico/químico) são considerados rejeitos não recicláveis na coleta seletiva convencional."
@@ -1730,11 +1429,11 @@
           figure: "trapezio",
           q: "Um terreno tem a forma de um trapézio retângulo ABCD, com as dimensões indicadas na figura (base maior = 20 m, base menor = 12 m e altura = 10 m). Sabendo que cada metro quadrado desse terreno vale R$ 40,00, o valor total do terreno é:",
           options: [
-            "R$ 6.400,00",
-            "R$ 16.000,00",
-            "R$ 12.000,00",
-            "R$ 8.000,00",
-            "R$ 4.800,00"
+            "R$ 6.400,00 (correspondente a uma área de 160 m² multiplicada por R$ 40,00/m²)",
+            "R$ 16.000,00 (valor obtido ao desconsiderar a divisão por 2 na fórmula da área do trapézio)",
+            "R$ 12.000,00 (resultado equivalente ao produto direto da base maior pela altura e pelo preço unitário)",
+            "R$ 8.000,00 (valor calculado como se o terreno fosse um retângulo de 20 m por 10 m)",
+            "R$ 4.800,00 (valor correspondente apenas à parcela retangular interna de 12 m por 10 m)"
           ],
           correct: 0,
           exp: "A área do trapézio é dada por A = ((B + b) × h) / 2 = ((20 + 12) × 10) / 2 = 320 / 2 = 160 m². Multiplicando pelo valor do metro quadrado (160 × R$ 40,00), obtém-se o valor total de R$ 6.400,00."
@@ -1743,11 +1442,11 @@
           id: "mat-2", quizId: "matematica", subject: "Matemática",
           q: "Um cubo mágico tradicional tem 6 faces, e cada face é formada por 9 quadradinhos coloridos, totalizando 54 quadradinhos visíveis na superfície externa. Sabendo que cada quadradinho tem 6 cm², a área total da superfície externa desse cubo mágico é:",
           options: [
-            "324 cm²",
-            "486 cm²",
-            "432 cm²",
-            "216 cm²",
-            "108 cm²"
+            "324 cm² (produto dos 54 quadradinhos externos pela área individual de 6 cm² cada)",
+            "486 cm² (resultado obtido ao multiplicar 54 por 9 quadradinhos por face)",
+            "432 cm² (valor correspondente a 72 unidades de 6 cm²)",
+            "216 cm² (área equivalente a apenas 4 faces do cubo mágico tradicional)",
+            "108 cm² (área equivalente a apenas 2 faces opostas do cubo)"
           ],
           correct: 0,
           exp: "Como a superfície externa possui 6 faces × 9 quadradinhos = 54 quadradinhos e cada um mede 6 cm², a área total é 54 × 6 = 324 cm²."
@@ -1757,11 +1456,11 @@
           figure: "placa_circulos",
           q: "Uma indústria utiliza placas retangulares de metal de 6 cm por 3 cm, como mostra a figura, na qual toda a região sombreada fora dos dois círculos é desperdiçada. Considerando π = 3, a área desperdiçada em cada placa é de:",
           options: [
-            "4,5 cm²",
-            "18 cm²",
-            "13,5 cm²",
-            "9 cm²",
-            "6,75 cm²"
+            "4,5 cm² (diferença entre os 18 cm² da placa retangular e os 13,5 cm² ocupados pelos dois círculos de raio 1,5 cm)",
+            "18 cm² (área total da placa metálica retangular antes do recorte dos dois círculos)",
+            "13,5 cm² (área aproveitada correspondente à soma das superfícies dos dois círculos tangentes)",
+            "9 cm² (metade exata da área da placa retangular de 6 cm por 3 cm)",
+            "6,75 cm² (área correspondente a apenas um dos dois círculos inscritos na placa)"
           ],
           correct: 0,
           exp: "A área da placa retangular é 6 × 3 = 18 cm². Como cabem dois círculos tangentes ao longo dos 6 cm de comprimento e 3 cm de altura, cada círculo tem diâmetro d = 3 cm (raio r = 1,5 cm). Com π = 3, a área dos dois círculos é 2 × (3 × 1,5²) = 2 × 6,75 = 13,5 cm². Subtraindo da área do retângulo: 18 - 13,5 = 4,5 cm²."
@@ -1778,7 +1477,8 @@
         finished: false,
         uploadedPdfUrl: null,
         uploadedPdfName: "",
-        pdfError: ""
+        pdfError: "",
+        nextRefreshAt: Date.now() + REFRESH_INTERVAL_MS
       };
 
       // Referências de DOM
@@ -1788,21 +1488,15 @@
       var quickNavSectionEl = document.getElementById("quick-nav-section");
       var quickNavEl = document.getElementById("quick-nav");
       var progressSectionEl = document.getElementById("progress-section");
+      var cycleTimerEl = document.getElementById("cycle-timer");
       var scoreDisplayEl = document.getElementById("score-display");
       var progressLabelEl = document.getElementById("progress-label");
-      var progressPercentEl = document.getElementById("progress-percent");
-      var progressBarEl = document.getElementById("progress-bar");
-      var mainCardEl = document.getElementById("main-card");
-      var keyboardTipEl = document.getElementById("keyboard-tip");
+      var progressPctEl = document.getElementById("progress-pct");
+      var progressFillEl = document.getElementById("progress-fill");
+      var mainStageEl = document.getElementById("main-stage");
       var btnPdfViewEl = document.getElementById("btn-pdf-view");
       var btnShuffleEl = document.getElementById("btn-shuffle");
       var btnRestartEl = document.getElementById("btn-restart");
-
-      function clearNode(node) {
-        while (node.firstChild) {
-          node.removeChild(node.firstChild);
-        }
-      }
 
       function shuffleArray(arr) {
         var copy = arr.slice();
@@ -1815,925 +1509,822 @@
         return copy;
       }
 
-      function getQuizPool(quizId) {
-        if (quizId === "gerais") {
+      function cloneAndShuffleOptions(qObj) {
+        var indexed = qObj.options.map(function (optText, idx) {
+          return { text: optText, isCorrect: idx === qObj.correct };
+        });
+        var shuffled = shuffleArray(indexed);
+        var newCorrect = 0;
+        var newOptions = shuffled.map(function (item, idx) {
+          if (item.isCorrect) {
+            newCorrect = idx;
+          }
+          return item.text;
+        });
+        return {
+          id: qObj.id,
+          quizId: qObj.quizId,
+          subject: qObj.subject,
+          figure: qObj.figure || null,
+          q: qObj.q,
+          options: newOptions,
+          correct: newCorrect,
+          exp: qObj.exp
+        };
+      }
+
+      function getFilteredBaseQuestions() {
+        if (state.subject === "Todas") {
           return QUESTIONS.slice();
         }
         return QUESTIONS.filter(function (item) {
-          return item.quizId === quizId;
+          return item.subject === state.subject;
         });
       }
 
-      function getSubjectsForPool(pool) {
-        var seen = {};
-        var out = [];
-        for (var i = 0; i < pool.length; i++) {
-          var s = pool[i].subject;
-          if (!seen[s]) {
-            seen[s] = true;
-            out.push(s);
-          }
-        }
-        return out;
-      }
-
-      function prepareQuestions(shouldShuffle) {
-        var pool = getQuizPool(state.quizId);
-        var filtered = state.subject === "Todas"
-          ? pool.slice()
-          : pool.filter(function (item) {
-              return item.subject === state.subject;
-            });
-
-        var prepared = filtered.map(function (item) {
-          var indexedOptions = item.options.map(function (text, idx) {
-            return { text: text, isCorrect: idx === item.correct };
-          });
-          var mixedOptions = shuffleArray(indexedOptions);
-          var newCorrect = 0;
-          for (var i = 0; i < mixedOptions.length; i++) {
-            if (mixedOptions[i].isCorrect) {
-              newCorrect = i;
-              break;
-            }
-          }
-          return {
-            id: item.id,
-            quizId: item.quizId,
-            subject: item.subject,
-            figure: item.figure || null,
-            q: item.q,
-            options: mixedOptions.map(function (opt) { return opt.text; }),
-            correct: newCorrect,
-            exp: item.exp
-          };
+      function prepareQuestions(doShuffle) {
+        var base = getFilteredBaseQuestions();
+        var ordered = doShuffle ? shuffleArray(base) : base;
+        state.list = ordered.map(function (qObj) {
+          return cloneAndShuffleOptions(qObj);
         });
-
-        state.list = shouldShuffle ? shuffleArray(prepared) : prepared;
         state.index = 0;
         state.finished = false;
       }
 
-      function createSvgEl(tag, attrs) {
-        var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-        for (var k in attrs) {
-          if (Object.prototype.hasOwnProperty.call(attrs, k)) {
-            el.setAttribute(k, String(attrs[k]));
+      function getSubjectsWithCounts() {
+        var counts = {};
+        var order = [];
+        QUESTIONS.forEach(function (item) {
+          if (!counts[item.subject]) {
+            counts[item.subject] = 0;
+            order.push(item.subject);
           }
-        }
-        return el;
+          counts[item.subject] += 1;
+        });
+        var result = [{ name: "Todas", count: QUESTIONS.length }];
+        order.forEach(function (subj) {
+          result.push({ name: subj, count: counts[subj] });
+        });
+        return result;
       }
 
-      function buildQuestionFigure(figureType) {
-        var wrapper = document.createElement("div");
-        wrapper.className = "q-figure-box";
+      function createSvgFigure(type) {
+        var svgNS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 360 190");
+        svg.setAttribute("role", "img");
 
-        if (figureType === "trapezio") {
-          var svg = createSvgEl("svg", { viewBox: "0 0 360 190", role: "img", "aria-label": "Trapézio retângulo com base maior 20, base menor 12 e altura 10" });
+        if (type === "trapezio") {
+          svg.setAttribute("aria-label", "Trapézio retângulo com base maior 20 m, base menor 12 m e altura 10 m");
 
-          // Trapézio retângulo: base maior = 20 (240px), base menor = 12 (144px), altura = 10 (110px)
-          svg.appendChild(createSvgEl("polygon", {
-            points: "40,150 280,150 280,40 136,40",
-            fill: "#eff6ff",
-            stroke: "#0f172a",
-            "stroke-width": "2.5",
-            "stroke-linejoin": "round"
-          }));
+          var poly = document.createElementNS(svgNS, "polygon");
+          poly.setAttribute("points", "140,35 300,35 300,145 45,145");
+          poly.setAttribute("fill", "#eff6ff");
+          poly.setAttribute("stroke", "#1e3a8a");
+          poly.setAttribute("stroke-width", "3");
+          svg.appendChild(poly);
 
-          // Ângulos retos nos vértices da direita
-          svg.appendChild(createSvgEl("polyline", {
-            points: "264,40 264,56 280,56",
-            fill: "none",
-            stroke: "#0f172a",
-            "stroke-width": "2"
-          }));
-          svg.appendChild(createSvgEl("polyline", {
-            points: "264,150 264,134 280,134",
-            fill: "none",
-            stroke: "#0f172a",
-            "stroke-width": "2"
-          }));
+          var sq1 = document.createElementNS(svgNS, "rect");
+          sq1.setAttribute("x", "286");
+          sq1.setAttribute("y", "35");
+          sq1.setAttribute("width", "14");
+          sq1.setAttribute("height", "14");
+          sq1.setAttribute("fill", "none");
+          sq1.setAttribute("stroke", "#1e3a8a");
+          sq1.setAttribute("stroke-width", "2");
+          svg.appendChild(sq1);
 
-          // Cotas numéricas
-          var tTop = createSvgEl("text", { x: "208", y: "28", "text-anchor": "middle", fill: "#0f172a", "font-size": "17", "font-weight": "700" });
-          tTop.textContent = "12 m";
-          svg.appendChild(tTop);
+          var sq2 = document.createElementNS(svgNS, "rect");
+          sq2.setAttribute("x", "286");
+          sq2.setAttribute("y", "131");
+          sq2.setAttribute("width", "14");
+          sq2.setAttribute("height", "14");
+          sq2.setAttribute("fill", "none");
+          sq2.setAttribute("stroke", "#1e3a8a");
+          sq2.setAttribute("stroke-width", "2");
+          svg.appendChild(sq2);
 
-          var tRight = createSvgEl("text", { x: "294", y: "100", "text-anchor": "start", fill: "#0f172a", "font-size": "17", "font-weight": "700" });
-          tRight.textContent = "10 m";
-          svg.appendChild(tRight);
+          var labels = [
+            { x: "220", y: "24", text: "12 m" },
+            { x: "330", y: "95", text: "10 m" },
+            { x: "172", y: "172", text: "20 m" }
+          ];
+          labels.forEach(function (lbl) {
+            var t = document.createElementNS(svgNS, "text");
+            t.setAttribute("x", lbl.x);
+            t.setAttribute("y", lbl.y);
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("font-size", "16");
+            t.setAttribute("font-weight", "800");
+            t.setAttribute("fill", "#0f172a");
+            t.textContent = lbl.text;
+            svg.appendChild(t);
+          });
+        } else if (type === "placa_circulos") {
+          svg.setAttribute("aria-label", "Placa retangular de 6 cm por 3 cm com dois círculos tangentes inscritos");
 
-          var tBottom = createSvgEl("text", { x: "160", y: "176", "text-anchor": "middle", fill: "#0f172a", "font-size": "17", "font-weight": "700" });
-          tBottom.textContent = "20 m";
-          svg.appendChild(tBottom);
+          var rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", "70");
+          rect.setAttribute("y", "25");
+          rect.setAttribute("width", "220");
+          rect.setAttribute("height", "110");
+          rect.setAttribute("fill", "#cbd5e1");
+          rect.setAttribute("stroke", "#0f172a");
+          rect.setAttribute("stroke-width", "3");
+          svg.appendChild(rect);
 
-          wrapper.appendChild(svg);
-        } else if (figureType === "placa_circulos") {
-          var svg2 = createSvgEl("svg", { viewBox: "0 0 380 205", role: "img", "aria-label": "Placa retangular de 6 cm por 3 cm com dois círculos tangentes internos" });
+          var c1 = document.createElementNS(svgNS, "circle");
+          c1.setAttribute("cx", "125");
+          c1.setAttribute("cy", "80");
+          c1.setAttribute("r", "55");
+          c1.setAttribute("fill", "#ffffff");
+          c1.setAttribute("stroke", "#1e3a8a");
+          c1.setAttribute("stroke-width", "2.5");
+          svg.appendChild(c1);
 
-          var defs = createSvgEl("defs", {});
-          var pattern = createSvgEl("pattern", { id: "hatch-waste", width: "6", height: "6", patternTransform: "rotate(45 0 0)", patternUnits: "userSpaceOnUse" });
-          pattern.appendChild(createSvgEl("line", { x1: "0", y1: "0", x2: "0", y2: "6", stroke: "#64748b", "stroke-width": "2" }));
-          defs.appendChild(pattern);
-          svg2.appendChild(defs);
+          var c2 = document.createElementNS(svgNS, "circle");
+          c2.setAttribute("cx", "235");
+          c2.setAttribute("cy", "80");
+          c2.setAttribute("r", "55");
+          c2.setAttribute("fill", "#ffffff");
+          c2.setAttribute("stroke", "#1e3a8a");
+          c2.setAttribute("stroke-width", "2.5");
+          svg.appendChild(c2);
 
-          // Fundo sombreado do retângulo (240px x 120px)
-          svg2.appendChild(createSvgEl("rect", {
-            x: "95", y: "22", width: "240", height: "120",
-            fill: "#cbd5e1",
-            stroke: "#0f172a",
-            "stroke-width": "2.5"
-          }));
-          svg2.appendChild(createSvgEl("rect", {
-            x: "95", y: "22", width: "240", height: "120",
-            fill: "url(#hatch-waste)"
-          }));
+          var dot1 = document.createElementNS(svgNS, "circle");
+          dot1.setAttribute("cx", "125");
+          dot1.setAttribute("cy", "80");
+          dot1.setAttribute("r", "3");
+          dot1.setAttribute("fill", "#0f172a");
+          svg.appendChild(dot1);
 
-          // Dois círculos tangentes (r = 60px -> d = 120px)
-          svg2.appendChild(createSvgEl("circle", {
-            cx: "155", cy: "82", r: "60",
-            fill: "#ffffff",
-            stroke: "#0f172a",
-            "stroke-width": "2.5"
-          }));
-          svg2.appendChild(createSvgEl("circle", {
-            cx: "275", cy: "82", r: "60",
-            fill: "#ffffff",
-            stroke: "#0f172a",
-            "stroke-width": "2.5"
-          }));
+          var dot2 = document.createElementNS(svgNS, "circle");
+          dot2.setAttribute("cx", "235");
+          dot2.setAttribute("cy", "80");
+          dot2.setAttribute("r", "3");
+          dot2.setAttribute("fill", "#0f172a");
+          svg.appendChild(dot2);
 
-          // Centros dos círculos
-          svg2.appendChild(createSvgEl("circle", { cx: "155", cy: "82", r: "2.5", fill: "#0f172a" }));
-          svg2.appendChild(createSvgEl("circle", { cx: "275", cy: "82", r: "2.5", fill: "#0f172a" }));
+          var tH = document.createElementNS(svgNS, "text");
+          tH.setAttribute("x", "36");
+          tH.setAttribute("y", "85");
+          tH.setAttribute("text-anchor", "middle");
+          tH.setAttribute("font-size", "16");
+          tH.setAttribute("font-weight", "800");
+          tH.setAttribute("fill", "#0f172a");
+          tH.textContent = "3 cm";
+          svg.appendChild(tH);
 
-          // Cota vertical (3 cm)
-          svg2.appendChild(createSvgEl("line", { x1: "72", y1: "22", x2: "90", y2: "22", stroke: "#0f172a", "stroke-width": "1.5" }));
-          svg2.appendChild(createSvgEl("line", { x1: "72", y1: "142", x2: "90", y2: "142", stroke: "#0f172a", "stroke-width": "1.5" }));
-          svg2.appendChild(createSvgEl("line", { x1: "80", y1: "22", x2: "80", y2: "142", stroke: "#0f172a", "stroke-width": "1.8" }));
-          var tHeight = createSvgEl("text", { x: "66", y: "88", "text-anchor": "end", fill: "#0f172a", "font-size": "16", "font-weight": "700" });
-          tHeight.textContent = "3 cm";
-          svg2.appendChild(tHeight);
-
-          // Cota horizontal (6 cm)
-          svg2.appendChild(createSvgEl("line", { x1: "95", y1: "147", x2: "95", y2: "167", stroke: "#0f172a", "stroke-width": "1.5" }));
-          svg2.appendChild(createSvgEl("line", { x1: "335", y1: "147", x2: "335", y2: "167", stroke: "#0f172a", "stroke-width": "1.5" }));
-          svg2.appendChild(createSvgEl("line", { x1: "95", y1: "158", x2: "335", y2: "158", stroke: "#0f172a", "stroke-width": "1.8" }));
-          var tWidth = createSvgEl("text", { x: "215", y: "184", "text-anchor": "middle", fill: "#0f172a", "font-size": "16", "font-weight": "700" });
-          tWidth.textContent = "6 cm";
-          svg2.appendChild(tWidth);
-
-          wrapper.appendChild(svg2);
+          var tW = document.createElementNS(svgNS, "text");
+          tW.setAttribute("x", "180");
+          tW.setAttribute("y", "164");
+          tW.setAttribute("text-anchor", "middle");
+          tW.setAttribute("font-size", "16");
+          tW.setAttribute("font-weight", "800");
+          tW.setAttribute("fill", "#0f172a");
+          tW.textContent = "6 cm";
+          svg.appendChild(tW);
         }
 
-        return wrapper;
+        return svg;
       }
 
-      function getStats() {
+      function computeStats() {
         var total = state.list.length;
         var answered = 0;
         var correct = 0;
-        for (var i = 0; i < total; i++) {
-          var ans = state.answers[state.list[i].id];
-          if (ans !== undefined) {
-            answered++;
-            if (ans.isCorrect) {
-              correct++;
+        state.list.forEach(function (qObj) {
+          var chosen = state.answers[qObj.id];
+          if (typeof chosen === "number") {
+            answered += 1;
+            if (chosen === qObj.correct) {
+              correct += 1;
             }
           }
-        }
+        });
         return { total: total, answered: answered, correct: correct };
       }
 
       function handleSelectQuiz(newQuizId) {
-        if (newQuizId === "pdf_resumo") {
-          state.quizId = "pdf_resumo";
-          state.finished = false;
-          renderAll();
-          return;
-        }
-        var needsReload = state.quizId === "pdf_resumo" || state.quizId !== newQuizId || state.list.length === 0;
         state.quizId = newQuizId;
-        if (needsReload) {
-          state.subject = "Todas";
-          state.answers = {};
-          prepareQuestions(false);
-        } else {
+        if (newQuizId !== "pdf_resumo") {
           state.finished = false;
         }
         renderAll();
       }
 
-      function handleUploadedPdf(file) {
-        if (!file) {
+      function handleSelectSubject(subjName) {
+        state.quizId = "gerais";
+        state.subject = subjName;
+        prepareQuestions(true);
+        renderAll();
+      }
+
+      function handleChooseOption(optIndex) {
+        var currentQ = state.list[state.index];
+        if (!currentQ || typeof state.answers[currentQ.id] === "number") {
           return;
         }
-        var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-        if (!isPdf) {
-          state.pdfError = "Selecione um arquivo válido no formato PDF (.pdf).";
+        state.answers[currentQ.id] = optIndex;
+        renderAll();
+      }
+
+      function renderQuizSelector() {
+        quizSelectorEl.innerHTML = "";
+
+        var modes = [
+          {
+            id: "gerais",
+            title: "Conhecimentos Gerais (" + QUESTIONS.length + ")",
+            desc: "Geografia, História, Língua Portuguesa, Arte, Inglês, Química e Matemática"
+          },
+          {
+            id: "pdf_resumo",
+            title: "Resumo em PDF (5 Disciplinas)",
+            desc: "Leitura integrada do guia de revisão de 1 página ou upload de PDF local"
+          }
+        ];
+
+        modes.forEach(function (m) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mode-tab" + (state.quizId === m.id ? " active" : "");
+
+          var titleEl = document.createElement("span");
+          titleEl.className = "mode-tab-title";
+          titleEl.textContent = m.title;
+
+          var descEl = document.createElement("span");
+          descEl.className = "mode-tab-desc";
+          descEl.textContent = m.desc;
+
+          btn.appendChild(titleEl);
+          btn.appendChild(descEl);
+          btn.addEventListener("click", function () {
+            handleSelectQuiz(m.id);
+          });
+
+          quizSelectorEl.appendChild(btn);
+        });
+      }
+
+      function renderSubjectPills() {
+        subjectPillsEl.innerHTML = "";
+        var subjects = getSubjectsWithCounts();
+
+        subjects.forEach(function (s) {
+          var pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "pill" + (state.subject === s.name ? " active" : "");
+          pill.textContent = s.name + " (" + s.count + ")";
+          pill.addEventListener("click", function () {
+            handleSelectSubject(s.name);
+          });
+          subjectPillsEl.appendChild(pill);
+        });
+      }
+
+      function renderQuickNav() {
+        quickNavEl.innerHTML = "";
+
+        state.list.forEach(function (qObj, idx) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "q-dot";
+          dot.textContent = String(idx + 1);
+          dot.title = "Questão " + (idx + 1) + " — " + qObj.subject;
+
+          if (!state.finished && idx === state.index) {
+            dot.classList.add("current");
+          }
+
+          var chosen = state.answers[qObj.id];
+          if (typeof chosen === "number") {
+            if (chosen === qObj.correct) {
+              dot.classList.add("correct");
+            } else {
+              dot.classList.add("wrong");
+            }
+          }
+
+          dot.addEventListener("click", function () {
+            state.quizId = "gerais";
+            state.finished = false;
+            state.index = idx;
+            renderAll();
+          });
+
+          quickNavEl.appendChild(dot);
+        });
+      }
+
+      function renderProgress() {
+        var stats = computeStats();
+        scoreDisplayEl.textContent = stats.correct + " / " + stats.answered;
+
+        var total = stats.total;
+        var currentNum = total > 0 ? state.index + 1 : 0;
+        var pct = total > 0 ? Math.round((stats.answered / total) * 100) : 0;
+
+        progressLabelEl.textContent = "Questão " + currentNum + " de " + total + " (" + state.subject + ")";
+        progressPctEl.textContent = pct + "% respondido (" + stats.correct + " acertos)";
+        progressFillEl.style.width = pct + "%";
+      }
+
+      function renderQuestionCard() {
+        mainStageEl.innerHTML = "";
+
+        if (!state.list.length) {
+          var emptyCard = document.createElement("div");
+          emptyCard.className = "question-card";
+          emptyCard.textContent = "Nenhuma questão encontrada para o filtro selecionado.";
+          mainStageEl.appendChild(emptyCard);
+          return;
+        }
+
+        var currentQ = state.list[state.index];
+        var chosen = state.answers[currentQ.id];
+        var isAnswered = typeof chosen === "number";
+
+        var card = document.createElement("article");
+        card.className = "question-card";
+
+        // Metadados
+        var meta = document.createElement("div");
+        meta.className = "q-meta";
+
+        var badge = document.createElement("span");
+        badge.className = "subject-badge";
+        badge.textContent = currentQ.subject;
+
+        var counter = document.createElement("span");
+        counter.className = "q-counter";
+        counter.textContent = "Questão " + (state.index + 1) + " de " + state.list.length;
+
+        meta.appendChild(badge);
+        meta.appendChild(counter);
+        card.appendChild(meta);
+
+        // Enunciado
+        var qText = document.createElement("h2");
+        qText.className = "q-text";
+        qText.textContent = currentQ.q;
+        card.appendChild(qText);
+
+        // Figura geométrica (quando aplicável)
+        if (currentQ.figure) {
+          var figWrap = document.createElement("div");
+          figWrap.className = "figure-box";
+          figWrap.appendChild(createSvgFigure(currentQ.figure));
+          card.appendChild(figWrap);
+        }
+
+        // Alternativas
+        var optList = document.createElement("div");
+        optList.className = "options-list";
+
+        currentQ.options.forEach(function (optText, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.disabled = isAnswered;
+
+          if (isAnswered) {
+            if (idx === currentQ.correct) {
+              btn.classList.add("correct-ans");
+            } else if (idx === chosen) {
+              btn.classList.add("wrong-ans");
+            } else {
+              btn.classList.add("dimmed");
+            }
+          }
+
+          var letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = LETTERS[idx] || String(idx + 1);
+
+          var textSpan = document.createElement("span");
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener("click", function () {
+            handleChooseOption(idx);
+          });
+
+          optList.appendChild(btn);
+        });
+
+        card.appendChild(optList);
+
+        // Gabarito comentado após resposta
+        if (isAnswered) {
+          var isRight = chosen === currentQ.correct;
+          var fb = document.createElement("div");
+          fb.className = "feedback-box " + (isRight ? "ok" : "err");
+
+          var fbTitle = document.createElement("span");
+          fbTitle.className = "feedback-title";
+          fbTitle.textContent = isRight
+            ? "Resposta correta! Alternativa " + LETTERS[currentQ.correct]
+            : "Resposta incorreta. Alternativa correta: " + LETTERS[currentQ.correct];
+
+          var fbExp = document.createElement("p");
+          fbExp.textContent = currentQ.exp;
+
+          fb.appendChild(fbTitle);
+          fb.appendChild(fbExp);
+          card.appendChild(fb);
+        }
+
+        // Rodapé de navegação
+        var footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        var hint = document.createElement("span");
+        hint.className = "kbd-hint";
+        hint.textContent = "Atalhos: teclas A–E para responder, setas ← → para navegar";
+
+        var navBtns = document.createElement("div");
+        navBtns.className = "nav-btns";
+
+        var prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn";
+        prevBtn.textContent = "← Anterior";
+        prevBtn.disabled = state.index === 0;
+        prevBtn.addEventListener("click", function () {
+          if (state.index > 0) {
+            state.index -= 1;
+            renderAll();
+          }
+        });
+
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-primary";
+        var isLast = state.index === state.list.length - 1;
+        nextBtn.textContent = isLast ? "Ver Resultado Final" : "Próxima →";
+        nextBtn.addEventListener("click", function () {
+          if (!isLast) {
+            state.index += 1;
+          } else {
+            state.finished = true;
+          }
           renderAll();
-          return;
-        }
-        try {
+        });
+
+        navBtns.appendChild(prevBtn);
+        navBtns.appendChild(nextBtn);
+
+        footer.appendChild(hint);
+        footer.appendChild(navBtns);
+        card.appendChild(footer);
+
+        mainStageEl.appendChild(card);
+      }
+
+      function renderSummaryCard() {
+        mainStageEl.innerHTML = "";
+        var stats = computeStats();
+        var pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+
+        var card = document.createElement("div");
+        card.className = "summary-card";
+
+        var header = document.createElement("div");
+        header.className = "summary-header";
+
+        var title = document.createElement("h2");
+        title.textContent = "Desempenho no Simulado (" + state.subject + ")";
+
+        var big = document.createElement("div");
+        big.className = "summary-score-big";
+        big.textContent = stats.correct + " / " + stats.total + " (" + pct + "%)";
+
+        var sub = document.createElement("p");
+        sub.className = "brand-subtitle";
+        sub.textContent = "Você respondeu " + stats.answered + " de " + stats.total + " questões disponíveis neste filtro.";
+
+        header.appendChild(title);
+        header.appendChild(big);
+        header.appendChild(sub);
+        card.appendChild(header);
+
+        // Desempenho por disciplina
+        var bySubj = {};
+        state.list.forEach(function (qObj) {
+          if (!bySubj[qObj.subject]) {
+            bySubj[qObj.subject] = { total: 0, correct: 0 };
+          }
+          bySubj[qObj.subject].total += 1;
+          if (state.answers[qObj.id] === qObj.correct) {
+            bySubj[qObj.subject].correct += 1;
+          }
+        });
+
+        var grid = document.createElement("div");
+        grid.className = "summary-grid";
+
+        Object.keys(bySubj).forEach(function (subj) {
+          var box = document.createElement("div");
+          box.className = "summary-stat";
+
+          var sName = document.createElement("div");
+          sName.className = "summary-stat-subj";
+          sName.textContent = subj;
+
+          var sVal = document.createElement("div");
+          sVal.className = "summary-stat-val";
+          sVal.textContent = bySubj[subj].correct + " / " + bySubj[subj].total + " acertos";
+
+          box.appendChild(sName);
+          box.appendChild(sVal);
+          grid.appendChild(box);
+        });
+
+        card.appendChild(grid);
+
+        var actions = document.createElement("div");
+        actions.className = "nav-btns";
+        actions.style.justifyContent = "center";
+
+        var reviewBtn = document.createElement("button");
+        reviewBtn.type = "button";
+        reviewBtn.className = "btn";
+        reviewBtn.textContent = "Revisar Questões";
+        reviewBtn.addEventListener("click", function () {
+          state.finished = false;
+          state.index = 0;
+          renderAll();
+        });
+
+        var retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "btn btn-primary";
+        retryBtn.textContent = "Refazer e Embaralhar";
+        retryBtn.addEventListener("click", function () {
+          state.answers = {};
+          prepareQuestions(true);
+          resetCycleDeadline();
+          renderAll();
+        });
+
+        actions.appendChild(reviewBtn);
+        actions.appendChild(retryBtn);
+        card.appendChild(actions);
+
+        mainStageEl.appendChild(card);
+      }
+
+      function renderPdfViewerCard() {
+        mainStageEl.innerHTML = "";
+
+        var wrapper = document.createElement("div");
+        wrapper.className = "pdf-viewer-card";
+
+        // Barra de ferramentas do leitor
+        var toolbar = document.createElement("div");
+        toolbar.className = "pdf-toolbar";
+
+        var leftInfo = document.createElement("div");
+        var tTitle = document.createElement("h2");
+        tTitle.className = "brand-title";
+        tTitle.textContent = state.uploadedPdfName
+          ? "Arquivo PDF Carregado: " + state.uploadedPdfName
+          : "Resumo de Estudos Detalhado — 5 Primeiras Disciplinas";
+        var tSub = document.createElement("p");
+        tSub.className = "brand-subtitle";
+        tSub.textContent = "Leia o material integrado abaixo, imprima/salve como PDF ou carregue outro arquivo .pdf.";
+        leftInfo.appendChild(tTitle);
+        leftInfo.appendChild(tSub);
+
+        var rightBtns = document.createElement("div");
+        rightBtns.className = "top-actions";
+
+        var fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "application/pdf";
+        fileInput.style.display = "none";
+        fileInput.addEventListener("change", function (ev) {
+          var file = ev.target.files && ev.target.files[0];
+          if (!file) {
+            return;
+          }
+          if (file.type !== "application/pdf") {
+            state.pdfError = "Selecione um arquivo válido no formato PDF (.pdf).";
+            renderAll();
+            return;
+          }
           if (state.uploadedPdfUrl) {
             URL.revokeObjectURL(state.uploadedPdfUrl);
           }
           state.uploadedPdfUrl = URL.createObjectURL(file);
           state.uploadedPdfName = file.name;
           state.pdfError = "";
-        } catch (err) {
-          state.pdfError = "Não foi possível abrir o arquivo PDF selecionado neste navegador.";
-        }
-        renderAll();
-      }
-
-      function clearUploadedPdf() {
-        if (state.uploadedPdfUrl) {
-          URL.revokeObjectURL(state.uploadedPdfUrl);
-          state.uploadedPdfUrl = null;
-        }
-        state.uploadedPdfName = "";
-        state.pdfError = "";
-        renderAll();
-      }
-
-      function handleSelectSubject(newSubject) {
-        state.subject = newSubject;
-        prepareQuestions(false);
-        renderAll();
-      }
-
-      function handleAnswer(optionIdx) {
-        var q = state.list[state.index];
-        if (!q || state.answers[q.id] !== undefined) {
-          return;
-        }
-        state.answers[q.id] = {
-          selected: optionIdx,
-          isCorrect: optionIdx === q.correct
-        };
-        renderAll();
-      }
-
-      function handlePrev() {
-        if (state.index > 0) {
-          state.index--;
-          renderAll();
-        }
-      }
-
-      function handleNext() {
-        var q = state.list[state.index];
-        if (!q || state.answers[q.id] === undefined) {
-          return;
-        }
-        if (state.index < state.list.length - 1) {
-          state.index++;
-        } else {
-          state.finished = true;
-        }
-        renderAll();
-      }
-
-      function handleJump(targetIndex) {
-        if (targetIndex >= 0 && targetIndex < state.list.length) {
-          state.finished = false;
-          state.index = targetIndex;
-          renderAll();
-        }
-      }
-
-      function renderQuizSelector() {
-        clearNode(quizSelectorEl);
-        for (var i = 0; i < QUIZ_CONFIGS.length; i++) {
-          (function (cfg) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "quiz-tab-btn" + (state.quizId === cfg.id ? " active" : "");
-
-            var titleSpan = document.createElement("span");
-            titleSpan.className = "quiz-tab-title";
-            titleSpan.textContent = cfg.title;
-
-            var descSpan = document.createElement("span");
-            descSpan.className = "quiz-tab-desc";
-            descSpan.textContent = cfg.desc;
-
-            btn.appendChild(titleSpan);
-            btn.appendChild(descSpan);
-
-            btn.addEventListener("click", function () {
-              handleSelectQuiz(cfg.id);
-            });
-
-            quizSelectorEl.appendChild(btn);
-          })(QUIZ_CONFIGS[i]);
-        }
-      }
-
-      function renderSubjectFilters() {
-        if (state.quizId === "pdf_resumo") {
-          subjectSectionEl.style.display = "none";
-          return;
-        }
-        var pool = getQuizPool(state.quizId);
-        var subjects = getSubjectsForPool(pool);
-
-        if (subjects.length <= 1) {
-          subjectSectionEl.style.display = "none";
-          return;
-        }
-
-        subjectSectionEl.style.display = "block";
-        clearNode(subjectPillsEl);
-
-        var allItems = ["Todas"].concat(subjects);
-        for (var i = 0; i < allItems.length; i++) {
-          (function (subjName) {
-            var count = subjName === "Todas"
-              ? pool.length
-              : pool.filter(function (q) { return q.subject === subjName; }).length;
-
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "subject-pill-btn" + (state.subject === subjName ? " active" : "");
-            btn.textContent = subjName + " (" + count + ")";
-
-            btn.addEventListener("click", function () {
-              handleSelectSubject(subjName);
-            });
-
-            subjectPillsEl.appendChild(btn);
-          })(allItems[i]);
-        }
-      }
-
-      function renderQuickNav() {
-        if (state.quizId === "pdf_resumo") {
-          quickNavSectionEl.style.display = "none";
-          return;
-        }
-        quickNavSectionEl.style.display = "block";
-        clearNode(quickNavEl);
-        for (var i = 0; i < state.list.length; i++) {
-          (function (idx) {
-            var q = state.list[idx];
-            var ans = state.answers[q.id];
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "nav-num-btn";
-            btn.textContent = String(idx + 1);
-            btn.title = "Questão " + (idx + 1) + " (" + q.subject + ")";
-
-            if (!state.finished && idx === state.index) {
-              btn.classList.add("is-current");
-            }
-            if (ans !== undefined) {
-              btn.classList.add(ans.isCorrect ? "is-correct" : "is-wrong");
-            }
-
-            btn.addEventListener("click", function () {
-              handleJump(idx);
-            });
-
-            quickNavEl.appendChild(btn);
-          })(i);
-        }
-      }
-
-      function renderProgress() {
-        var stats = getStats();
-        scoreDisplayEl.textContent = stats.correct + " / " + stats.answered;
-
-        if (state.quizId === "pdf_resumo") {
-          progressSectionEl.style.display = "none";
-          return;
-        }
-
-        progressSectionEl.style.display = "block";
-
-        if (state.finished) {
-          progressLabelEl.textContent = "Concluído (" + stats.answered + " de " + stats.total + " respondidas)";
-          progressPercentEl.textContent = "100%";
-          progressBarEl.style.width = "100%";
-          return;
-        }
-
-        var currentNum = state.list.length > 0 ? state.index + 1 : 0;
-        var pct = state.list.length > 0 ? Math.round((stats.answered / state.list.length) * 100) : 0;
-
-        progressLabelEl.textContent = "Questão " + currentNum + " de " + state.list.length;
-        progressPercentEl.textContent = pct + "% concluído";
-        progressBarEl.style.width = pct + "%";
-      }
-
-      function renderQuestionCard() {
-        keyboardTipEl.style.display = "block";
-        clearNode(mainCardEl);
-
-        if (state.list.length === 0) {
-          var emptyMsg = document.createElement("p");
-          emptyMsg.textContent = "Nenhuma questão encontrada para este filtro.";
-          mainCardEl.appendChild(emptyMsg);
-          return;
-        }
-
-        var q = state.list[state.index];
-        var ans = state.answers[q.id];
-        var isAnswered = ans !== undefined;
-
-        var qHeader = document.createElement("div");
-        qHeader.className = "q-header";
-
-        var badgesRow = document.createElement("div");
-        badgesRow.className = "badges-row";
-
-        var quizBadge = document.createElement("span");
-        quizBadge.className = "badge-quiz";
-        quizBadge.textContent = "Conhecimentos Gerais";
-
-        var subjBadge = document.createElement("span");
-        subjBadge.className = "badge-subject";
-        subjBadge.textContent = q.subject;
-
-        badgesRow.appendChild(quizBadge);
-        badgesRow.appendChild(subjBadge);
-
-        var counterBadge = document.createElement("span");
-        counterBadge.className = "badge-counter";
-        counterBadge.textContent = "Questão " + (state.index + 1) + " / " + state.list.length;
-
-        qHeader.appendChild(badgesRow);
-        qHeader.appendChild(counterBadge);
-        mainCardEl.appendChild(qHeader);
-
-        var qTitle = document.createElement("h2");
-        qTitle.className = "q-title";
-        qTitle.textContent = q.q;
-        mainCardEl.appendChild(qTitle);
-
-        if (q.figure) {
-          mainCardEl.appendChild(buildQuestionFigure(q.figure));
-        }
-
-        var optionsCol = document.createElement("div");
-        optionsCol.className = "options-col";
-
-        for (var i = 0; i < q.options.length; i++) {
-          (function (idx) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "opt-btn";
-            btn.disabled = isAnswered;
-
-            var letterSpan = document.createElement("span");
-            letterSpan.className = "opt-letter";
-            letterSpan.textContent = LETTERS[idx];
-
-            var textSpan = document.createElement("span");
-            textSpan.className = "opt-text";
-            textSpan.textContent = q.options[idx];
-
-            var markSpan = document.createElement("span");
-            markSpan.className = "opt-mark";
-
-            if (isAnswered) {
-              if (idx === q.correct) {
-                btn.classList.add("correct");
-                markSpan.textContent = "✓";
-              } else if (idx === ans.selected && !ans.isCorrect) {
-                btn.classList.add("wrong");
-                markSpan.textContent = "✕";
-              } else {
-                btn.classList.add("muted");
-              }
-            }
-
-            btn.appendChild(letterSpan);
-            btn.appendChild(textSpan);
-            btn.appendChild(markSpan);
-
-            if (!isAnswered) {
-              btn.addEventListener("click", function () {
-                handleAnswer(idx);
-              });
-            }
-
-            optionsCol.appendChild(btn);
-          })(i);
-        }
-
-        mainCardEl.appendChild(optionsCol);
-
-        if (isAnswered) {
-          var expBox = document.createElement("div");
-          expBox.className = "exp-box " + (ans.isCorrect ? "correct" : "wrong");
-
-          var expHead = document.createElement("div");
-          expHead.className = "exp-head";
-
-          var expTag = document.createElement("span");
-          expTag.className = "exp-tag";
-          expTag.textContent = ans.isCorrect ? "Correta" : "Incorreta";
-
-          var expTitle = document.createElement("span");
-          expTitle.textContent = ans.isCorrect
-            ? "Resposta correta (" + LETTERS[q.correct] + ")"
-            : "Gabarito: alternativa " + LETTERS[q.correct];
-
-          expHead.appendChild(expTag);
-          expHead.appendChild(expTitle);
-
-          var expBody = document.createElement("p");
-          expBody.className = "exp-body";
-          expBody.textContent = q.exp;
-
-          expBox.appendChild(expHead);
-          expBox.appendChild(expBody);
-          mainCardEl.appendChild(expBox);
-        }
-
-        var cardNav = document.createElement("div");
-        cardNav.className = "card-nav";
-
-        var prevBtn = document.createElement("button");
-        prevBtn.type = "button";
-        prevBtn.className = "btn btn-outline";
-        prevBtn.textContent = "← Anterior";
-        prevBtn.disabled = state.index === 0;
-        prevBtn.addEventListener("click", handlePrev);
-
-        cardNav.appendChild(prevBtn);
-
-        if (!isAnswered) {
-          var hint = document.createElement("span");
-          hint.className = "hint-msg";
-          hint.textContent = "Selecione uma alternativa para ver o feedback";
-          cardNav.appendChild(hint);
-        } else {
-          var isLast = state.index === state.list.length - 1;
-          var nextBtn = document.createElement("button");
-          nextBtn.type = "button";
-          nextBtn.className = "btn btn-primary";
-          nextBtn.textContent = isLast ? "Ver Resultado Final" : "Próxima Questão →";
-          nextBtn.addEventListener("click", handleNext);
-          cardNav.appendChild(nextBtn);
-        }
-
-        mainCardEl.appendChild(cardNav);
-      }
-
-      function renderSummaryCard() {
-        keyboardTipEl.style.display = "none";
-        clearNode(mainCardEl);
-
-        var stats = getStats();
-        var pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
-
-        var topDiv = document.createElement("div");
-        topDiv.className = "summary-top";
-
-        var pill = document.createElement("span");
-        pill.className = "summary-pill";
-        pill.textContent = "Questionário Concluído";
-
-        var heading = document.createElement("h2");
-        heading.className = "summary-heading";
-        heading.textContent = "Resultado Final";
-
-        var sub = document.createElement("p");
-        sub.className = "summary-sub";
-        sub.textContent = "Conhecimentos Gerais — Disciplina: " + state.subject;
-
-        var statsRow = document.createElement("div");
-        statsRow.className = "stats-row";
-
-        function makeStat(labelText, valText, colorClass) {
-          var cell = document.createElement("div");
-          cell.className = "stat-cell";
-          var lbl = document.createElement("span");
-          lbl.className = "stat-lbl";
-          lbl.textContent = labelText;
-          var val = document.createElement("span");
-          val.className = "stat-val " + colorClass;
-          val.textContent = valText;
-          cell.appendChild(lbl);
-          cell.appendChild(val);
-          return cell;
-        }
-
-        statsRow.appendChild(makeStat("Acertos", String(stats.correct), "c-green"));
-        statsRow.appendChild(makeStat("Erros", String(stats.answered - stats.correct), "c-red"));
-        statsRow.appendChild(makeStat("Aproveitamento", pct + "%", "c-dark"));
-
-        var btnsDiv = document.createElement("div");
-        btnsDiv.className = "summary-btns";
-
-        var reviewFirstBtn = document.createElement("button");
-        reviewFirstBtn.type = "button";
-        reviewFirstBtn.className = "btn btn-outline";
-        reviewFirstBtn.textContent = "Revisar da 1ª Questão";
-        reviewFirstBtn.addEventListener("click", function () {
-          handleJump(0);
-        });
-
-        var retryBtn = document.createElement("button");
-        retryBtn.type = "button";
-        retryBtn.className = "btn btn-primary";
-        retryBtn.textContent = "Refazer Questionário";
-        retryBtn.addEventListener("click", function () {
-          state.answers = {};
-          prepareQuestions(false);
           renderAll();
         });
 
-        btnsDiv.appendChild(reviewFirstBtn);
-        btnsDiv.appendChild(retryBtn);
-
-        topDiv.appendChild(pill);
-        topDiv.appendChild(heading);
-        topDiv.appendChild(sub);
-        topDiv.appendChild(statsRow);
-        topDiv.appendChild(btnsDiv);
-        mainCardEl.appendChild(topDiv);
-
-        // Desempenho por disciplina
-        var subjMap = {};
-        for (var i = 0; i < state.list.length; i++) {
-          var item = state.list[i];
-          if (!subjMap[item.subject]) {
-            subjMap[item.subject] = { total: 0, correct: 0 };
-          }
-          subjMap[item.subject].total++;
-          if (state.answers[item.id] && state.answers[item.id].isCorrect) {
-            subjMap[item.subject].correct++;
-          }
-        }
-
-        var subjKeys = Object.keys(subjMap);
-        if (subjKeys.length > 1) {
-          var subjHeading = document.createElement("h3");
-          subjHeading.className = "sub-heading";
-          subjHeading.textContent = "Desempenho por Disciplina";
-          mainCardEl.appendChild(subjHeading);
-
-          var grid = document.createElement("div");
-          grid.className = "subj-breakdown-grid";
-
-          for (var s = 0; s < subjKeys.length; s++) {
-            var key = subjKeys[s];
-            var card = document.createElement("div");
-            card.className = "subj-card";
-
-            var nameEl = document.createElement("strong");
-            nameEl.textContent = key;
-
-            var scoreEl = document.createElement("span");
-            scoreEl.textContent = subjMap[key].correct + " / " + subjMap[key].total;
-
-            card.appendChild(nameEl);
-            card.appendChild(scoreEl);
-            grid.appendChild(card);
-          }
-
-          mainCardEl.appendChild(grid);
-        }
-
-        // Gabarito detalhado
-        var revHeading = document.createElement("h3");
-        revHeading.className = "sub-heading";
-        revHeading.textContent = "Gabarito Comentado";
-        mainCardEl.appendChild(revHeading);
-
-        var revCol = document.createElement("div");
-        revCol.className = "review-col";
-
-        for (var rIdx = 0; rIdx < state.list.length; rIdx++) {
-          var rq = state.list[rIdx];
-          var rans = state.answers[rq.id];
-          var wasCorrect = rans ? rans.isCorrect : false;
-
-          var revCard = document.createElement("div");
-          revCard.className = "rev-card " + (wasCorrect ? "ok" : "err");
-
-          var revHead = document.createElement("div");
-          revHead.className = "rev-head";
-
-          var qNumSpan = document.createElement("span");
-          qNumSpan.className = "badge-subject";
-          qNumSpan.textContent = "Questão " + (rIdx + 1) + " • " + rq.subject;
-
-          var statusSpan = document.createElement("span");
-          statusSpan.className = "rev-status";
-          statusSpan.textContent = wasCorrect ? "Acertou" : (rans ? "Errou" : "Não respondida");
-
-          revHead.appendChild(qNumSpan);
-          revHead.appendChild(statusSpan);
-
-          var qText = document.createElement("p");
-          qText.className = "rev-question";
-          qText.textContent = rq.q;
-
-          var ansInfo = document.createElement("p");
-          ansInfo.className = "rev-ans";
-          var userAnsLabel = rans && rans.selected !== undefined
-            ? LETTERS[rans.selected] + ") " + rq.options[rans.selected]
-            : "Nenhuma";
-          ansInfo.textContent = "Sua resposta: " + userAnsLabel + " | Correta: " + LETTERS[rq.correct] + ") " + rq.options[rq.correct];
-
-          var expInfo = document.createElement("p");
-          expInfo.className = "rev-exp";
-          expInfo.textContent = rq.exp;
-
-          revCard.appendChild(revHead);
-          revCard.appendChild(qText);
-          revCard.appendChild(ansInfo);
-          revCard.appendChild(expInfo);
-          revCol.appendChild(revCard);
-        }
-
-        mainCardEl.appendChild(revCol);
-      }
-
-      function renderPdfViewerCard() {
-        keyboardTipEl.style.display = "none";
-        clearNode(mainCardEl);
-
-        // Barra superior do leitor de PDF
-        var toolbar = document.createElement("div");
-        toolbar.className = "pdf-toolbar";
-
-        var titleGroup = document.createElement("div");
-        titleGroup.className = "pdf-toolbar-title";
-
-        var h2 = document.createElement("h2");
-        h2.textContent = "Visualizador de Resumo em PDF (1 Página)";
-
-        var desc = document.createElement("p");
-        desc.textContent = "Leia o resumo das 5 primeiras matérias, salve/imprima em PDF ou abra um arquivo PDF local.";
-
-        titleGroup.appendChild(h2);
-        titleGroup.appendChild(desc);
-
-        var actions = document.createElement("div");
-        actions.className = "pdf-toolbar-actions";
-
-        var backBtn = document.createElement("button");
-        backBtn.type = "button";
-        backBtn.className = "btn btn-outline";
-        backBtn.textContent = "← Voltar ao Quiz";
-        backBtn.addEventListener("click", function () {
-          handleSelectQuiz("gerais");
+        var uploadBtn = document.createElement("button");
+        uploadBtn.type = "button";
+        uploadBtn.className = "btn";
+        uploadBtn.textContent = "Abrir PDF Local";
+        uploadBtn.addEventListener("click", function () {
+          fileInput.click();
         });
 
         var printBtn = document.createElement("button");
         printBtn.type = "button";
-        printBtn.className = "btn btn-primary";
+        printBtn.className = "btn btn-blue";
         printBtn.textContent = "Imprimir / Salvar PDF";
         printBtn.addEventListener("click", function () {
-          try {
-            window.print();
-          } catch (e) {
-            state.pdfError = "Use o atalho Ctrl+P (ou Cmd+P) do navegador para salvar como PDF.";
+          window.print();
+        });
+
+        var backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "btn btn-primary";
+        backBtn.textContent = "Voltar ao Quiz";
+        backBtn.addEventListener("click", function () {
+          handleSelectQuiz("gerais");
+        });
+
+        rightBtns.appendChild(fileInput);
+        rightBtns.appendChild(uploadBtn);
+        if (state.uploadedPdfUrl) {
+          var builtInBtn = document.createElement("button");
+          builtInBtn.type = "button";
+          builtInBtn.className = "btn";
+          builtInBtn.textContent = "Ver Resumo Integrado";
+          builtInBtn.addEventListener("click", function () {
+            if (state.uploadedPdfUrl) {
+              URL.revokeObjectURL(state.uploadedPdfUrl);
+            }
+            state.uploadedPdfUrl = null;
+            state.uploadedPdfName = "";
+            state.pdfError = "";
             renderAll();
-          }
-        });
-
-        var fileLabel = document.createElement("label");
-        fileLabel.className = "btn btn-blue pdf-file-label";
-        fileLabel.textContent = "Abrir PDF Local";
-
-        var fileInput = document.createElement("input");
-        fileInput.type = "file";
-        fileInput.accept = "application/pdf,.pdf";
-        fileInput.className = "pdf-hidden-input";
-        fileInput.addEventListener("change", function (ev) {
-          var chosen = ev.target && ev.target.files ? ev.target.files[0] : null;
-          handleUploadedPdf(chosen);
-          ev.target.value = "";
-        });
-
-        fileLabel.appendChild(fileInput);
-        actions.appendChild(backBtn);
-        actions.appendChild(printBtn);
-        actions.appendChild(fileLabel);
-
-        toolbar.appendChild(titleGroup);
-        toolbar.appendChild(actions);
-        mainCardEl.appendChild(toolbar);
-
-        // Folha de 1 página com o resumo enxuto das 5 primeiras matérias
-        var sheet = document.createElement("article");
-        sheet.className = "pdf-sheet";
-
-        var sheetHeader = document.createElement("header");
-        sheetHeader.className = "pdf-sheet-header";
-
-        var kicker = document.createElement("p");
-        kicker.className = "pdf-sheet-kicker";
-        kicker.textContent = "Guia de Revisão • Conhecimentos Gerais";
-
-        var sheetTitle = document.createElement("h3");
-        sheetTitle.className = "pdf-sheet-title";
-        sheetTitle.textContent = "Síntese Detalhada das Cinco Primeiras Disciplinas";
-
-        var sheetSub = document.createElement("p");
-        sheetSub.className = "pdf-sheet-sub";
-        sheetSub.textContent = "Geografia, História, Língua Portuguesa, Arte e Língua Inglesa — Conceitos-Chave e Exemplos";
-
-        sheetHeader.appendChild(kicker);
-        sheetHeader.appendChild(sheetTitle);
-        sheetHeader.appendChild(sheetSub);
-        sheet.appendChild(sheetHeader);
-
-        for (var i = 0; i < SUMMARY_SECTIONS.length; i++) {
-          var sec = SUMMARY_SECTIONS[i];
-          var secTitle = document.createElement("h4");
-          secTitle.className = "pdf-section-title";
-          secTitle.textContent = sec.title;
-          sheet.appendChild(secTitle);
-
-          var ul = document.createElement("ul");
-          ul.className = "pdf-list";
-
-          for (var j = 0; j < sec.items.length; j++) {
-            var li = document.createElement("li");
-            var b = document.createElement("strong");
-            b.textContent = sec.items[j].strong + " ";
-            li.appendChild(b);
-            li.appendChild(document.createTextNode(sec.items[j].text));
-            ul.appendChild(li);
-          }
-
-          sheet.appendChild(ul);
+          });
+          rightBtns.appendChild(builtInBtn);
         }
+        rightBtns.appendChild(printBtn);
+        rightBtns.appendChild(backBtn);
 
-        var sheetFooter = document.createElement("footer");
-        sheetFooter.className = "pdf-sheet-footer";
-
-        var footLeft = document.createElement("span");
-        footLeft.textContent = "Resumo de Estudos — Revisão Geral";
-
-        var footRight = document.createElement("span");
-        footRight.textContent = "Página 1 de 1";
-
-        sheetFooter.appendChild(footLeft);
-        sheetFooter.appendChild(footRight);
-        sheet.appendChild(sheetFooter);
-
-        mainCardEl.appendChild(sheet);
+        toolbar.appendChild(leftInfo);
+        toolbar.appendChild(rightBtns);
+        wrapper.appendChild(toolbar);
 
         if (state.pdfError) {
           var errBox = document.createElement("div");
-          errBox.className = "pdf-error-msg";
+          errBox.className = "feedback-box err";
+          errBox.style.marginBottom = "14px";
           errBox.textContent = state.pdfError;
-          mainCardEl.appendChild(errBox);
+          wrapper.appendChild(errBox);
         }
 
-        // Visualização de arquivo PDF carregado localmente pelo usuário
         if (state.uploadedPdfUrl) {
-          var localBox = document.createElement("section");
-          localBox.className = "local-pdf-box";
-
-          var localHeader = document.createElement("div");
-          localHeader.className = "local-pdf-header";
-
-          var nameSpan = document.createElement("span");
-          nameSpan.className = "local-pdf-name";
-          nameSpan.textContent = "PDF carregado: " + state.uploadedPdfName;
-
-          var closeBtn = document.createElement("button");
-          closeBtn.type = "button";
-          closeBtn.className = "btn btn-neutral";
-          closeBtn.textContent = "Fechar PDF Local";
-          closeBtn.addEventListener("click", clearUploadedPdf);
-
-          localHeader.appendChild(nameSpan);
-          localHeader.appendChild(closeBtn);
-          localBox.appendChild(localHeader);
-
-          var frame = document.createElement("iframe");
-          frame.className = "local-pdf-frame";
-          frame.src = state.uploadedPdfUrl;
-          frame.title = "Visualizador de PDF Local — " + state.uploadedPdfName;
-          localBox.appendChild(frame);
-
-          mainCardEl.appendChild(localBox);
+          var embed = document.createElement("embed");
+          embed.className = "pdf-embed";
+          embed.type = "application/pdf";
+          embed.src = state.uploadedPdfUrl;
+          wrapper.appendChild(embed);
+          mainStageEl.appendChild(wrapper);
+          return;
         }
+
+        // Folha integrada com o resumo detalhado (v2) das 5 primeiras disciplinas
+        var sheet = document.createElement("div");
+        sheet.className = "pdf-sheet";
+
+        var sHeader = document.createElement("div");
+        sHeader.className = "pdf-sheet-header";
+        var sKicker = document.createElement("div");
+        sKicker.className = "pdf-kicker";
+        sKicker.textContent = "Guia de Revisão • Conhecimentos Gerais";
+        var sTitle = document.createElement("h3");
+        sTitle.className = "pdf-title";
+        sTitle.textContent = "Síntese Detalhada das Cinco Primeiras Disciplinas";
+        var sSub = document.createElement("p");
+        sSub.className = "pdf-subtitle";
+        sSub.textContent = "Geografia, História, Língua Portuguesa, Arte e Língua Inglesa — Conceitos-Chave e Exemplos";
+        sHeader.appendChild(sKicker);
+        sHeader.appendChild(sTitle);
+        sHeader.appendChild(sSub);
+        sheet.appendChild(sHeader);
+
+        var sections = [
+          {
+            heading: "1. Geografia — Continente Africano (5 Regiões Geográficas)",
+            items: [
+              "Relevo e Meio Físico: Origem ligada ao supercontinente Gondwana; Grande Vale do Rift (falha tectônica divergente na África Oriental com vulcanismo e sismos); África Austral (Namíbia/Botsuana: deserto do Kalahari e montes Drakensberg); Sahel e Chifre da África (secas severas, erosão e desertificação agravadas pela agropecuária sem manejo).",
+              "Recursos e Neocolonialismo: População jovem e alto crescimento demográfico; maiores produtores de petróleo: Nigéria e Angola; extração de diamantes, ouro, platina e cobalto controlada por corporações estrangeiras que remetem lucros ao exterior (neocolonialismo econômico).",
+              "Geopolítica e Movimentos: Fronteiras artificiais da Conferência de Berlim; luta contra o Apartheid na África do Sul (segregação em educação, trabalho, moradia e voto combatida por Nelson Mandela); Pan-Africanismo (união política/cultural e autonomia); Primavera Árabe (iniciada em 2010 no Norte da África/Oriente Médio, derrubando governantes como na Tunísia)."
+            ]
+          },
+          {
+            heading: "2. História — Imperialismo e Expansão dos EUA (Século XIX)",
+            items: [
+              "Imperialismo na Europa, África e Ásia: Zollverein (1834: união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos); modernização seletiva de infraestrutura colonial (ferrovias, portos e telégrafos voltados ao escoamento de matérias-primas); resistência anticolonial na África contra expropriação e impostos; Revolta dos Boxers na China (1899–1901: movimento nacionalista anti-imperialista contra a ingerência estrangeira).",
+              "Doutrina Monroe e Destino Manifesto: Doutrina Monroe (1823) e lema 'América para os americanos' (oposição formal à recolonização europeia para consolidar a hegemonia política e econômica dos EUA nas Américas); Destino Manifesto (crença religiosa/nacionalista de 'missão divina' que legitimou a Marcha para o Oeste até o Pacífico).",
+              "Pós-Guerra de Secessão: Criação de grupos supremacistas brancos como a Ku Klux Klan e das leis Jim Crow, impondo segregação racial e restringindo direitos civis e o voto da população negra."
+            ]
+          },
+          {
+            heading: "3. Língua Portuguesa — Leitura, Coesão e Sintaxe",
+            items: [
+              "Interpretação e Gêneros: Identificação do tema central pela relação lógica entre ideias (sem generalizações indevidas); metáforas e polissemia (efeitos de sentido que dão visibilidade a minorias e obras marginalizadas pelo cânone); análise crítica de propósitos comunicativos em reportagens e tirinhas.",
+              "Coesão, Orações Subordinadas e Ortografia: Coesão referencial por pronomes e expressões de retomada (evita repetições e ambiguidades); orações subordinadas adverbiais (condicionais com se, temporais com quando, finais, causais e consecutivas) e adjetivas (qualificam nomes); uso de por quê (separado e com acento) no final de frases interrogativas.",
+              "Regência e Fichamento: Dependência entre termo regente e termo regido — na regência nominal, substantivos abstratos e adjetivos exigem preposição; na verbal, diferentes valências exigem ou dispensam preposição. Fichamentos organizam dados em tópicos com concisão e fidelidade factual ao texto-base."
+            ]
+          },
+          {
+            heading: "4. Arte — Espaços Culturais, Música e Audiovisual",
+            items: [
+              "Instituições e Exposições: Museu Nacional (criado por Dom João VI em 1818 como Museu Real; sofreu incêndio em 2018); Galeria Domus (pioneira em São Paulo a partir de 1947 na difusão e comercialização do modernismo brasileiro); Bienal de Veneza (criada em 1895, referência internacional na arte moderna e contemporânea).",
+              "Espaços Musicais e Musical Moderno: Evolução das apresentações de igrejas e cortes palacianas para salas de concerto públicas (séc. XVIII), teatros, arenas e meios digitais; Show Boat (1927), de Oscar Hammerstein II e Jerome Kern, integrou drama sério, canções e dança, fundando o musical moderno.",
+              "Efeitos Sonoros e Ópera: Leitmotiv ('motivo condutor' de Richard Wagner: tema musical recorrente ligado a personagem, ideia ou sentimento); artista de Foley (cria e grava ruídos cotidianos em estúdio com objetos físicos sincronizados à imagem)."
+            ]
+          },
+          {
+            heading: "5. Língua Inglesa — Vocabulário e Estruturas Gramaticais",
+            items: [
+              "Vocabulário e Pensamento Divergente: Profissões: Builder (construtor), Plumber (encanador), Engineer (engenheiro), Architect (arquiteto), Carpenter (carpinteiro). Personalidade: Responsible (responsável), Curious (curioso), Adventurous (aventureiro), Relaxed (relaxado). Trabalho/Tech: Job (trabalho), Technological advances (avanços tecnológicos), Social media analyst (analista de redes sociais), App developer (desenvolvedor de aplicativos). Divergent Thinking: encontrar múltiplas soluções criativas para um mesmo problema.",
+              "Ordem dos Adjetivos e Sufixos -ED / -ING: Ordem: Opinion – Size – Material – Noun (ex.: A beautiful small leather bag). Sufixos: -ing descreve a causa da sensação (shocking = chocante); -ed descreve como alguém se sente (shocked = chocado).",
+              "Futuro e Expressões de Hábito: Will + verb (decisões imediatas, promessas e previsões: The sun will rise tomorrow) vs. To be + going to + verb (planos e intenções: She is going to travel); Used to + verb (hábito passado: I used to drink); Be used to + verb-ing (estar acostumado: I am used to drinking); Get used to + verb-ing (adaptar-se: I am getting used to drinking)."
+            ]
+          }
+        ];
+
+        sections.forEach(function (sec) {
+          var h = document.createElement("h4");
+          h.className = "pdf-section-title";
+          h.textContent = sec.heading;
+          sheet.appendChild(h);
+
+          var ul = document.createElement("ul");
+          ul.className = "pdf-list";
+          sec.items.forEach(function (txt) {
+            var li = document.createElement("li");
+            li.textContent = txt;
+            ul.appendChild(li);
+          });
+          sheet.appendChild(ul);
+        });
+
+        wrapper.appendChild(sheet);
+        mainStageEl.appendChild(wrapper);
       }
 
       function renderAll() {
         renderQuizSelector();
-        renderSubjectFilters();
+        renderSubjectPills();
         renderQuickNav();
         renderProgress();
+
         if (state.quizId === "pdf_resumo") {
+          subjectSectionEl.style.display = "none";
+          quickNavSectionEl.style.display = "none";
+          progressSectionEl.style.display = "none";
           renderPdfViewerCard();
-        } else if (state.finished) {
+          return;
+        }
+
+        subjectSectionEl.style.display = "block";
+        quickNavSectionEl.style.display = "block";
+        progressSectionEl.style.display = "block";
+
+        if (state.finished) {
           renderSummaryCard();
         } else {
           renderQuestionCard();
         }
+      }
+
+      function resetCycleDeadline() {
+        state.nextRefreshAt = Date.now() + REFRESH_INTERVAL_MS;
+        updateCycleTimerDisplay();
+      }
+
+      function updateCycleTimerDisplay() {
+        if (!cycleTimerEl) {
+          return;
+        }
+        var remainingMs = Math.max(0, state.nextRefreshAt - Date.now());
+        var totalSeconds = Math.ceil(remainingMs / 1000);
+        var mins = Math.floor(totalSeconds / 60);
+        var secs = totalSeconds % 60;
+        var minStr = mins < 10 ? "0" + mins : String(mins);
+        var secStr = secs < 10 ? "0" + secs : String(secs);
+        cycleTimerEl.textContent = minStr + ":" + secStr;
+      }
+
+      function triggerAutoRefreshCycle() {
+        state.answers = {};
+        prepareQuestions(true);
+        resetCycleDeadline();
+        renderAll();
       }
 
       btnPdfViewEl.addEventListener("click", function () {
@@ -2746,6 +2337,7 @@
         }
         state.answers = {};
         prepareQuestions(true);
+        resetCycleDeadline();
         renderAll();
       });
 
@@ -2755,30 +2347,47 @@
         }
         state.answers = {};
         prepareQuestions(false);
+        resetCycleDeadline();
         renderAll();
       });
 
-      document.addEventListener("keydown", function (ev) {
-        if (state.finished || state.quizId === "pdf_resumo") {
-          return;
+      setInterval(function () {
+        if (Date.now() >= state.nextRefreshAt) {
+          triggerAutoRefreshCycle();
+        } else {
+          updateCycleTimerDisplay();
         }
-        var q = state.list[state.index];
-        if (!q) {
-          return;
-        }
-        var isAnswered = state.answers[q.id] !== undefined;
-        var k = ev.key.toUpperCase();
-        var idx = LETTERS.indexOf(k);
+      }, 1000);
 
-        if (idx !== -1 && idx < q.options.length && !isAnswered) {
-          handleAnswer(idx);
-        } else if (ev.key === "Enter" && isAnswered) {
-          ev.preventDefault();
-          handleNext();
+      document.addEventListener("keydown", function (ev) {
+        if (state.quizId === "pdf_resumo" || state.finished) {
+          return;
+        }
+        var key = ev.key.toUpperCase();
+        var letterIdx = LETTERS.indexOf(key);
+        if (letterIdx !== -1) {
+          var currentQ = state.list[state.index];
+          if (currentQ && letterIdx < currentQ.options.length) {
+            handleChooseOption(letterIdx);
+          }
+          return;
+        }
+        if (ev.key === "ArrowLeft" && state.index > 0) {
+          state.index -= 1;
+          renderAll();
+        } else if (ev.key === "ArrowRight") {
+          if (state.index < state.list.length - 1) {
+            state.index += 1;
+          } else {
+            state.finished = true;
+          }
+          renderAll();
         }
       });
 
-      prepareQuestions(false);
+      // Inicialização
+      prepareQuestions(true);
+      resetCycleDeadline();
       renderAll();
     })();
   </script>
