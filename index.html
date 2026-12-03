@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Quizzes Interativos — Conhecimentos Gerais (69 Questões)</title>
+  <title>Portal de Quizzes Interativos — Conhecimentos Gerais (76 Questões)</title>
   <style>
     :root {
       --bg: #f5f3ff;
@@ -398,6 +398,7 @@
       color: var(--text-main);
       margin-bottom: 16px;
       line-height: 1.5;
+      white-space: pre-line;
     }
 
     .options-list {
@@ -432,3 +433,1969 @@
     .option-btn:disabled {
       cursor: default;
     }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct-ans {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #14532d;
+    }
+
+    .option-btn.correct-ans .option-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong-ans {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong-ans .option-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-alt);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--red-soft);
+      border-left-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .card-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--text-light);
+    }
+
+    .nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .summary-score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .summary-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .summary-stat-subj {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-stat-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .answer-key-list {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-key-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .answer-key-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .answer-key-q {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      white-space: pre-line;
+    }
+
+    .answer-key-ans {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .answer-key-exp {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pdf-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-sheet-header {
+      border-bottom: 2px solid #6d28d9;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7c3aed;
+    }
+
+    .pdf-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin-top: 2px;
+    }
+
+    .pdf-subtitle {
+      font-size: 0.84rem;
+      color: #4c1d95;
+      margin-top: 2px;
+    }
+
+    .pdf-section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #5b21b6;
+      border-left: 4px solid #7c3aed;
+      padding-left: 8px;
+      margin: 12px 0 5px 0;
+    }
+
+    .pdf-list {
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: #1e293b;
+      line-height: 1.42;
+    }
+
+    .pdf-list li {
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      header.topbar,
+      #quiz-selector,
+      #subject-filter-section,
+      #quick-nav-section,
+      #progress-section,
+      .pdf-toolbar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .pdf-viewer-card,
+      .pdf-sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .question-card,
+      .pdf-viewer-card,
+      .summary-card {
+        padding: 16px;
+      }
+      .pdf-sheet {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-badge">CG</div>
+        <div>
+          <h1 class="brand-title">Portal de Quizzes Interativos</h1>
+          <p class="brand-subtitle">Conhecimentos Gerais • 76 Questões • 9 Disciplinas</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="metric-box" title="As questões e alternativas são reembaralhadas automaticamente a cada 30 minutos">
+          <span class="metric-label">Atualização (30 min)</span>
+          <span id="cycle-timer" class="metric-val">30:00</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Acertos / Respondidas</span>
+          <span id="score-display" class="metric-val">0 / 0</span>
+        </div>
+        <button type="button" id="btn-answer-key" class="btn btn-accent">Gabarito Comentado</button>
+        <button type="button" id="btn-pdf-view" class="btn btn-accent">Resumo em PDF</button>
+        <button type="button" id="btn-shuffle" class="btn">Embaralhar</button>
+        <button type="button" id="btn-restart" class="btn btn-primary">Reiniciar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="quiz-selector" class="mode-bar" aria-label="Modo de estudo em Conhecimentos Gerais"></section>
+
+    <section id="subject-filter-section" class="panel">
+      <span class="panel-label">Filtrar por Disciplina — Conhecimentos Gerais (76)</span>
+      <div id="subject-pills" class="pills-row"></div>
+    </section>
+
+    <section id="quick-nav-section" class="panel">
+      <span class="panel-label">Navegação Rápida das Questões</span>
+      <div id="quick-nav" class="quick-nav"></div>
+    </section>
+
+    <section id="progress-section" class="panel">
+      <div class="progress-header">
+        <span id="progress-label">Questão 1 de 76</span>
+        <span id="progress-pct">0% respondido</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="main-stage" aria-live="polite"></section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var LETTERS = ["A", "B", "C", "D", "E"];
+      var REFRESH_INTERVAL_MS = 30 * 60 * 1000;
+
+      var SUBJECT_FILTER_LABELS = {
+        "Todas": "Todas",
+        "Geografia": "Geografia",
+        "História": "História — Revisão EVA",
+        "Língua Portuguesa": "Língua Portuguesa",
+        "Arte": "Arte — Revisão EVA",
+        "Língua Inglesa": "Língua Inglesa",
+        "Química": "Química — EVA",
+        "Matemática": "Matemática",
+        "Física": "Física",
+        "Biologia": "Biologia"
+      };
+
+      var CURRENT_QUESTIONS = [
+        // Geografia (10)
+        {
+          id: "geo-1",
+          subject: "Geografia",
+          q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?",
+          options: [
+            "Predomínio das planícies aluviais da bacia do Congo e exploração de petróleo em plataforma continental profunda como eixo econômico",
+            "Associação entre o deserto do Kalahari, a escarpa dos montes Drakensberg e a mineração de diamantes com forte peso exportador",
+            "Rifteamento tectônico ativo do Grande Vale do Rift e cadeias vulcânicas associadas ao mar Vermelho e ao golfo de Áden",
+            "Climas temperados marítimos homogêneos em todo o interior e pesca artesanal de subsistência como única atividade produtiva"
+          ],
+          answerIndex: 1,
+          exp: "A África Austral (abrangendo Namíbia e Botsuana) combina formações como o deserto do Kalahari e os montes Drakensberg com relevante extração mineral, notadamente de diamantes."
+        },
+        {
+          id: "geo-2",
+          subject: "Geografia",
+          q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?",
+          options: [
+            "A subducção convergente da placa Sul-Americana sob a placa Euro-Asiática ao longo da bacia do mar Mediterrâneo",
+            "O desgaste eólico sazonal provocado exclusivamente pelos ventos alísios que sopram do deserto do Saara",
+            "A distensão crustal e o rifteamento continental ao longo do Grande Vale do Rift, gerando falhas normais, vulcanismo e sismos",
+            "O rebaixamento glacioeustático uniforme do nível do mar ocorrido durante a partilha colonial europeia"
+          ],
+          answerIndex: 2,
+          exp: "O Grande Vale do Rift constitui um sistema de rifteamento tectônico na África Oriental em que o estiramento da litosfera provoca falhas geológicas, atividade vulcânica e abalos sísmicos."
+        },
+        {
+          id: "geo-3",
+          subject: "Geografia",
+          q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?",
+          options: [
+            "Apenas o registro de embarcações em portos internacionais; oposição articulada por Otto von Bismarck no século XIX",
+            "Exclusivamente a representação diplomática consular no exterior; mobilização liderada por Giuseppe Garibaldi",
+            "Somente a aquisição de propriedades rurais por colonos europeus; articulação conduzida na Conferência de Berlim",
+            "Acesso igualitário à educação, ao trabalho, à moradia, à circulação e aos direitos políticos; resistência simbolizada por Nelson Mandela"
+          ],
+          answerIndex: 3,
+          exp: "O Apartheid institucionalizou a segregação racial na África do Sul, privando a população negra de direitos civis, sociais e políticos básicos; Nelson Mandela tornou-se referência global de resistência ao regime."
+        },
+        {
+          id: "geo-4",
+          subject: "Geografia",
+          q: "Qual é o principal objetivo do pan-africanismo?",
+          options: [
+            "Articular a unidade política, a cooperação solidária, a valorização das matrizes culturais e a autodeterminação dos povos africanos",
+            "Consolidar juridicamente as fronteiras artificiais traçadas pelas potências europeias sem participação local na Conferência de Berlim",
+            "Subordinar os Estados recém-independentes a uma administração colonial unificada sob tutela das antigas metrópoles",
+            "Substituir as identidades históricas e expressões culturais africanas por modelos administrativos centralizados de origem imperial"
+          ],
+          answerIndex: 0,
+          exp: "O pan-africanismo surgiu como projeto de solidariedade, integração, valorização cultural e emancipação política dos povos africanos e da diáspora."
+        },
+        {
+          id: "geo-5",
+          subject: "Geografia",
+          q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:",
+          options: [
+            "África Austral e América Central, encerrando o regime segregacionista do Apartheid na Namíbia e na África do Sul",
+            "Norte da África e Oriente Médio, impulsionando mobilizações populares que derrubaram governantes em países como a Tunísia",
+            "Europa Oriental e Extremo Oriente, provocando o colapso imediato do xogunato feudal no arquipélago japonês",
+            "Apenas o Chifre da África, motivadas exclusivamente pela estatização de jazidas diamantíferas no sul do continente"
+          ],
+          answerIndex: 1,
+          exp: "Iniciada no fim de 2010 (a partir da Tunísia), a Primavera Árabe articulou levantes contra regimes autoritários no Norte da África e no Oriente Médio."
+        },
+        {
+          id: "geo-6",
+          subject: "Geografia",
+          q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?",
+          options: [
+            "Pela estatização integral de todas as cadeias produtivas e refino tecnológico, eliminando qualquer dependência externa",
+            "Pela inexistência de reservas minerais e energéticas, obrigando o continente a importar petróleo e diamantes de potências centrais",
+            "Pela atuação de grandes grupos estrangeiros na extração primária com remessa de lucros ao exterior e baixa industrialização local, perpetuando a dependência",
+            "Por acordos multilaterais restritos à recuperação de solos salinizados no cinturão semiárido do Sahel"
+          ],
+          answerIndex: 2,
+          exp: "O neocolonialismo econômico mantém estruturas de dependência ao concentrar a exploração e os ganhos financeiros em capitais externos, com limitada agregação de valor local."
+        },
+        {
+          id: "geo-7",
+          subject: "Geografia",
+          q: "Quais são os dois maiores produtores de petróleo do continente africano?",
+          options: [
+            "Botsuana e Namíbia, cujas economias se apoiam sobretudo na extração de diamantes e na pecuária semiárida",
+            "Tunísia e África do Sul, que lideram a produção petrolífera continental graças às reservas do oceano Índico",
+            "Etiópia e Somália, principais polos exportadores de petróleo bruto do Chifre da África desde o século XIX",
+            "Nigéria e Angola, que concentram a maior parcela da produção petrolífera africana e forte dependência externa dessa commodity"
+          ],
+          answerIndex: 3,
+          exp: "Nigéria e Angola destacam-se como os dois maiores produtores de petróleo da África."
+        },
+        {
+          id: "geo-8",
+          subject: "Geografia",
+          q: "Quais regiões africanas sofrem mais intensamente com secas prolongadas e risco de desertificação?",
+          options: [
+            "O Sahel e o Chifre da África, submetidos a forte variabilidade pluviométrica, crises hídricas recorrentes e vulnerabilidade à desertificação",
+            "A Bacia do Congo e o litoral equatorial do Golfo da Guiné, caracterizados por elevada umidade e floresta pluvial densa",
+            "As escarpas dos montes Drakensberg e a faixa mediterrânea setentrional, isentas de estresse hídrico sazonal",
+            "O baixo delta do rio Nilo e as ilhas vulcânicas do oceano Índico, sem exposição a períodos secos prolongados"
+          ],
+          answerIndex: 0,
+          exp: "O Sahel (faixa de transição semiárida ao sul do Saara) e o Chifre da África enfrentam secas severas e elevado risco de desertificação."
+        },
+        {
+          id: "geo-9",
+          subject: "Geografia",
+          q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?",
+          options: [
+            "Regeneração espontânea da cobertura vegetal nativa e elevação contínua dos lençóis freáticos nas zonas áridas",
+            "Aceleração do desmatamento, perda de biodiversidade e erosão dos solos, agravando a vulnerabilidade às secas e à degradação ambiental",
+            "Redução da atividade sísmica ao longo do Grande Vale do Rift e queda estrutural das médias térmicas regionais",
+            "Contenção definitiva do avanço da desertificação em toda a extensão do Sahel e do Chifre da África"
+          ],
+          answerIndex: 1,
+          exp: "Práticas agropecuárias sem manejo sustentável intensificam o desmatamento, reduzem a biodiversidade e favorecem a erosão do solo em áreas sensíveis."
+        },
+        {
+          id: "geo-10",
+          subject: "Geografia",
+          q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?",
+          options: [
+            "Três macrorregiões hidrográficas delimitadas exclusivamente pelas bacias do Nilo, do Níger e do Congo",
+            "Sete províncias administrativas instituídas após a Conferência de Berlim em 1884–1885",
+            "Cinco grandes regiões geográficas, critério regional amplamente adotado para organizar a diversidade física, histórica e socioeconômica do continente",
+            "Duas zonas climáticas homogêneas divididas pelo trópico de Câncer e pelo equador"
+          ],
+          answerIndex: 2,
+          exp: "A regionalização clássica do continente africano organiza seu território em cinco grandes regiões geográficas."
+        },
+
+        // História — Revisão EVA (8)
+        {
+          id: "his-11",
+          subject: "História",
+          q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:",
+          options: [
+            "Risorgimento, movimento de unificação peninsular italiana liderado por Cavour e Garibaldi contra o domínio austríaco",
+            "Congresso de Viena, arranjo diplomático da Restauração concebido para preservar a divisão política e alfandegária da Europa",
+            "Xogunato Tokugawa, estrutura de poder feudal e isolamento comercial vigente no Japão até a abertura forçada no século XIX",
+            "Zollverein, união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos e estimulou a integração econômica"
+          ],
+          answerIndex: 3,
+          exp: "O Zollverein (1834) articulou a integração comercial sob hegemonia prussiana ao suprimir barreiras alfandegárias entre os Estados germânicos."
+        },
+        {
+          id: "his-12",
+          subject: "História",
+          q: "A expansão imperialista contribuiu para qual tipo de modernização nas áreas colonizadas?",
+          options: [
+            "Modernização seletiva de infraestruturas (ferrovias, portos e telégrafos) voltada ao escoamento de matérias-primas e à vigilância colonial",
+            "Industrialização endógena e diversificada que assegurou autonomia tecnológica e equilíbrio social às colônias",
+            "Reforma agrária redistributiva orientada exclusivamente à soberania alimentar e ao bem-estar das populações locais",
+            "Conversão dos enclaves mineradores em polos de pesquisa científica geridos por instituições locais"
+          ],
+          answerIndex: 0,
+          exp: "A infraestrutura construída sob o imperialismo atendeu prioritariamente à extração e ao escoamento de recursos para as potências coloniais e ao controle territorial."
+        },
+        {
+          id: "his-13",
+          subject: "História",
+          q: "O que as revoltas ocorridas na África durante o imperialismo tinham em comum?",
+          options: [
+            "O propósito de sancionar os traçados fronteiriços arbitrários fixados na Conferência de Berlim",
+            "O caráter anticolonial de oposição à ocupação estrangeira, à espoliação econômica, à imposição de tributos e à perda de soberania",
+            "A adesão espontânea ao trabalho forçado e à substituição das línguas e instituições tradicionais africanas",
+            "A coordenação militar com companhias concessionárias para ampliar a extração de borracha e marfim"
+          ],
+          answerIndex: 1,
+          exp: "As resistências africanas ao imperialismo expressaram a rejeição à invasão territorial, aos impostos, ao trabalho compulsório e à submissão política."
+        },
+        {
+          id: "his-14",
+          subject: "História",
+          q: "Qual foi o papel do imperador Mutsuhito (Era Meiji) na transformação do Japão no século XIX?",
+          options: [
+            "Restaurar o poder imperial e conduzir reformas de modernização estatal, industrialização, educação e fortalecimento militar",
+            "Consolidar o isolamento comercial sob o shogunato e proibir o intercâmbio técnico com países ocidentais",
+            "Submeter o arquipélago à partilha territorial europeia em moldes semelhantes à Conferência de Berlim",
+            "Dissolver o exército nacional e abolir a indústria pesada em favor de uma economia exclusivamente agrária"
+          ],
+          answerIndex: 0,
+          exp: "A Era Meiji (a partir de 1868), associada ao imperador Mutsuhito, promoveu rápida centralização estatal, industrialização e modernização institucional do Japão."
+        },
+        {
+          id: "his-15",
+          subject: "História",
+          q: "Qual era a função estratégica do Canal de Suez para as potências europeias no imperialismo?",
+          options: [
+            "Ligar o rio Nilo ao lago Vitória para irrigar plantações de algodão na África Austral",
+            "Conectar o mar Mediterrâneo ao mar Vermelho, encurtando drasticamente a rota marítima entre a Europa e a Ásia/oceano Índico",
+            "Separar a península Itálica da Sicília para facilitar o comércio no mar Tirreno",
+            "Substituir as rotas terrestres transaarianas por canais fluviais no Sahel"
+          ],
+          answerIndex: 1,
+          exp: "Inaugurado em 1869, o Canal de Suez ligou o Mediterrâneo ao mar Vermelho, reduzindo o tempo e o custo da navegação entre a Europa e o Oriente."
+        },
+        {
+          id: "his-16",
+          subject: "História",
+          q: "O que definiu a partilha da África na Conferência de Berlim (1884–1885)?",
+          options: [
+            "A convocação de assembleias representativas africanas para escolher fronteiras étnicas e linguísticas",
+            "A descolonização imediata do continente e a devolução dos territórios aos reinos pré-coloniais",
+            "A definição de regras entre potências europeias para a ocupação territorial e o livre comércio nas bacias do Congo e do Níger, ignorando povos locais",
+            "A criação de um parlamento pan-africano sediado em Joanesburgo com poder de veto sobre capitais estrangeiros"
+          ],
+          answerIndex: 2,
+          exp: "Na Conferência de Berlim (1884–1885), potências europeias regulamentaram a partilha da África sem participação africana, traçando fronteiras artificiais."
+        },
+        {
+          id: "his-17",
+          subject: "História",
+          q: "Qual foi o papel de Otto von Bismarck no processo de unificação da Alemanha?",
+          options: [
+            "Liderar a unificação sob a Prússia por meio de diplomacia pragmática e guerras sucessivas contra a Dinamarca, a Áustria e a França",
+            "Defender a dissolução da Prússia em repúblicas independentes sob tutela do Império Otomano",
+            "Comandar as tropas voluntárias dos Camisas Vermelhas no sul da península Itálica",
+            "Propor o retorno integral ao arranjo territorial do Congresso de Viena de 1815"
+          ],
+          answerIndex: 0,
+          exp: "Chanceler da Prússia, Otto von Bismarck articulou a unificação alemã (concluída em 1871) combinando alianças diplomáticas e conflitos militares vitoriosos."
+        },
+        {
+          id: "his-18",
+          subject: "História",
+          q: "Qual foi o impacto do imperialismo sobre as fronteiras e os conflitos internos em territórios da África e da Ásia?",
+          options: [
+            "Eliminou disputas territoriais ao respeitar integralmente os limites históricos de cada povo",
+            "Impos fronteiras artificiais que dividiram grupos étnicos ou reuniram povos rivais sob o mesmo Estado, alimentando tensões posteriores",
+            "Garantiu distribuição equitativa de terras férteis e acesso universal a recursos hídricos",
+            "Encerrou toda interferência econômica externa após a independência formal das colônias"
+          ],
+          answerIndex: 1,
+          exp: "As fronteiras traçadas arbitrariamente durante o imperialismo desconsideraram realidades étnicas, culturais e políticas locais, gerando conflitos duradouros."
+        },
+
+        // Língua Portuguesa (8)
+        {
+          id: "port-19",
+          subject: "Língua Portuguesa",
+          q: "Em um texto argumentativo, qual é a função principal da tese?",
+          options: [
+            "Apresentar o posicionamento central ou ponto de vista que o autor defenderá ao longo do texto",
+            "Enumerar definições de dicionário sem assumir nenhuma postura crítica",
+            "Encerrar o texto repetindo literalmente o título sem acrescentar argumentos",
+            "Substituir os fatos e exemplos por relatos puramente ficcionais"
+          ],
+          answerIndex: 0,
+          exp: "A tese expressa a ideia central ou o posicionamento do autor sobre o tema debatido, orientando os argumentos."
+        },
+        {
+          id: "port-20",
+          subject: "Língua Portuguesa",
+          q: "O que caracteriza a coesão textual?",
+          options: [
+            "A presença exclusiva de palavras de origem estrangeira sem adaptação morfológica",
+            "A articulação gramatical e lexical entre frases e parágrafos por meio de conectivos, pronomes, elipses e sinônimos",
+            "A ausência de pontuação para conferir fluidez contínua ao período",
+            "A repetição idêntica das mesmas palavras no início de todas as orações"
+          ],
+          answerIndex: 1,
+          exp: "A coesão garante a ligação formal entre os elementos do texto mediante conectores, referenciação pronominal, substituição lexical e elipses."
+        },
+        {
+          id: "port-21",
+          subject: "Língua Portuguesa",
+          q: "Qual é a diferença essencial entre denotação e conotação?",
+          options: [
+            "A denotação ocorre apenas na linguagem poética e a conotação apenas em textos jurídicos",
+            "Ambas designam o sentido figurado, variando apenas conforme o número de sílabas da palavra",
+            "A denotação expressa o sentido literal e objetivo do termo; a conotação envolve sentidos figurados, simbólicos ou afetivos no contexto",
+            "A denotação exige sempre o uso de metáforas e a conotação proíbe figuras de linguagem"
+          ],
+          answerIndex: 2,
+          exp: "No sentido denotativo, a palavra mantém seu significado literal básico; no sentido conotativo, adquire valores expressivos ou figurados conforme o contexto."
+        },
+        {
+          id: "port-22",
+          subject: "Língua Portuguesa",
+          q: "Na norma-padrão, quando ocorre a crase obrigatória antes de palavra feminina?",
+          options: [
+            "Quando há fusão da preposição 'a' com o artigo definido feminino 'a' (ou iniciais de 'aquele', 'aquela', 'aquilo')",
+            "Sempre que a palavra feminina estiver no plural precedida apenas do artigo indefinido 'uma'",
+            "Antes de verbos no infinitivo para indicar finalidade de ação",
+            "Obrigatoriamente antes de qualquer pronome pessoal reto ('ela', 'nós')"
+          ],
+          answerIndex: 0,
+          exp: "A crase ('à') resulta da contração da preposição 'a' com o artigo definido feminino 'a' (ou iniciais de 'aquele', 'aquela', 'aquilo')."
+        },
+        {
+          id: "port-23",
+          subject: "Língua Portuguesa",
+          q: "Qual recurso linguístico está presente quando se diz 'Li Machado de Assis nas férias' para referir-se às obras do autor?",
+          options: [
+            "Pleonasmo vicioso",
+            "Metonímia (autor pela obra)",
+            "Hipérbato",
+            "Anacoluto"
+          ],
+          answerIndex: 1,
+          exp: "Empregar o nome do autor ('Machado de Assis') no lugar de sua obra ('os livros de Machado de Assis') é um caso clássico de metonímia."
+        },
+        {
+          id: "port-24",
+          subject: "Língua Portuguesa",
+          q: "Em 'Embora estivesse cansado, concluiu o relatório no prazo', qual relação semântica a conjunção 'Embora' estabelece?",
+          options: [
+            "Conclusão inevitável a partir da premissa anterior",
+            "Causa direta e suficiente para o resultado obtido",
+            "Concessão, indicando um fato contrário que não impede a realização da oração principal",
+            "Condição necessária para que a ação principal ocorra"
+          ],
+          answerIndex: 2,
+          exp: "'Embora' é conjunção subordinativa concessiva: introduz uma ressalva ou obstáculo que não anula o fato expresso na oração principal."
+        },
+        {
+          id: "port-25",
+          subject: "Língua Portuguesa",
+          q: "Qual é a função dos marcadores discursivos como 'portanto', 'por outro lado' e 'além disso' na organização do texto?",
+          options: [
+            "Alterar a classe gramatical dos substantivos que os sucedem",
+            "Marcar obrigatoriamente a passagem do tempo cronológico em narrativas de ficção",
+            "Sinalizar relações lógico-argumentativas (conclusão, oposição, acréscimo) entre ideias e parágrafos",
+            "Substituir o sujeito da oração em períodos compostos por coordenação"
+          ],
+          answerIndex: 2,
+          exp: "Conectores e marcadores discursivos orientam o leitor sobre a relação lógica entre enunciados, como adição, contraste ou conclusão."
+        },
+        {
+          id: "port-26",
+          subject: "Língua Portuguesa",
+          q: "Em redações dissertativo-argumentativas, qual é o papel da proposta de intervenção ou encaminhamento conclusivo?",
+          options: [
+            "Apresentar soluções viáveis e articuladas ao problema discutido, indicando agentes, meios/ações e finalidade",
+            "Introduzir um tema totalmente novo que não foi mencionado na introdução nem no desenvolvimento",
+            "Reproduzir trechos soltos sem relação com os argumentos desenvolvidos",
+            "Encerrar o texto com uma pergunta retórica sem nenhuma síntese ou encaminhamento"
+          ],
+          answerIndex: 0,
+          exp: "Um bom fechamento argumentativo retoma o problema de forma coerente e apresenta propostas ou conclusões alinhadas aos argumentos apresentados."
+        },
+
+        // Arte — Revisão EVA (8)
+        {
+          id: "art-27",
+          subject: "Arte",
+          q: "Como a arte africana influenciou movimentos artísticos modernos na Europa no início do século XX?",
+          options: [
+            "Inspirou artistas como Picasso e Matisse pela simplificação formal, síntese geométrica e expressividade das esculturas e máscaras",
+            "Impôs o retorno estrito ao realismo acadêmico renascentista e à perspectiva linear tradicional",
+            "Restringiu-se à decoração de porcelanas industriais sem impacto na pintura ou na escultura de vanguarda",
+            "Determinou a substituição das artes visuais pela música sinfônica de câmara"
+          ],
+          answerIndex: 0,
+          exp: "Esculturas e máscaras africanas estimularam a ruptura com o naturalismo acadêmico nas vanguardas europeias, favorecendo a síntese formal e a estilização."
+        },
+        {
+          id: "art-28",
+          subject: "Arte",
+          q: "Qual é o sentido ritual, social e simbólico das máscaras em muitas culturas tradicionais africanas?",
+          options: [
+            "Funcionam apenas como objetos decorativos sem vínculo comunitário ou simbólico",
+            "Participam de cerimônias, ritos de passagem, justiça comunitária e mediação simbólica entre o mundo visível e o ancestral/espiritual",
+            "Servem exclusivamente como instrumentos de medição topográfica em áreas desérticas",
+            "Representam retratos fotográficos fiéis de indivíduos contemporâneos"
+          ],
+          answerIndex: 1,
+          exp: "Em diversas tradições africanas, a máscara integra performances rituais e sociais, carregando significados cosmológicos, morais e identitários."
+        },
+        {
+          id: "art-29",
+          subject: "Arte",
+          q: "Qual característica distingue o cubismo analítico e sintético da pintura figurativa tradicional?",
+          options: [
+            "A adoção de um único ponto de vista fixo com modelagem chiaroscuro clássica",
+            "A fragmentação geométrica dos objetos e a representação simultânea de múltiplos ângulos no plano bidimensional",
+            "O foco exclusivo em paisagens campestres iluminadas pelo sol do meio-dia",
+            "A recusa de qualquer relação entre forma, cor e estrutura espacial"
+          ],
+          answerIndex: 1,
+          exp: "O cubismo decompôs volumes em planos geométricos e explorou múltiplos pontos de vista simultâneos sobre a superfície da tela."
+        },
+        {
+          id: "art-30",
+          subject: "Arte",
+          q: "O que caracteriza a arte contemporânea em comparação às linguagens artísticas tradicionais?",
+          options: [
+            "A limitação estrita ao uso de tinta a óleo sobre tela e mármore esculpido",
+            "A pluralidade de meios (instalação, performance, vídeo, arte digital) e a ênfase no conceito, no espaço e na participação do público",
+            "A proibição de dialogar com questões sociais, políticas ou ambientais",
+            "A obrigatoriedade de reproduzir cenas mitológicas da Antiguidade greco-romana"
+          ],
+          answerIndex: 1,
+          exp: "A arte contemporânea amplia suportes e mídias, valorizando o processo conceitual, a relação com o espaço expositivo e o diálogo crítico com o presente."
+        },
+        {
+          id: "art-31",
+          subject: "Arte",
+          q: "Na linguagem visual, como atuam as cores complementares quando colocadas próximas umas das outras?",
+          options: [
+            "Anulam completamente a visibilidade da obra em qualquer iluminação",
+            "Intensificam o contraste visual e o dinamismo cromático entre si",
+            "Transformam todas as superfícies em tons de cinza neutro",
+            "Eliminam a necessidade de composição ou equilíbrio visual"
+          ],
+          answerIndex: 1,
+          exp: "Cores complementares (opostas no círculo cromático, como azul e laranja, ou vermelho e verde) geram forte contraste quando justapostas."
+        },
+        {
+          id: "art-32",
+          subject: "Arte",
+          q: "Qual é a principal diferença entre uma instalação artística e uma escultura tradicional isolada?",
+          options: [
+            "A instalação organiza espaço, luz, som e objetos para que o observador vivencie o ambiente como um todo",
+            "A escultura tradicional nunca ocupa espaço tridimensional",
+            "A instalação só pode existir em formato de gravura em metal",
+            "A escultura tradicional exige sempre atores em cena ao vivo"
+          ],
+          answerIndex: 0,
+          exp: "A instalação transforma um ambiente tridimensional em obra participativa, integrando espaço arquitetônico, objetos, luz, som ou projeções."
+        },
+        {
+          id: "art-33",
+          subject: "Arte",
+          q: "Qual foi o papel da Semana de Arte Moderna de 1922 no Brasil?",
+          options: [
+            "Consolidar exclusivamente o academicismo europeu do século XIX como único padrão válido",
+            "Impulsionar a renovação estética na literatura, nas artes plásticas, na música e na arquitetura, buscando atualizar a expressão artística e dialogar com a identidade brasileira",
+            "Encerrar a produção de romances, pinturas e exposições no país durante todo o século XX",
+            "Submeter as artes brasileiras a normas técnicas de engenharia naval"
+          ],
+          answerIndex: 1,
+          exp: "A Semana de 1922 marcou um ponto de virada modernista no Brasil ao questionar padrões passadistas e promover novas linguagens estéticas."
+        },
+        {
+          id: "art-34",
+          subject: "Arte",
+          q: "Na expressão corporal e teatral, o que é a performance art?",
+          options: [
+            "Uma apresentação cênica em que o corpo do artista, o tempo, o gesto e o espaço constituem o próprio meio expressivo",
+            "Uma técnica de restauro químico de afrescos medievais",
+            "Um tipo de moldura ornamental usada em pinturas a guache",
+            "A transcrição literal de uma partitura musical sem encenação"
+          ],
+          answerIndex: 0,
+          exp: "Na performance, a ação ao vivo do artista — envolvendo corpo, movimento, voz, objetos e interação espacial — é central para a obra."
+        },
+
+        // Língua Inglesa (7)
+        {
+          id: "ing-35",
+          subject: "Língua Inglesa",
+          q: "In the sentence 'Renewable energy has expanded rapidly across several regions', what does the verb tense 'has expanded' indicate?",
+          options: [
+            "A hypothetical situation that never happened in the past",
+            "A past action or trend connected to the present, showing ongoing relevance or recent development",
+            "An order or command addressed directly to the listener",
+            "A habitual routine restricted strictly to tomorrow"
+          ],
+          answerIndex: 1,
+          exp: "O 'Present Perfect' ('has expanded') conecta um processo iniciado ou ocorrido no passado ao cenário atual."
+        },
+        {
+          id: "ing-36",
+          subject: "Língua Inglesa",
+          q: "Which connector best completes the contrast in: 'The region has abundant solar potential; ______, infrastructure remains limited'?",
+          options: [
+            "therefore",
+            "furthermore",
+            "however",
+            "similarly"
+          ],
+          answerIndex: 2,
+          exp: "'However' introduz contraste ou oposição ('entretanto'/'porém'), diferentemente de 'therefore' (conclusão) e 'furthermore'/'similarly' (adição/semelhança)."
+        },
+        {
+          id: "ing-37",
+          subject: "Língua Inglesa",
+          q: "In reading comprehension, what is the main purpose of 'scanning' a text?",
+          options: [
+            "Locating specific information — such as a date, name, number, or keyword — quickly without reading every word in full",
+            "Memorizing the etymology of every adjective in the dictionary",
+            "Translating each sentence word-for-word aloud",
+            "Ignoring headings, figures, and topic sentences"
+          ],
+          answerIndex: 0,
+          exp: "'Scanning' é a estratégia de leitura rápida voltada a encontrar dados ou termos específicos dentro de um texto."
+        },
+        {
+          id: "ing-38",
+          subject: "Língua Inglesa",
+          q: "What does the phrase 'sustainable development' most accurately mean in English texts on environment and economy?",
+          options: [
+            "Development that meets present needs without compromising the ability of future generations to meet their own needs",
+            "Economic growth achieved only by exhausting non-renewable resources as fast as possible",
+            "A temporary pause in all forms of trade and urban planning",
+            "An exclusively agricultural policy with no social or environmental dimension"
+          ],
+          answerIndex: 0,
+          exp: "'Sustainable development' refere-se ao desenvolvimento que equilibra necessidades atuais e preservação para as futuras gerações."
+        },
+        {
+          id: "ing-39",
+          subject: "Língua Inglesa",
+          q: "Which option correctly turns the active sentence 'Local communities protect the watershed' into the passive voice?",
+          options: [
+            "The watershed protects local communities",
+            "The watershed is protected by local communities",
+            "Local communities are protecting by the watershed",
+            "The watershed was protect by local communities"
+          ],
+          answerIndex: 1,
+          exp: "Na voz passiva do Present Simple, forma-se 'is/are + past participle' ('is protected'), mantendo o agente com 'by local communities'."
+        },
+        {
+          id: "ing-40",
+          subject: "Língua Inglesa",
+          q: "In 'Despite facing severe droughts, farmers adopted water-saving irrigation', what does 'Despite' express?",
+          options: [
+            "Concession / contrast (apesar de), introducing an adverse condition that did not prevent the action",
+            "Cause (porque), explaining that drought forced farmers to stop planting",
+            "Sequence (em seguida), indicating the second step of a recipe",
+            "Purpose (a fim de), stating the goal of the drought"
+          ],
+          answerIndex: 0,
+          exp: "'Despite' (seguido de substantivo ou forma em -ing) expressa ideia concessiva ('apesar de')."
+        },
+        {
+          id: "ing-41",
+          subject: "Língua Inglesa",
+          q: "When interpreting an unfamiliar word in context, which strategy is most effective?",
+          options: [
+            "Analyzing surrounding words, contrast clues, and the overall sentence meaning before guessing",
+            "Assuming it is always a false cognate with the exact opposite meaning",
+            "Skipping the entire paragraph whenever one word is unknown",
+            "Changing the tense of the main verb to make it sound familiar"
+          ],
+          answerIndex: 0,
+          exp: "Inferir pelo contexto — observando pistas semânticas, antônimos, exemplos e estrutura da frase — é essencial na leitura em língua estrangeira."
+        },
+
+        // Química — EVA (14)
+        {
+          id: "qui-42",
+          subject: "Química",
+          q: "Qual é a diferença fundamental entre uma transformação física e uma transformação química?",
+          options: [
+            "Na transformação física não se formam novas substâncias químicas; na transformação química há alteração na composição com formação de novas substâncias",
+            "Na transformação física sempre ocorre reação de combustão com liberação de chamas",
+            "Na transformação química a massa total do sistema isolado deixa de existir",
+            "Na transformação física os átomos mudam de número atômico e viram outro elemento"
+          ],
+          answerIndex: 0,
+          exp: "Mudanças de estado físico (como fusão ou ebulição) são processos físicos; reações que rearranjam ligações e geram novas substâncias são transformações químicas."
+        },
+        {
+          id: "qui-43",
+          subject: "Química",
+          q: "O que representa a Lei da Conservação das Massas (Lavoisier) em uma reação química em sistema fechado?",
+          options: [
+            "A massa dos produtos é sempre menor que a dos reagentes porque a matéria desaparece",
+            "A massa total dos reagentes é igual à massa total dos produtos, pois os átomos se rearranjam sem criação nem destruição",
+            "A massa só se conserva em reações que absorvem calor (endotérmicas)",
+            "O volume gasoso é sempre constante independentemente de temperatura e pressão"
+          ],
+          answerIndex: 1,
+          exp: "Pela conservação da massa, em um sistema fechado a massa total antes e depois da reação permanece igual."
+        },
+        {
+          id: "qui-44",
+          subject: "Química",
+          q: "Em uma solução aquosa, o que distingue o soluto do solvente?",
+          options: [
+            "O soluto é sempre um gás e o solvente é sempre um metal sólido",
+            "O solvente é o componente que dissolve o soluto (em geral presente em maior quantidade, como a água nas soluções aquosas)",
+            "O soluto nunca se dispersa de forma homogênea no líquido",
+            "Soluto e solvente só existem em misturas heterogêneas visíveis a olho nu"
+          ],
+          answerIndex: 1,
+          exp: "Em uma solução, o soluto é a substância dispersa e o solvente é o meio dispersor (frequentemente em maior proporção)."
+        },
+        {
+          id: "qui-45",
+          subject: "Química",
+          q: "Qual característica define uma reação exotérmica?",
+          options: [
+            "Libera energia térmica para o ambiente, de modo que a entalpia dos produtos é menor que a dos reagentes (ΔH < 0 a pressão constante)",
+            "Absorve calor do ambiente durante todo o processo, elevando ΔH (ΔH > 0)",
+            "Ocorre apenas na ausência de oxigênio e sem variação de energia",
+            "Consome mais energia do que libera em qualquer reação de combustão"
+          ],
+          answerIndex: 0,
+          exp: "Reações exotérmicas liberam calor para o meio; a pressão constante, apresentam variação de entalpia negativa (ΔH < 0)."
+        },
+        {
+          id: "qui-46",
+          subject: "Química",
+          q: "Na Tabela Periódica, o que os elementos de um mesmo grupo (família) têm em comum que explica propriedades químicas semelhantes?",
+          options: [
+            "O mesmo número de nêutrons no núcleo em todos os isótopos",
+            "A mesma configuração eletrônica na camada de valência (mesmo número de elétrons de valência, em geral)",
+            "A mesma massa molar exata expressa em gramas por mol",
+            "A mesma posição no mesmo período horizontal"
+          ],
+          answerIndex: 1,
+          exp: "Elementos de um mesmo grupo compartilham a mesma estrutura eletrônica de valência, o que determina comportamentos químicos análogos."
+        },
+        {
+          id: "qui-47",
+          subject: "Química",
+          q: "Qual é a diferença básica entre ligação iônica e ligação covalente?",
+          options: [
+            "A ligação iônica envolve atração eletrostática entre íons formados por transferência de elétrons; a covalente envolve compartilhamento de pares de elétrons",
+            "A ligação covalente ocorre apenas entre metais puros no estado sólido",
+            "A ligação iônica não envolve forças elétricas entre cargas opostas",
+            "Ambas consistem exclusivamente na perda de prótons do núcleo"
+          ],
+          answerIndex: 0,
+          exp: "Ligações iônicas decorrem da atração entre cátions e ânions; ligações covalentes baseiam-se no compartilhamento de elétrons entre átomos."
+        },
+        {
+          id: "qui-48",
+          subject: "Química",
+          q: "Como o aumento da concentração dos reagentes (em solução ou fase gasosa) costuma afetar a velocidade de uma reação química?",
+          options: [
+            "Reduz a frequência de colisões entre as partículas reagentes e torna a reação mais lenta",
+            "Aumenta a frequência de colisões efetivas entre as partículas, elevando a velocidade da reação",
+            "Elimina a energia de ativação necessária para a reação ocorrer",
+            "Impede qualquer contato entre os reagentes"
+          ],
+          answerIndex: 1,
+          exp: "Maior concentração significa maior proximidade e número de partículas por unidade de volume, elevando a frequência de colisões favoráveis."
+        },
+        {
+          id: "qui-70",
+          subject: "Química",
+          q: "Os compostos iônicos são formados a partir de uma ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:",
+          options: [
+            "alta taxa de inflamabilidade.",
+            "baixa temperatura de ebulição.",
+            "facilidade de separação dos íons que constituem na estrutura cristalina",
+            "alta temperatura de fusão."
+          ],
+          answerIndex: 3,
+          exp: "Compostos iônicos possuem fortes interações eletrostáticas entre cátions e ânions no retículo cristalino, exigindo alta energia térmica para fundir e vaporizar (alta temperatura de fusão e ebulição)."
+        },
+        {
+          id: "qui-71",
+          subject: "Química",
+          q: "Quais são os tipos de ligação presentes no gás hidrogênio (H₂) e no cloreto de sódio (NaCl) respectivamente?",
+          options: [
+            "covalente covalente",
+            "covalente metálica",
+            "iônica e covalente",
+            "covalente iônica"
+          ],
+          answerIndex: 3,
+          exp: "No H₂, dois átomos de hidrogênio compartilham um par de elétrons (ligação covalente); no NaCl, há atração eletrostática entre íons Na⁺ e Cl⁻ (ligação iônica)."
+        },
+        {
+          id: "qui-72",
+          subject: "Química",
+          q: "Anúncio:\n\"Compramos sucatas em geral: alumínio, cobre, chumbo e latão.\"\n\nO último item listado no anúncio é uma liga metálica formada pela mistura de:",
+          options: [
+            "mercúrio, prata e estanho",
+            "aço e tungstênio",
+            "ferro e carbono",
+            "cobre e zinco",
+            "ouro e cobre"
+          ],
+          answerIndex: 3,
+          exp: "O latão é uma liga metálica composta principalmente por cobre (Cu) e zinco (Zn)."
+        },
+        {
+          id: "qui-73",
+          subject: "Química",
+          q: "Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os listados a seguir.\n\nMaterial 1: composição química F₂. Material 2: composição química Al. Material 3: composição química CO₂. Material 4: composição química CH₄. Material 5: composição química NH₃.\n\nO material mais eficiente para a finalidade pretendida é o:",
+          options: [
+            "2",
+            "4",
+            "3",
+            "5",
+            "1"
+          ],
+          answerIndex: 0,
+          exp: "O material 2 é o alumínio (Al), um metal que apresenta elétrons livres ('mar de elétrons') e excelente condutividade elétrica; já F₂, CO₂, CH₄ e NH₃ são substâncias moleculares não metálicas."
+        },
+        {
+          id: "qui-74",
+          subject: "Química",
+          q: "A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetida ao procedimento mencionado?",
+          options: [
+            "fralda descartável",
+            "Garrafa pet",
+            "Fotografia",
+            "Espelho",
+            "absorvente"
+          ],
+          answerIndex: 1,
+          exp: "A garrafa PET (tereftalato de polietileno) é um plástico reciclável em cadeias convencionais de coleta seletiva, ao contrário de resíduos sanitários mistos como fraldas e absorventes."
+        },
+        {
+          id: "qui-75",
+          subject: "Química",
+          q: "Uma empresa do setor de frigoríficos busca seguir os princípios da química verde. Qual atitude está de acordo com esses princípios?",
+          options: [
+            "Diminuir a quantidade de resíduos gerados, melhorando os processos de produção.",
+            "usar embalagens que demoram mais para se decompor no ambiente.",
+            "utilizar solventes mais tóxicos durante a fabricação.",
+            "trocar matérias-primas renováveis por produtos derivados de petróleo.",
+            "aumentar o consumo de energia durante a produção."
+          ],
+          answerIndex: 0,
+          exp: "A prevenção de resíduos, o uso de fontes renováveis, a redução da toxicidade e a eficiência energética são pilares da química verde."
+        },
+        {
+          id: "qui-76",
+          subject: "Química",
+          q: "Qual poluente está diretamente relacionado à destruição da camada de ozônio?",
+          options: [
+            "dióxido de carbono (CO₂)",
+            "monóxido de carbono (CO)",
+            "clorofluorcarbono (CFC)",
+            "dióxido de enxofre",
+            "metano (CH₄)"
+          ],
+          answerIndex: 2,
+          exp: "Os clorofluorcarbonos (CFCs) liberam átomos de cloro na estratosfera sob ação da radiação UV, catalisando a decomposição do ozônio (O₃)."
+        },
+
+        // Matemática (7)
+        {
+          id: "mat-49",
+          subject: "Matemática",
+          q: "Se o preço de um produto aumenta em 20% e, em seguida, o novo preço sofre um desconto de 20%, qual é o efeito final em relação ao preço original?",
+          options: [
+            "Fica exatamente igual ao preço original (0% de variação)",
+            "Sofre redução de 4% em relação ao preço original (pois 1,20 × 0,80 = 0,96)",
+            "Sofre aumento de 4% em relação ao preço original",
+            "Sofre redução de 20% em relação ao preço original"
+          ],
+          answerIndex: 1,
+          exp: "Multiplicando por 1,20 e depois por 0,80 obtém-se 0,96 do valor inicial, o que corresponde a uma queda líquida de 4%."
+        },
+        {
+          id: "mat-50",
+          subject: "Matemática",
+          q: "Em uma progressão aritmética (PA) cujo primeiro termo é a1 = 5 e a razão é r = 3, qual é o 8º termo (a8)?",
+          options: [
+            "24",
+            "26",
+            "29",
+            "32"
+          ],
+          answerIndex: 1,
+          exp: "Pela fórmula do termo geral an = a1 + (n - 1)·r: a8 = 5 + (8 - 1)·3 = 5 + 21 = 26."
+        },
+        {
+          id: "mat-51",
+          subject: "Matemática",
+          q: "Um reservatório tem formato de paralelepípedo retângulo com dimensões internas de 2,5 m, 1,2 m e 1,0 m. Qual é a sua capacidade máxima em litros?",
+          options: [
+            "300 litros",
+            "1.500 litros",
+            "3.000 litros",
+            "30.000 litros"
+          ],
+          answerIndex: 2,
+          exp: "O volume é 2,5 × 1,2 × 1,0 = 3,0 m³. Como 1 m³ equivale a 1.000 litros, a capacidade é de 3.000 litros."
+        },
+        {
+          id: "mat-52",
+          subject: "Matemática",
+          q: "Qual é a probabilidade de sair um número par no lançamento de um dado honesto de 6 faces (numeradas de 1 a 6)?",
+          options: [
+            "1/6",
+            "1/3",
+            "1/2",
+            "2/3"
+          ],
+          answerIndex: 2,
+          exp: "Há 3 resultados pares favoráveis (2, 4 e 6) em um espaço amostral de 6 resultados equiprováveis: P = 3/6 = 1/2."
+        },
+        {
+          id: "mat-53",
+          subject: "Matemática",
+          q: "Em uma função afim f(x) = ax + b, o que representa geometricamente o coeficiente angular 'a' no plano cartesiano?",
+          options: [
+            "O ponto onde a reta intercepta o eixo das abscissas (x)",
+            "A inclinação da reta em relação ao eixo x (taxa de variação de f(x) por unidade de x)",
+            "O comprimento do segmento entre dois pontos quaisquer da reta",
+            "A área do triângulo formado pela reta com os eixos coordenados"
+          ],
+          answerIndex: 1,
+          exp: "O coeficiente angular 'a' indica a taxa de variação da função e a inclinação da reta em relação ao eixo horizontal."
+        },
+        {
+          id: "mat-54",
+          subject: "Matemática",
+          q: "Em um triângulo retângulo cujos catetos medem 6 cm e 8 cm, qual é a medida da hipotenusa?",
+          options: [
+            "10 cm",
+            "12 cm",
+            "14 cm",
+            "100 cm"
+          ],
+          answerIndex: 0,
+          exp: "Pelo teorema de Pitágoras: h² = 6² + 8² = 36 + 64 = 100, logo h = 10 cm."
+        },
+        {
+          id: "mat-55",
+          subject: "Matemática",
+          q: "Qual é a média aritmética simples do conjunto de valores {12, 15, 18, 19}?",
+          options: [
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          answerIndex: 1,
+          exp: "A soma dos 4 valores é 12 + 15 + 18 + 19 = 64. Dividindo por 4, obtém-se média aritmética igual a 16."
+        },
+
+        // Física (8)
+        {
+          id: "fis-56",
+          subject: "Física",
+          q: "Em circuitos elétricos, qual é a diferença essencial entre materiais condutores e isolantes?",
+          options: [
+            "Condutores possuem elétrons fracamente ligados que se movem com facilidade sob diferença de potencial; isolantes dificultam o fluxo de cargas elétricas",
+            "Isolantes conduzem corrente elétrica melhor que metais por possuírem excesso de prótons livres",
+            "Condutores bloqueiam totalmente a passagem de energia elétrica em qualquer temperatura",
+            "Não há diferença elétrica entre condutores e isolantes, apenas diferença de densidade"
+          ],
+          answerIndex: 0,
+          exp: "Condutores (como cobre e alumínio) têm portadores de carga livres para mover-se; isolantes (como borracha, vidro e cerâmica) dificultam a movimentação de cargas."
+        },
+        {
+          id: "fis-57",
+          subject: "Física",
+          q: "Um chuveiro elétrico de potência 4.500 W (4,5 kW) funciona durante 2 horas ao longo do mês. Qual é o consumo de energia elétrica em kWh?",
+          options: [
+            "2,25 kWh",
+            "4,5 kWh",
+            "9,0 kWh",
+            "9.000 kWh"
+          ],
+          answerIndex: 2,
+          exp: "O consumo em kWh é dado por E = P(kW) × Δt(h): E = 4,5 kW × 2 h = 9,0 kWh."
+        },
+        {
+          id: "fis-58",
+          subject: "Física",
+          q: "Pela 1ª Lei de Ohm (U = R · i), qual é a resistência elétrica de um resistor percorrido por corrente i = 2 A quando submetido a uma tensão U = 12 V?",
+          options: [
+            "24 Ω",
+            "6 Ω",
+            "0,17 Ω",
+            "14 Ω"
+          ],
+          answerIndex: 1,
+          exp: "Aplicando R = U / i: R = 12 V / 2 A = 6 Ω (ohms)."
+        },
+        {
+          id: "fis-59",
+          subject: "Física",
+          q: "O que define fisicamente a intensidade da corrente elétrica média (i) que atravessa a seção transversal de um condutor?",
+          options: [
+            "A quantidade de carga elétrica (ΔQ) que atravessa a seção transversal do condutor por unidade de tempo (Δt), i = ΔQ / Δt",
+            "A força gravitacional exercida sobre os íons positivos no interior de uma pilha",
+            "A energia térmica dissipada por radiação infravermelha na superfície do fio",
+            "A diferença de massa entre os terminais positivo e negativo da fonte"
+          ],
+          answerIndex: 0,
+          exp: "Corrente elétrica é o fluxo ordenado de cargas elétricas; sua intensidade média é i = ΔQ / Δt, medida em ampères (A = C/s)."
+        },
+        {
+          id: "fis-60",
+          subject: "Física",
+          q: "Sobre os tipos de ímãs e suas características básicas, qual afirmativa está correta?",
+          options: [
+            "Todo ímã possui polos norte e sul inseparáveis — ao dividir um ímã ao meio, formam-se dois novos ímãs, cada um com polos norte e sul",
+            "É possível isolar um polo norte magnético puro sem polo sul cortando um ímã ao meio",
+            "Ímãs temporários perdem totalmente o magnetismo assim que se aproximam de qualquer metal",
+            "Polos magnéticos iguais se atraem e polos opostos se repelem"
+          ],
+          answerIndex: 0,
+          exp: "Na natureza não existem monopolos magnéticos isolados conhecidos; polos iguais se repelem e polos opostos se atraem."
+        },
+        {
+          id: "fis-61",
+          subject: "Física",
+          q: "Qual é a propriedade fundamental das linhas de indução do campo magnético?",
+          options: [
+            "Elas se cruzam perpendicularmente nos pontos de maior intensidade do campo",
+            "A densidade das linhas indica a intensidade do campo, a tangente indica a direção e elas não se interceptam",
+            "Existem apenas no interior de condutores percorridos por corrente contínua nula",
+            "Apontam sempre do polo norte para o polo sul apenas fora do ímã, sem formar linhas fechadas"
+          ],
+          answerIndex: 1,
+          exp: "Linhas de campo magnético são fechadas, não se cruzam, indicam a direção do campo pela tangente e mostram maior intensidade onde estão mais próximas."
+        },
+        {
+          id: "fis-62",
+          subject: "Física",
+          q: "Como se classificam os materiais quanto ao comportamento magnético (diamagnéticos, paramagnéticos e ferromagnéticos)?",
+          options: [
+            "Ferromagnéticos (como ferro, níquel e cobalto) são fortemente atraídos por ímãs; paramagnéticos sofrem fraca atração; diamagnéticos são fracamente repelidos",
+            "Diamagnéticos são os mais fortemente atraídos por ímãs permanentes",
+            "Materiais paramagnéticos adquirem imã permanente fortíssimo sem necessidade de campo externo",
+            "Apenas ligas de ouro e plástico apresentam comportamento ferromagnético"
+          ],
+          answerIndex: 0,
+          exp: "Substâncias ferromagnéticas permitem forte magnetização e atração por ímãs; paramagnéticas têm atração fraca; diamagnéticas são fracamente repelidas."
+        },
+        {
+          id: "fis-63",
+          subject: "Física",
+          q: "O que ocorre na indução eletromagnética (Lei de Faraday-Lenz)?",
+          options: [
+            "A variação do fluxo magnético através de um circuito fechado induz uma força eletromotriz (e corrente induzida, se o circuito for fechado)",
+            "Um campo magnético constante e imóvel sempre gera corrente contínua em um fio de borracha",
+            "A indução eletromagnética ocorre apenas em campos eletrostáticos sem movimento relativo",
+            "A corrente induzida sempre reforça indefinidamente o fluxo que a originou sem oposição"
+          ],
+          answerIndex: 0,
+          exp: "A variação temporal do fluxo magnético gera f.e.m. induzida (Faraday); pela Lei de Lenz, a corrente induzida opõe-se à variação do fluxo que a produz."
+        },
+
+        // Biologia (6)
+        {
+          id: "bio-64",
+          subject: "Biologia",
+          q: "Comparando os sistemas reprodutores masculino e feminino humanos, qual relação estrutura-função está correta?",
+          options: [
+            "Nos testículos ocorrem a espermatogênese e a secreção de testosterona; nos ovários amadurecem os ovócitos e são produzidos estrógenos e progesterona",
+            "Os ovários produzem espermatozoides e os testículos realizam a implantação do embrião",
+            "A próstata produz os ovócitos secundários e o epidídimo realiza a fecundação",
+            "O útero é responsável pela produção de testosterona e o canal deferente pela nidação"
+          ],
+          answerIndex: 0,
+          exp: "As gônadas masculinas (testículos) produzem gametas masculinos e andrógenos (como a testosterona); as gônadas femininas (ovários) produzem gametas femininos e hormônios sexuais femininos."
+        },
+        {
+          id: "bio-65",
+          subject: "Biologia",
+          q: "Na anatomia do sistema reprodutivo feminino, onde ocorre habitualmente a fecundação e onde se desenvolve o feto durante a gestação?",
+          options: [
+            "A fecundação ocorre na vagina e o desenvolvimento fetal ocorre nos ovários",
+            "A fecundação ocorre geralmente na tuba uterina e o desenvolvimento embrionário/fetal ocorre no útero",
+            "A fecundação ocorre no colo do útero e o desenvolvimento fetal ocorre na bexiga",
+            "Ambas ocorrem exclusivamente no interior dos folículos ovarianos"
+          ],
+          answerIndex: 1,
+          exp: "O encontro dos gametas costuma ocorrer na tuba uterina, enquanto a nidação e o desenvolvimento fetal ocorrem na cavidade uterina."
+        },
+        {
+          id: "bio-66",
+          subject: "Biologia",
+          q: "Qual é a sequência correta das fases gerais do processo reprodutivo humano?",
+          options: [
+            "Nidação → fecundação → gametogênese → parto",
+            "Gametogênese → fecundação → desenvolvimento embrionário/fetal (gestação) → parto",
+            "Parto → fecundação → ovulação → gametogênese",
+            "Fecundação → gametogênese → menstruação → gestação"
+          ],
+          answerIndex: 1,
+          exp: "O processo envolve a formação dos gametas (gametogênese), a união dos gametas (fecundação), o desenvolvimento no útero (gestação) e o nascimento (parto)."
+        },
+        {
+          id: "bio-67",
+          subject: "Biologia",
+          q: "Qual é o papel hormonal na manutenção da gravidez?",
+          options: [
+            "A gonadotrofina coriônica humana (hCG), produzida pelo embrião/placenta, estimula o corpo lúteo a manter a produção de progesterona, preservando o endométrio",
+            "A queda abrupta de progesterona logo após a fecundação provoca o espessamento uterino durante toda a gestação",
+            "A testosterona materna é o principal hormônio responsável pela manutenção do endométrio gravídico",
+            "A ocitocina impede o desenvolvimento da placenta desde a primeira semana"
+          ],
+          answerIndex: 0,
+          exp: "O hCG sinaliza a gestação ao corpo lúteo para que ele continue secretando progesterona (assumida depois pela placenta), mantendo o endométrio vascularizado e sem menstruação."
+        },
+        {
+          id: "bio-68",
+          subject: "Biologia",
+          q: "Sobre reprodução sexuada e assexuada e seus mecanismos, qual afirmativa está correta?",
+          options: [
+            "A reprodução sexuada envolve troca/combinação de material genético e variabilidade genética; a assexuada ocorre sem fusão de gametas (ex.: bipartição, brotamento, estaquia)",
+            "A reprodução assexuada exige sempre meiose e fecundação cruzada entre dois indivíduos",
+            "Na reprodução sexuada todos os descendentes são clones geneticamente idênticos aos pais",
+            "Brotamento e bipartição são mecanismos típicos da reprodução sexuada em mamíferos"
+          ],
+          answerIndex: 0,
+          exp: "A reprodução assexuada gera indivíduos geneticamente semelhantes/idênticos ao genitor por processos como bipartição ou brotamento; a sexuada promove recombinação e variabilidade."
+        },
+        {
+          id: "bio-69",
+          subject: "Biologia",
+          q: "Entre os métodos contraceptivos, qual apresenta dupla proteção (previne gravidez não planejada e infecções sexualmente transmissíveis — ISTs)?",
+          options: [
+            "Preservativo (camisinha externa ou interna)",
+            "Dispositivo intrauterino (DIU) isoladamente",
+            "Pílula anticoncepcional oral combinada isoladamente",
+            "Tabela (calendário menstrual) isoladamente"
+          ],
+          answerIndex: 0,
+          exp: "Apenas os preservativos de barreira (externo e interno) oferecem dupla proteção contra gravidez e ISTs; métodos hormonais, DIU e comportamentais não protegem contra ISTs."
+        }
+      ];
+
+      var state = {
+        mode: "quiz",
+        subject: "Todas",
+        currentIndex: 0,
+        answers: {},
+        shuffledOrder: [],
+        optionOrders: {},
+        cycleStart: Date.now()
+      };
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function initOrders(reshuffleQuestions) {
+        if (reshuffleQuestions || state.shuffledOrder.length !== CURRENT_QUESTIONS.length) {
+          state.shuffledOrder = shuffleArray(CURRENT_QUESTIONS.map(function (q) { return q.id; }));
+        }
+        var nextOptionOrders = {};
+        CURRENT_QUESTIONS.forEach(function (q) {
+          var baseIndices = q.options.map(function (_, idx) { return idx; });
+          nextOptionOrders[q.id] = shuffleArray(baseIndices);
+        });
+        state.optionOrders = nextOptionOrders;
+      }
+
+      function getQuestionById(id) {
+        for (var i = 0; i < CURRENT_QUESTIONS.length; i++) {
+          if (CURRENT_QUESTIONS[i].id === id) return CURRENT_QUESTIONS[i];
+        }
+        return null;
+      }
+
+      function getFilteredQuestions() {
+        var list = [];
+        state.shuffledOrder.forEach(function (id) {
+          var q = getQuestionById(id);
+          if (!q) return;
+          if (state.subject === "Todas" || q.subject === state.subject) {
+            list.push(q);
+          }
+        });
+        return list;
+      }
+
+      function updateHeaderScore() {
+        var answered = 0;
+        var correct = 0;
+        Object.keys(state.answers).forEach(function (qid) {
+          answered++;
+          if (state.answers[qid].isCorrect) correct++;
+        });
+        var scoreEl = el("score-display");
+        if (scoreEl) scoreEl.textContent = correct + " / " + answered;
+      }
+
+      function renderModes() {
+        var selector = el("quiz-selector");
+        if (!selector) return;
+
+        var modes = [
+          {
+            id: "quiz",
+            title: "Modo Quiz Interativo",
+            desc: "Responda questão por questão com feedback imediato e explicação."
+          },
+          {
+            id: "summary",
+            title: "Desempenho & Gabarito",
+            desc: "Veja seu desempenho por disciplina e o gabarito comentado completo."
+          },
+          {
+            id: "pdf",
+            title: "Resumo em PDF / Impressão",
+            desc: "Visualize o resumo estruturado por disciplina e imprima ou salve em PDF."
+          }
+        ];
+
+        selector.innerHTML = modes.map(function (m) {
+          var activeCls = state.mode === m.id ? " mode-tab active" : " mode-tab";
+          return (
+            '<button type="button" class="' + activeCls + '" data-mode="' + m.id + '">' +
+              '<span class="mode-tab-title">' + escapeHtml(m.title) + "</span>" +
+              '<span class="mode-tab-desc">' + escapeHtml(m.desc) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        var tabs = selector.querySelectorAll("[data-mode]");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener("click", function () {
+            state.mode = this.getAttribute("data-mode");
+            renderAll();
+          });
+        }
+      }
+
+      function renderSubjectPills() {
+        var pillsContainer = el("subject-pills");
+        if (!pillsContainer) return;
+
+        var counts = { "Todas": CURRENT_QUESTIONS.length };
+        CURRENT_QUESTIONS.forEach(function (q) {
+          counts[q.subject] = (counts[q.subject] || 0) + 1;
+        });
+
+        var keys = Object.keys(SUBJECT_FILTER_LABELS);
+        pillsContainer.innerHTML = keys.map(function (subj) {
+          var total = counts[subj] || 0;
+          var cls = state.subject === subj ? "pill active" : "pill";
+          return (
+            '<button type="button" class="' + cls + '" data-subject="' + escapeHtml(subj) + '">' +
+              escapeHtml(SUBJECT_FILTER_LABELS[subj]) + " (" + total + ")" +
+            "</button>"
+          );
+        }).join("");
+
+        var btns = pillsContainer.querySelectorAll("[data-subject]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            state.subject = this.getAttribute("data-subject");
+            state.currentIndex = 0;
+            if (state.mode !== "quiz") state.mode = "quiz";
+            renderAll();
+          });
+        }
+      }
+
+      function renderQuickNav(filtered) {
+        var navEl = el("quick-nav");
+        if (!navEl) return;
+
+        navEl.innerHTML = filtered.map(function (q, idx) {
+          var classes = ["q-dot"];
+          if (idx === state.currentIndex && state.mode === "quiz") classes.push("current");
+          var ans = state.answers[q.id];
+          if (ans) classes.push(ans.isCorrect ? "correct" : "wrong");
+
+          return (
+            '<button type="button" class="' + classes.join(" ") + '" data-qidx="' + idx + '" title="Questão ' + (idx + 1) + " — " + escapeHtml(q.subject) + '">' +
+              (idx + 1) +
+            "</button>"
+          );
+        }).join("");
+
+        var dots = navEl.querySelectorAll("[data-qidx]");
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].addEventListener("click", function () {
+            state.mode = "quiz";
+            state.currentIndex = parseInt(this.getAttribute("data-qidx"), 10) || 0;
+            renderAll();
+          });
+        }
+      }
+
+      function renderProgress(filtered) {
+        var labelEl = el("progress-label");
+        var pctEl = el("progress-pct");
+        var fillEl = el("progress-fill");
+        if (!labelEl || !pctEl || !fillEl) return;
+
+        var total = filtered.length;
+        if (total === 0) {
+          labelEl.textContent = "Nenhuma questão encontrada";
+          pctEl.textContent = "0% respondido";
+          fillEl.style.width = "0%";
+          return;
+        }
+
+        var answeredInFilter = 0;
+        filtered.forEach(function (q) {
+          if (state.answers[q.id]) answeredInFilter++;
+        });
+        var pct = Math.round((answeredInFilter / total) * 100);
+        var currentNum = Math.min(state.currentIndex + 1, total);
+
+        labelEl.textContent =
+          "Questão " + currentNum + " de " + total + " • " + answeredInFilter + " respondida(s)";
+        pctEl.textContent = pct + "% respondido";
+        fillEl.style.width = pct + "%";
+      }
+
+      function handleSelectOption(question, displayedIdx) {
+        if (!question || state.answers[question.id]) return;
+        var optOrder = state.optionOrders[question.id] || question.options.map(function (_, i) { return i; });
+        var originalChosenIdx = optOrder[displayedIdx];
+        var isCorrect = originalChosenIdx === question.answerIndex;
+
+        state.answers[question.id] = {
+          chosenDisplayIdx: displayedIdx,
+          originalChosenIdx: originalChosenIdx,
+          isCorrect: isCorrect
+        };
+
+        renderAll();
+      }
+
+      function renderQuestionStage(filtered) {
+        var stage = el("main-stage");
+        if (!stage) return;
+
+        if (filtered.length === 0) {
+          stage.innerHTML =
+            '<div class="question-card"><p class="q-text">Nenhuma questão disponível para o filtro selecionado.</p></div>';
+          return;
+        }
+
+        if (state.currentIndex >= filtered.length) {
+          state.currentIndex = 0;
+        }
+
+        var q = filtered[state.currentIndex];
+        var optOrder = state.optionOrders[q.id] || q.options.map(function (_, i) { return i; });
+        var savedAns = state.answers[q.id] || null;
+        var correctDisplayIdx = optOrder.indexOf(q.answerIndex);
+
+        var optionsHtml = optOrder.map(function (origIdx, dispIdx) {
+          var optCls = ["option-btn"];
+          if (savedAns) {
+            if (dispIdx === correctDisplayIdx) {
+              optCls.push("correct-ans");
+            } else if (dispIdx === savedAns.chosenDisplayIdx && !savedAns.isCorrect) {
+              optCls.push("wrong-ans");
+            } else {
+              optCls.push("dimmed");
+            }
+          }
+
+          return (
+            '<button type="button" class="' + optCls.join(" ") + '" data-opt="' + dispIdx + '"' + (savedAns ? " disabled" : "") + ">" +
+              '<span class="option-letter">' + LETTERS[dispIdx] + "</span>" +
+              "<span>" + escapeHtml(q.options[origIdx]) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        var feedbackHtml = "";
+        if (savedAns) {
+          var correctLetter = LETTERS[correctDisplayIdx];
+          var fbCls = savedAns.isCorrect ? "feedback-box ok" : "feedback-box err";
+          var fbTitle = savedAns.isCorrect
+            ? "Resposta correta! (" + correctLetter + ")"
+            : "Resposta incorreta. Alternativa correta: " + correctLetter;
+
+          feedbackHtml =
+            '<div class="' + fbCls + '">' +
+              '<span class="feedback-title">' + escapeHtml(fbTitle) + "</span>" +
+              "<p>" + escapeHtml(q.exp) + "</p>" +
+            "</div>";
+        }
+
+        var nextOrFinishHtml = state.currentIndex < filtered.length - 1
+          ? '<button type="button" id="btn-next-q" class="btn btn-primary">Próxima →</button>'
+          : '<button type="button" id="btn-finish-q" class="btn btn-primary">Ver Desempenho e Gabarito</button>';
+
+        stage.innerHTML =
+          '<div class="question-card">' +
+            '<div class="q-meta">' +
+              '<span class="subject-badge">' + escapeHtml(q.subject) + "</span>" +
+              '<span class="q-counter">Questão ' + (state.currentIndex + 1) + " de " + filtered.length + "</span>" +
+            "</div>" +
+            '<p class="q-text">' + escapeHtml(q.q) + "</p>" +
+            '<div class="options-list">' + optionsHtml + "</div>" +
+            feedbackHtml +
+            '<div class="card-footer">' +
+              '<span class="kbd-hint">Atalhos: teclas A–E para responder, ← e → para navegar.</span>' +
+              '<div class="nav-btns">' +
+                '<button type="button" id="btn-prev-q" class="btn"' + (state.currentIndex === 0 ? " disabled" : "") + ">← Anterior</button>" +
+                nextOrFinishHtml +
+              "</div>" +
+            "</div>" +
+          "</div>";
+
+        var optBtns = stage.querySelectorAll("[data-opt]");
+        for (var i = 0; i < optBtns.length; i++) {
+          optBtns[i].addEventListener("click", function () {
+            var dIdx = parseInt(this.getAttribute("data-opt"), 10);
+            handleSelectOption(q, dIdx);
+          });
+        }
+
+        var prevBtn = el("btn-prev-q");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            if (state.currentIndex > 0) {
+              state.currentIndex--;
+              renderAll();
+            }
+          });
+        }
+
+        var nextBtn = el("btn-next-q");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            if (state.currentIndex < filtered.length - 1) {
+              state.currentIndex++;
+              renderAll();
+            }
+          });
+        }
+
+        var finishBtn = el("btn-finish-q");
+        if (finishBtn) {
+          finishBtn.addEventListener("click", function () {
+            state.mode = "summary";
+            renderAll();
+          });
+        }
+      }
+
+      function renderSummaryStage(filtered) {
+        var stage = el("main-stage");
+        if (!stage) return;
+
+        var targetList = filtered.length > 0 ? filtered : CURRENT_QUESTIONS;
+        var total = targetList.length;
+        var answered = 0;
+        var correct = 0;
+        var bySubject = {};
+
+        targetList.forEach(function (q) {
+          if (!bySubject[q.subject]) {
+            bySubject[q.subject] = { total: 0, answered: 0, correct: 0 };
+          }
+          bySubject[q.subject].total++;
+          var ans = state.answers[q.id];
+          if (ans) {
+            answered++;
+            bySubject[q.subject].answered++;
+            if (ans.isCorrect) {
+              correct++;
+              bySubject[q.subject].correct++;
+            }
+          }
+        });
+
+        var pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+        var statsHtml = Object.keys(bySubject).map(function (subj) {
+          var st = bySubject[subj];
+          return (
+            '<div class="summary-stat">' +
+              '<div class="summary-stat-subj">' + escapeHtml(subj) + "</div>" +
+              '<div class="summary-stat-val">' + st.correct + " / " + st.total + " acertos</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        var keyItemsHtml = targetList.map(function (q, idx) {
+          var ans = state.answers[q.id];
+          var optOrder = state.optionOrders[q.id] || q.options.map(function (_, i) { return i; });
+          var correctDispIdx = optOrder.indexOf(q.answerIndex);
+          var statusTag = ans ? (ans.isCorrect ? "✓ Acertou" : "✕ Errou") : "• Não respondida";
+
+          return (
+            '<div class="answer-key-item">' +
+              '<div class="answer-key-head"><span>Questão ' + (idx + 1) + " • " + escapeHtml(q.subject) + "</span><span>" + statusTag + "</span></div>" +
+              '<p class="answer-key-q">' + escapeHtml(q.q) + "</p>" +
+              '<p class="answer-key-ans">Resposta correta (' + LETTERS[correctDispIdx] + "): " + escapeHtml(q.options[q.answerIndex]) + "</p>" +
+              '<p class="answer-key-exp">' + escapeHtml(q.exp) + "</p>" +
+            "</div>"
+          );
+        }).join("");
+
+        stage.innerHTML =
+          '<div class="summary-card">' +
+            '<div class="summary-header">' +
+              '<span class="subject-badge">' + escapeHtml(state.subject === "Todas" ? "Todas as Disciplinas" : state.subject) + "</span>" +
+              '<div class="summary-score-big">' + correct + " / " + total + "</div>" +
+              "<p>" + answered + " de " + total + " questões respondidas (" + pct + "% de aproveitamento sobre as respondidas)</p>" +
+            "</div>" +
+            '<div class="summary-grid">' + statsHtml + "</div>" +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">' +
+              '<button type="button" id="btn-back-quiz" class="btn">Voltar ao Quiz</button>' +
+              '<button type="button" id="btn-go-pdf" class="btn btn-accent">Abrir Resumo em PDF</button>' +
+            "</div>" +
+            '<div class="answer-key-list">' +
+              '<h2 style="font-size:1.05rem;font-weight:800;color:var(--text-main);">Gabarito Comentado</h2>' +
+              keyItemsHtml +
+            "</div>" +
+          "</div>";
+
+        var backBtn = el("btn-back-quiz");
+        if (backBtn) {
+          backBtn.addEventListener("click", function () {
+            state.mode = "quiz";
+            renderAll();
+          });
+        }
+        var pdfBtn = el("btn-go-pdf");
+        if (pdfBtn) {
+          pdfBtn.addEventListener("click", function () {
+            state.mode = "pdf";
+            renderAll();
+          });
+        }
+      }
+
+      function renderPdfStage() {
+        var stage = el("main-stage");
+        if (!stage) return;
+
+        stage.innerHTML =
+          '<div class="pdf-viewer-card">' +
+            '<div class="pdf-toolbar">' +
+              '<div><h2 style="font-size:1.05rem;font-weight:800;color:var(--text-main);">Resumo de Revisão — Conhecimentos Gerais</h2><p style="font-size:0.82rem;color:var(--text-muted);">Pronto para impressão ou salvar como PDF pelo navegador.</p></div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" id="btn-print-pdf" class="btn btn-primary">Imprimir / Salvar PDF</button>' +
+                '<button type="button" id="btn-exit-pdf" class="btn">Voltar ao Quiz</button>' +
+              "</div>" +
+            "</div>" +
+            '<div class="pdf-sheet">' +
+              '<div class="pdf-sheet-header">' +
+                '<div class="pdf-kicker">Síntese de Estudo • 9 Disciplinas</div>' +
+                '<div class="pdf-title">Conhecimentos Gerais — Guia de Revisão</div>' +
+                '<div class="pdf-subtitle">76 questões cobrindo Geografia, História, Língua Portuguesa, Arte, Língua Inglesa, Química, Matemática, Física e Biologia.</div>' +
+              "</div>" +
+              '<h3 class="pdf-section-title">Geografia</h3>' +
+              '<ul class="pdf-list"><li><strong>África Austral e Oriental:</strong> Deserto do Kalahari, Drakensberg, mineração e rifteamento tectônico do Grande Vale do Rift.</li><li><strong>História política e econômica:</strong> Apartheid e resistência de Nelson Mandela, pan-africanismo, Primavera Árabe, neocolonialismo e produção de petróleo (Nigéria e Angola).</li><li><strong>Questões socioambientais:</strong> Secas e desertificação no Sahel e Chifre da África; impactos do manejo inadequado do solo.</li></ul>' +
+              '<h3 class="pdf-section-title">História — Revisão EVA</h3>' +
+              '<ul class="pdf-list"><li><strong>Unificações e modernização:</strong> Zollverein e Bismarck na Alemanha; Era Meiji e imperador Mutsuhito no Japão.</li><li><strong>Imperialismo e partilha:</strong> Canal de Suez, Conferência de Berlim (1884–1885), infraestruturas de escoamento, fronteiras artificiais e resistências anticoloniais.</li></ul>' +
+              '<h3 class="pdf-section-title">Língua Portuguesa</h3>' +
+              '<ul class="pdf-list"><li><strong>Argumentação e estrutura:</strong> Tese, coesão textual (conectivos, pronomes, elipses) e encaminhamento/intervenção coerente.</li><li><strong>Semântica e norma-padrão:</strong> Denotação vs. conotação, crase, metonímia e relações lógico-semânticas (como concessão em "embora").</li></ul>' +
+              '<h3 class="pdf-section-title">Arte — Revisão EVA</h3>' +
+              '<ul class="pdf-list"><li><strong>Diálogos e linguagens:</strong> Influência da arte africana nas vanguardas, função ritual/simbólica das máscaras, cubismo, instalação, performance e Semana de Arte Moderna de 1922.</li></ul>' +
+              '<h3 class="pdf-section-title">Língua Inglesa</h3>' +
+              '<ul class="pdf-list"><li><strong>Leitura e gramática em contexto:</strong> Estratégias de <em>scanning</em> e inferência contextual, <em>Present Perfect</em>, voz passiva e conectores de contraste (<em>however</em>, <em>despite</em>).</li></ul>' +
+              '<h3 class="pdf-section-title">Química — EVA</h3>' +
+              '<ul class="pdf-list"><li><strong>Matéria, reações e ligações:</strong> Transformações físicas vs. químicas, conservação das massas, soluções (soluto e solvente), reações exotérmicas, Tabela Periódica, ligações iônicas/covalentes e velocidade de reação.</li><li><strong>Propriedades, ligas, reciclagem e química verde:</strong> Altas temperaturas de fusão/ebulição de compostos iônicos, H₂ (covalente) vs. NaCl (iônica), latão (cobre e zinco), condutividade do alumínio (Al), reciclagem de garrafa PET, redução de resíduos na química verde e CFCs na camada de ozônio.</li></ul>' +
+              '<h3 class="pdf-section-title">Matemática</h3>' +
+              '<ul class="pdf-list"><li><strong>Grandezas, funções e geometria:</strong> Variações percentuais sucessivas, termo geral de PA, conversão de volume para litros (1 m³ = 1.000 L), probabilidade, coeficiente angular, Pitágoras e média aritmética.</li></ul>' +
+              '<h3 class="pdf-section-title">Física</h3>' +
+              '<ul class="pdf-list"><li><strong>Eletricidade:</strong> Condutores e isolantes, corrente elétrica (i = ΔQ/Δt), Lei de Ohm (U = R·i) e consumo de energia elétrica (E = P·Δt em kWh).</li><li><strong>Magnetismo e eletromagnetismo:</strong> Tipos de ímãs e inseparabilidade dos polos, linhas de campo magnético, materiais diamagnéticos, paramagnéticos e ferromagnéticos, e indução eletromagnética (Faraday-Lenz).</li></ul>' +
+              '<h3 class="pdf-section-title">Biologia</h3>' +
+              '<ul class="pdf-list"><li><strong>Reprodução humana e hormônios:</strong> Estruturas e funções dos sistemas reprodutores masculino e feminino, anatomia feminina (tuba uterina e útero), fases reprodutivas e papel hormonal (hCG, progesterona, estrógenos).</li><li><strong>Mecanismos e prevenção:</strong> Reprodução sexuada vs. assexuada (bipartição, brotamento) e métodos contraceptivos (com destaque para a dupla proteção dos preservativos).</li></ul>' +
+            "</div>" +
+          "</div>";
+
+        var printBtn = el("btn-print-pdf");
+        if (printBtn) {
+          printBtn.addEventListener("click", function () {
+            window.print();
+          });
+        }
+        var exitBtn = el("btn-exit-pdf");
+        if (exitBtn) {
+          exitBtn.addEventListener("click", function () {
+            state.mode = "quiz";
+            renderAll();
+          });
+        }
+      }
+
+      function renderStage(filtered) {
+        if (state.mode === "summary") {
+          renderSummaryStage(filtered);
+        } else if (state.mode === "pdf") {
+          renderPdfStage();
+        } else {
+          renderQuestionStage(filtered);
+        }
+      }
+
+      function renderAll() {
+        updateHeaderScore();
+        renderModes();
+        renderSubjectPills();
+        var filtered = getFilteredQuestions();
+        renderQuickNav(filtered);
+        renderProgress(filtered);
+        renderStage(filtered);
+      }
+
+      function updateCycleTimer() {
+        var timerEl = el("cycle-timer");
+        if (!timerEl) return;
+        var elapsed = Date.now() - state.cycleStart;
+        var remaining = REFRESH_INTERVAL_MS - (elapsed % REFRESH_INTERVAL_MS);
+        if (elapsed >= REFRESH_INTERVAL_MS && remaining > REFRESH_INTERVAL_MS - 1200) {
+          state.cycleStart = Date.now();
+          initOrders(true);
+          state.currentIndex = 0;
+          renderAll();
+        }
+        var totalSec = Math.max(0, Math.ceil(remaining / 1000));
+        var mins = Math.floor(totalSec / 60);
+        var secs = totalSec % 60;
+        timerEl.textContent =
+          (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+      }
+
+      el("btn-answer-key").addEventListener("click", function () {
+        state.mode = state.mode === "summary" ? "quiz" : "summary";
+        renderAll();
+      });
+
+      el("btn-pdf-view").addEventListener("click", function () {
+        state.mode = state.mode === "pdf" ? "quiz" : "pdf";
+        renderAll();
+      });
+
+      el("btn-shuffle").addEventListener("click", function () {
+        initOrders(true);
+        state.currentIndex = 0;
+        state.mode = "quiz";
+        renderAll();
+      });
+
+      el("btn-restart").addEventListener("click", function () {
+        state.answers = {};
+        state.currentIndex = 0;
+        state.subject = "Todas";
+        state.mode = "quiz";
+        initOrders(true);
+        renderAll();
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (state.mode !== "quiz") return;
+        var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        var filtered = getFilteredQuestions();
+        if (filtered.length === 0) return;
+
+        var q = filtered[state.currentIndex];
+        if (!q) return;
+
+        var optOrder = state.optionOrders[q.id] || q.options.map(function (_, i) { return i; });
+        var key = ev.key.toLowerCase();
+        var letterIdx = LETTERS.indexOf(key.toUpperCase());
+        if (letterIdx >= 0 && letterIdx < optOrder.length && !state.answers[q.id]) {
+          handleSelectOption(q, letterIdx);
+        } else if (ev.key === "ArrowRight") {
+          if (state.currentIndex < filtered.length - 1) {
+            state.currentIndex++;
+            renderAll();
+          }
+        } else if (ev.key === "ArrowLeft") {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderAll();
+          }
+        }
+      });
+
+      initOrders(true);
+      updateCycleTimer();
+      setInterval(updateCycleTimer, 1000);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
