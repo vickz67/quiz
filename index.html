@@ -635,7 +635,12 @@
       margin-bottom: 4px;
     }
 
+    .feedback-box p {
+      white-space: pre-line;
+    }
+
     .answer-key-exp {
+      white-space: pre-line;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -952,7 +957,7 @@
             "R$ 4.800"
           ],
           answerIndex: 3,
-          exp: "Área do trapézio: A = (B + b) · h / 2 = (20 + 12) · 10 / 2 = 160 m². Valor total: 160 × R$ 40 = R$ 6.400."
+          exp: "Passo 1 — O que se pede: o valor do terreno = área × preço de cada m².\nPasso 2 — A área de um trapézio é: (base maior + base menor) × altura ÷ 2. Aqui: base maior = 20 m, base menor = 12 m e altura = 10 m (o lado BC, que faz ângulo reto com as bases).\nPasso 3 — Conta: 20 + 12 = 32; 32 × 10 = 320; 320 ÷ 2 = 160 m².\nPasso 4 — Cada m² vale R$ 40: 160 × 40 = R$ 6.400.\nResposta: R$ 6.400."
         },
         {
           id: "mat-2",
@@ -966,7 +971,7 @@
             "1.008 cm²"
           ],
           answerIndex: 2,
-          exp: "A área total é o número de quadradinhos vezes a área de cada um: 54 × 6 cm² = 324 cm²."
+          exp: "Passo 1 — O cubo tem 6 faces e cada face tem 9 quadradinhos: 6 × 9 = 54 quadradinhos.\nPasso 2 — Cada quadradinho mede 6 cm². A área total é a soma de todos: 54 × 6.\nPasso 3 — Conta: 50 × 6 = 300 e 4 × 6 = 24; 300 + 24 = 324.\nResposta: 324 cm²."
         },
         {
           id: "mat-3",
@@ -981,7 +986,7 @@
             "4,5 cm²"
           ],
           answerIndex: 4,
-          exp: "Área da placa: 3 × 6 = 18 cm². Cada círculo tem raio 1,5 cm, logo A = π · r² = 3 · 1,5² = 6,75 cm²; os dois ocupam 13,5 cm². Desperdício: 18 − 13,5 = 4,5 cm²."
+          exp: "Ideia: área desperdiçada = área da placa − área dos dois círculos.\nPasso 1 — Área da placa: 3 × 6 = 18 cm².\nPasso 2 — Cada círculo tem diâmetro 3 cm, então o raio é a metade: 1,5 cm.\nPasso 3 — Área de um círculo: π × r × r = 3 × 1,5 × 1,5 = 3 × 2,25 = 6,75 cm².\nPasso 4 — Dois círculos: 2 × 6,75 = 13,5 cm².\nPasso 5 — Desperdício: 18 − 13,5 = 4,5 cm².\nCuidado: o erro mais comum é usar o diâmetro (3) no lugar do raio (1,5).\nResposta: 4,5 cm²."
         },
         {
           id: "mat-4",
@@ -995,7 +1000,7 @@
             "25"
           ],
           answerIndex: 3,
-          exp: "Os dois primeiros algarismos têm 5 opções cada, e o último deve ser par (2 ou 4), com 2 opções: 5 · 5 · 2 = 50."
+          exp: "Passo 1 — A senha tem 3 posições (3 algarismos) e pode repetir algarismo.\nPasso 2 — 1º algarismo: 5 opções (1, 2, 3, 4 ou 5). 2º algarismo: também 5 opções.\nPasso 3 — O último tem que ser par. Entre 1, 2, 3, 4 e 5, os pares são só o 2 e o 4: 2 opções.\nPasso 4 — Quando as escolhas são independentes, multiplicam-se as opções: 5 × 5 × 2 = 50.\nResposta: 50 senhas."
         },
         {
           id: "mat-5",
@@ -1009,7 +1014,7 @@
             "1/12"
           ],
           answerIndex: 2,
-          exp: "Há 4 · 4 · 4 = 64 sequências possíveis e apenas uma delas é AMO. Portanto, P = 1/64."
+          exp: "Lembre: probabilidade = casos favoráveis ÷ casos possíveis.\nPasso 1 — Casos possíveis: cada uma das 3 letras pode ser A, M, O ou R (4 opções): 4 × 4 × 4 = 64 sequências diferentes.\nPasso 2 — Casos favoráveis: só uma sequência é AMO, ou seja, 1 caso.\nPasso 3 — Probabilidade = 1 ÷ 64.\nResposta: 1/64."
         },
         {
           id: "mat-6",
@@ -1024,7 +1029,7 @@
             "3,3"
           ],
           answerIndex: 1,
-          exp: "Média ponderada pelas frequências relativas: 2 · 0,30 + 3 · 0,25 + 5 · 0,35 + 8 · 0,10 = 0,60 + 0,75 + 1,75 + 0,80 = 3,9."
+          exp: "Passo 1 — Como alguns salários aparecem mais que outros, usa-se a média ponderada: multiplique cada salário pela sua frequência (o \"peso\") e some.\nPasso 2 — 2 × 0,30 = 0,60; 3 × 0,25 = 0,75; 5 × 0,35 = 1,75; 8 × 0,10 = 0,80.\nPasso 3 — Soma: 0,60 + 0,75 + 1,75 + 0,80 = 3,90.\nPasso 4 — As frequências somam 1 (0,30 + 0,25 + 0,35 + 0,10 = 1), então não precisa dividir por nada.\nResposta: 3,9 salários mínimos."
         },
         {
           id: "mat-7",
@@ -1039,7 +1044,7 @@
             "27 cm³"
           ],
           answerIndex: 3,
-          exp: "A base do cone tem raio r = 3 cm e a altura é h = 6 cm. V = π · r² · h / 3 = 3 · 3² · 6 / 3 = 54 cm³."
+          exp: "Passo 1 — O cone está dentro do cubo e a base dele toca os quatro lados da face de baixo. Logo o diâmetro da base é 6 cm e o raio é 3 cm.\nPasso 2 — A altura do cone vai da face de baixo até a de cima: 6 cm.\nPasso 3 — Volume do cone = π × raio × raio × altura ÷ 3.\nPasso 4 — V = 3 × 3 × 3 × 6 ÷ 3. O \"3\" do π cancela com o \"÷ 3\", e sobra 3 × 3 × 6 = 54.\nResposta: 54 cm³."
         },
         {
           id: "mat-8",
@@ -1052,7 +1057,7 @@
             "64"
           ],
           answerIndex: 1,
-          exp: "Cada aperto de mão envolve um par de pessoas, e a ordem não importa: C(8, 2) = 8! / (2! · 6!) = (8 · 7) / 2 = 28."
+          exp: "Passo 1 — Um aperto de mão envolve 2 pessoas, e \"A cumprimenta B\" é o mesmo aperto que \"B cumprimenta A\".\nPasso 2 — Cada uma das 8 pessoas cumprimenta as outras 7: 8 × 7 = 56.\nPasso 3 — Assim cada aperto foi contado 2 vezes. Divida por 2: 56 ÷ 2 = 28.\nIsso é uma combinação: C(8, 2) = (8 × 7) ÷ 2 = 28.\nResposta: 28 apertos de mão."
         },
         {
           id: "mat-9",
@@ -1066,7 +1071,7 @@
             "R$ 32,50"
           ],
           answerIndex: 1,
-          exp: "Média ponderada: (20 · 3 + 30 · 2 + 35 · 3 + 40 · 2) / (3 + 2 + 3 + 2) = (60 + 60 + 105 + 80) / 10 = 305 / 10 = R$ 30,50."
+          exp: "Passo 1 — Cada preço conta tantas vezes quanto o número de viagens, então a média é ponderada.\nPasso 2 — Total arrecadado: 20 × 3 = 60; 30 × 2 = 60; 35 × 3 = 105; 40 × 2 = 80. Soma: 60 + 60 + 105 + 80 = 305.\nPasso 3 — Total de viagens: 3 + 2 + 3 + 2 = 10.\nPasso 4 — Média = 305 ÷ 10 = 30,50.\nPor que não somar os 4 preços e dividir por 4? Porque cada bairro teve uma quantidade diferente de viagens.\nResposta: R$ 30,50."
         },
         {
           id: "mat-10",
@@ -1081,7 +1086,7 @@
             "1/5"
           ],
           answerIndex: 0,
-          exp: "Retângulo: 8 · 5 = 40 cm². Triângulos: (3 · 5)/2 = 7,5 cm², (2 · 5)/2 = 5 cm² e (3 · 5)/2 = 7,5 cm², somando 20 cm². Razão: 20/40 = 1/2."
+          exp: "Ideia: razão = área sombreada ÷ área total do retângulo.\nPasso 1 — Retângulo: largura AB = 3 + 2 + 3 = 8 cm e altura = 5 cm. Área = 8 × 5 = 40 cm².\nPasso 2 — Área de um triângulo = base × altura ÷ 2. Os três triângulos têm altura 5 cm.\nPasso 3 — Triângulos: 3 × 5 ÷ 2 = 7,5; 2 × 5 ÷ 2 = 5; 3 × 5 ÷ 2 = 7,5. Soma: 7,5 + 5 + 7,5 = 20 cm².\nPasso 4 — Razão = 20/40. Dividindo em cima e embaixo por 20, fica 1/2.\nResposta: 1/2."
         },
 
         // Física (8)
