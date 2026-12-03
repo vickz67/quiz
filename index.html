@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal de Quizzes Interativos — Conhecimentos Gerais (69 Questões)</title>
   <style>
-    /* Tokens visuais roxos do portal */
     :root {
       --bg: #f5f3ff;
       --surface: #ffffff;
@@ -57,7 +56,6 @@
       padding: 0 16px;
     }
 
-    /* Cabeçalho superior */
     header.topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -187,7 +185,6 @@
       border-color: #a78bfa;
     }
 
-    /* Seletor principal de modo */
     .mode-bar {
       display: flex;
       flex-wrap: wrap;
@@ -230,7 +227,6 @@
       margin-top: 2px;
     }
 
-    /* Painéis de controle */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -280,7 +276,6 @@
       color: #ffffff;
     }
 
-    /* Navegação rápida numerada */
     .quick-nav {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
@@ -332,7 +327,6 @@
       color: var(--red);
     }
 
-    /* Barra de progresso */
     .progress-header {
       display: flex;
       flex-wrap: wrap;
@@ -361,7 +355,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Cartão da questão */
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -534,7 +527,6 @@
       gap: 8px;
     }
 
-    /* Resumo Final e Gabarito Comentado */
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -606,376 +598,3 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .answer-key-q {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-
-    .answer-key-ans {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--green);
-      margin-bottom: 4px;
-    }
-
-    .answer-key-exp {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Leitor de Resumo em PDF */
-    .pdf-viewer-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .pdf-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .pdf-sheet {
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 22px 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pdf-sheet-header {
-      border-bottom: 2px solid #6d28d9;
-      padding-bottom: 9px;
-      margin-bottom: 12px;
-    }
-
-    .pdf-kicker {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #7c3aed;
-    }
-
-    .pdf-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: #1e1b4b;
-      margin-top: 2px;
-    }
-
-    .pdf-subtitle {
-      font-size: 0.84rem;
-      color: #4c1d95;
-      margin-top: 2px;
-    }
-
-    .pdf-section-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #5b21b6;
-      border-left: 4px solid #7c3aed;
-      padding-left: 8px;
-      margin: 12px 0 5px 0;
-    }
-
-    .pdf-list {
-      padding-left: 18px;
-      font-size: 0.85rem;
-      color: #1e293b;
-      line-height: 1.42;
-    }
-
-    .pdf-list li {
-      margin-bottom: 4px;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      header.topbar,
-      #quiz-selector,
-      #subject-filter-section,
-      #quick-nav-section,
-      #progress-section,
-      .pdf-toolbar {
-        display: none !important;
-      }
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-      .pdf-viewer-card,
-      .pdf-sheet {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .question-card,
-      .pdf-viewer-card,
-      .summary-card {
-        padding: 16px;
-      }
-      .pdf-sheet {
-        padding: 16px;
-      }
-      .q-text {
-        font-size: 0.98rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-group">
-        <div class="brand-badge">CG</div>
-        <div>
-          <h1 class="brand-title">Portal de Quizzes Interativos</h1>
-          <p class="brand-subtitle">Conhecimentos Gerais • 69 Questões • 9 Disciplinas</p>
-        </div>
-      </div>
-
-      <div class="top-actions">
-        <div class="metric-box" title="As questões e alternativas são reembaralhadas automaticamente a cada 30 minutos">
-          <span class="metric-label">Atualização (30 min)</span>
-          <span id="cycle-timer" class="metric-val">30:00</span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-label">Acertos / Respondidas</span>
-          <span id="score-display" class="metric-val">0 / 0</span>
-        </div>
-        <button type="button" id="btn-answer-key" class="btn btn-accent">Gabarito Comentado</button>
-        <button type="button" id="btn-pdf-view" class="btn btn-accent">Resumo em PDF</button>
-        <button type="button" id="btn-shuffle" class="btn">Embaralhar</button>
-        <button type="button" id="btn-restart" class="btn btn-primary">Reiniciar</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Seletor principal de modo -->
-    <section id="quiz-selector" class="mode-bar" aria-label="Modo de estudo em Conhecimentos Gerais"></section>
-
-    <!-- Filtro por disciplina -->
-    <section id="subject-filter-section" class="panel">
-      <span class="panel-label">Filtrar por Disciplina — Conhecimentos Gerais (69)</span>
-      <div id="subject-pills" class="pills-row"></div>
-    </section>
-
-    <!-- Navegação rápida numerada -->
-    <section id="quick-nav-section" class="panel">
-      <span class="panel-label">Navegação Rápida das Questões</span>
-      <div id="quick-nav" class="quick-nav"></div>
-    </section>
-
-    <!-- Barra de progresso -->
-    <section id="progress-section" class="panel">
-      <div class="progress-header">
-        <span id="progress-label">Questão 1 de 69</span>
-        <span id="progress-pct">0% respondido</span>
-      </div>
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-    </section>
-
-    <!-- Área dinâmica -->
-    <section id="main-stage" aria-live="polite"></section>
-  </main>
-
-  <script>
-    (function () {
-      "use strict";
-
-      var LETTERS = ["A", "B", "C", "D", "E"];
-      var REFRESH_INTERVAL_MS = 30 * 60 * 1000;
-
-      var SUBJECT_FILTER_LABELS = {
-        "Todas": "Todas",
-        "Geografia": "Geografia",
-        "História": "História — Revisão EVA",
-        "Língua Portuguesa": "Língua Portuguesa",
-        "Arte": "Arte — Revisão EVA",
-        "Língua Inglesa": "Língua Inglesa",
-        "Química": "Química — EVA",
-        "Matemática": "Matemática",
-        "Física": "Física",
-        "Biologia": "Biologia"
-      };
-
-      // 69 Questões — Conhecimentos Gerais (9 Disciplinas)
-      var CURRENT_QUESTIONS = [
-        // Geografia (10)
-        {
-          id: "geo-1",
-          subject: "Geografia",
-          q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?",
-          options: [
-            "Predomínio das planícies aluviais da bacia do Congo e exploração de petróleo em plataforma continental profunda como eixo econômico",
-            "Associação entre o deserto do Kalahari, a escarpa dos montes Drakensberg e a mineração de diamantes com forte peso exportador",
-            "Rifteamento tectônico ativo do Grande Vale do Rift e cadeias vulcânicas associadas ao mar Vermelho e ao golfo de Áden",
-            "Climas temperados marítimos homogêneos em todo o interior e pesca artesanal de subsistência como única atividade produtiva"
-          ],
-          answerIndex: 1,
-          exp: "A África Austral (abrangendo Namíbia e Botsuana) combina formações como o deserto do Kalahari e os montes Drakensberg com relevante extração mineral, notadamente de diamantes."
-        },
-        {
-          id: "geo-2",
-          subject: "Geografia",
-          q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?",
-          options: [
-            "A subducção convergente da placa Sul-Americana sob a placa Euro-Asiática ao longo da bacia do mar Mediterrâneo",
-            "O desgaste eólico sazonal provocado exclusivamente pelos ventos alísios que sopram do deserto do Saara",
-            "A distensão crustal e o rifteamento continental ao longo do Grande Vale do Rift, gerando falhas normais, vulcanismo e sismos",
-            "O rebaixamento glacioeustático uniforme do nível do mar ocorrido durante a partilha colonial europeia"
-          ],
-          answerIndex: 2,
-          exp: "O Grande Vale do Rift constitui um sistema de rifteamento tectônico na África Oriental em que o estiramento da litosfera provoca falhas geológicas, atividade vulcânica e abalos sísmicos."
-        },
-        {
-          id: "geo-3",
-          subject: "Geografia",
-          q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?",
-          options: [
-            "Apenas o registro de embarcações em portos internacionais; oposição articulada por Otto von Bismarck no século XIX",
-            "Exclusivamente a representação diplomática consular no exterior; mobilização liderada por Giuseppe Garibaldi",
-            "Somente a aquisição de propriedades rurais por colonos europeus; articulação conduzida na Conferência de Berlim",
-            "Acesso igualitário à educação, ao trabalho, à moradia, à circulação e aos direitos políticos; resistência simbolizada por Nelson Mandela"
-          ],
-          answerIndex: 3,
-          exp: "O Apartheid institucionalizou a segregação racial na África do Sul, privando a população negra de direitos civis, sociais e políticos básicos; Nelson Mandela tornou-se referência global de resistência ao regime."
-        },
-        {
-          id: "geo-4",
-          subject: "Geografia",
-          q: "Qual é o principal objetivo do pan-africanismo?",
-          options: [
-            "Articular a unidade política, a cooperação solidária, a valorização das matrizes culturais e a autodeterminação dos povos africanos",
-            "Consolidar juridicamente as fronteiras artificiais traçadas pelas potências europeias sem participação local na Conferência de Berlim",
-            "Subordinar os Estados recém-independentes a uma administração colonial unificada sob tutela das antigas metrópoles",
-            "Substituir as identidades históricas e expressões culturais africanas por modelos administrativos centralizados de origem imperial"
-          ],
-          answerIndex: 0,
-          exp: "O pan-africanismo surgiu como projeto de solidariedade, integração, valorização cultural e emancipação política dos povos africanos e da diáspora."
-        },
-        {
-          id: "geo-5",
-          subject: "Geografia",
-          q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:",
-          options: [
-            "África Austral e América Central, encerrando o regime segregacionista do Apartheid na Namíbia e na África do Sul",
-            "Norte da África e Oriente Médio, impulsionando mobilizações populares que derrubaram governantes em países como a Tunísia",
-            "Europa Oriental e Extremo Oriente, provocando o colapso imediato do xogunato feudal no arquipélago japonês",
-            "Apenas o Chifre da África, motivadas exclusivamente pela estatização de jazidas diamantíferas no sul do continente"
-          ],
-          answerIndex: 1,
-          exp: "Iniciada no fim de 2010 (a partir da Tunísia), a Primavera Árabe articulou levantes contra regimes autoritários no Norte da África e no Oriente Médio."
-        },
-        {
-          id: "geo-6",
-          subject: "Geografia",
-          q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?",
-          options: [
-            "Pela estatização integral de todas as cadeias produtivas e refino tecnológico, eliminando qualquer dependência externa",
-            "Pela inexistência de reservas minerais e energéticas, obrigando o continente a importar petróleo e diamantes de potências centrais",
-            "Pela atuação de grandes grupos estrangeiros na extração primária com remessa de lucros ao exterior e baixa industrialização local, perpetuando a dependência",
-            "Por acordos multilaterais restritos à recuperação de solos salinizados no cinturão semiárido do Sahel"
-          ],
-          answerIndex: 2,
-          exp: "O neocolonialismo econômico mantém estruturas de dependência ao concentrar a exploração e os ganhos financeiros em capitais externos, com limitada agregação de valor local."
-        },
-        {
-          id: "geo-7",
-          subject: "Geografia",
-          q: "Quais são os dois maiores produtores de petróleo do continente africano?",
-          options: [
-            "Botsuana e Namíbia, cujas economias se apoiam sobretudo na extração de diamantes e na pecuária semiárida",
-            "Tunísia e África do Sul, que lideram a produção petrolífera continental graças às reservas do oceano Índico",
-            "Etiópia e Somália, principais polos exportadores de petróleo bruto do Chifre da África desde o século XIX",
-            "Nigéria e Angola, que concentram a maior parcela da produção petrolífera africana e forte dependência externa dessa commodity"
-          ],
-          answerIndex: 3,
-          exp: "Nigéria e Angola destacam-se como os dois maiores produtores de petróleo da África."
-        },
-        {
-          id: "geo-8",
-          subject: "Geografia",
-          q: "Quais regiões africanas sofrem mais intensamente com secas prolongadas e risco de desertificação?",
-          options: [
-            "O Sahel e o Chifre da África, submetidos a forte variabilidade pluviométrica, crises hídricas recorrentes e vulnerabilidade à desertificação",
-            "A Bacia do Congo e o litoral equatorial do Golfo da Guiné, caracterizados por elevada umidade e floresta pluvial densa",
-            "As escarpas dos montes Drakensberg e a faixa mediterrânea setentrional, isentas de estresse hídrico sazonal",
-            "O baixo delta do rio Nilo e as ilhas vulcânicas do oceano Índico, sem exposição a períodos secos prolongados"
-          ],
-          answerIndex: 0,
-          exp: "O Sahel (faixa de transição semiárida ao sul do Saara) e o Chifre da África enfrentam secas severas e elevado risco de desertificação."
-        },
-        {
-          id: "geo-9",
-          subject: "Geografia",
-          q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?",
-          options: [
-            "Regeneração espontânea da cobertura vegetal nativa e elevação contínua dos lençóis freáticos nas zonas áridas",
-            "Aceleração do desmatamento, perda de biodiversidade e erosão dos solos, agravando a vulnerabilidade às secas e à degradação ambiental",
-            "Redução da atividade sísmica ao longo do Grande Vale do Rift e queda estrutural das médias térmicas regionais",
-            "Contenção definitiva do avanço da desertificação em toda a extensão do Sahel e do Chifre da África"
-          ],
-          answerIndex: 1,
-          exp: "Práticas agropecuárias sem manejo sustentável intensificam o desmatamento, reduzem a biodiversidade e favorecem a erosão do solo em áreas sensíveis."
-        },
-        {
-          id: "geo-10",
-          subject: "Geografia",
-          q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?",
-          options: [
-            "Três macrorregiões hidrográficas delimitadas exclusivamente pelas bacias do Nilo, do Níger e do Congo",
-            "Sete províncias administrativas instituídas após a Conferência de Berlim em 1884–1885",
-            "Cinco grandes regiões geográficas, critério regional amplamente adotado para organizar a diversidade física, histórica e socioeconômica do continente",
-            "Duas zonas climáticas homogêneas divididas pelo trópico de Câncer e pelo equador"
-          ],
-          answerIndex: 2,
-          exp: "A regionalização clássica do continente africano organiza seu território em cinco grandes regiões geográficas."
-        },
-
-        // História — Revisão EVA (8)
-        {
-          id: "his-11",
-          subject: "História",
-          q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:",
-          options: [
-            "Risorgimento, movimento de unificação peninsular italiana liderado por Cavour e Garibaldi contra o domínio austríaco",
-            "Congresso de Viena, arranjo diplomático da Restauração concebido para preservar a divisão política e alfandegária da Europa",
-            "Xogunato Tokugawa, estrutura de poder feudal e isolamento comercial vigente no Japão até a abertura forçada no século XIX",
-            "Zollverein, união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos e estimulou a integração econômica"
-          ],
-          answerIndex: 3,
-          exp: "O Zollverein (1834) articulou a integração comercial sob hegemonia prussiana ao suprimir barreiras alfandegárias entre os Estados germânicos."
-        },
-        {
-          id: "his-12",
-          subject: "História",
-          q: "A expansão imperialista contribuiu para qual tipo de modernização nas áreas colonizadas?",
-          options: [
-            "Modernização seletiva de infraestruturas (ferrovias, portos e telégrafos) voltada ao escoamento de matérias-primas e
