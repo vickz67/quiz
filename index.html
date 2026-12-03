@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Quizzes Interativos — Conhecimentos Gerais (76 Questões)</title>
+  <title>Portal de Quizzes Interativos — Conhecimentos Gerais (31 Questões)</title>
   <style>
     :root {
       --bg: #f5f3ff;
@@ -746,12 +746,12 @@
         <div class="brand-badge">CG</div>
         <div>
           <h1 class="brand-title">Portal de Quizzes Interativos</h1>
-          <p class="brand-subtitle">Conhecimentos Gerais • 76 Questões • 9 Disciplinas</p>
+          <p class="brand-subtitle">Conhecimentos Gerais • 31 Questões • 4 Disciplinas</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <div class="metric-box" title="As questões e alternativas são reembaralhadas automaticamente a cada 30 minutos">
+        <div class="metric-box" title="As alternativas são reembaralhadas automaticamente a cada 30 minutos; as questões seguem sempre em ordem">
           <span class="metric-label">Atualização (30 min)</span>
           <span id="cycle-timer" class="metric-val">30:00</span>
         </div>
@@ -771,7 +771,7 @@
     <section id="quiz-selector" class="mode-bar" aria-label="Modo de estudo em Conhecimentos Gerais"></section>
 
     <section id="subject-filter-section" class="panel">
-      <span class="panel-label">Filtrar por Disciplina — Conhecimentos Gerais (76)</span>
+      <span class="panel-label">Filtrar por Disciplina — Conhecimentos Gerais (31)</span>
       <div id="subject-pills" class="pills-row"></div>
     </section>
 
@@ -782,7 +782,7 @@
 
     <section id="progress-section" class="panel">
       <div class="progress-header">
-        <span id="progress-label">Questão 1 de 76</span>
+        <span id="progress-label">Questão 1 de 31</span>
         <span id="progress-pct">0% respondido</span>
       </div>
       <div class="progress-track">
@@ -799,14 +799,10 @@
 
       var LETTERS = ["A", "B", "C", "D", "E"];
       var REFRESH_INTERVAL_MS = 30 * 60 * 1000;
+      var nextShuffleAt = Date.now() + REFRESH_INTERVAL_MS;
 
       var SUBJECT_FILTER_LABELS = {
         "Todas": "Todas",
-        "Geografia": "Geografia",
-        "História": "História — Revisão EVA",
-        "Língua Portuguesa": "Língua Portuguesa",
-        "Arte": "Arte — Revisão EVA",
-        "Língua Inglesa": "Língua Inglesa",
         "Química": "Química — EVA",
         "Matemática": "Matemática",
         "Física": "Física",
@@ -814,650 +810,17 @@
       };
 
       var CURRENT_QUESTIONS = [
-        // Geografia (10)
-        {
-          id: "geo-1",
-          subject: "Geografia",
-          q: "Na divisão regional do continente africano, quais características marcam a África Austral (como Namíbia e Botsuana)?",
-          options: [
-            "Predomínio das planícies aluviais da bacia do Congo e exploração de petróleo em plataforma continental profunda como eixo econômico",
-            "Associação entre o deserto do Kalahari, a escarpa dos montes Drakensberg e a mineração de diamantes com forte peso exportador",
-            "Rifteamento tectônico ativo do Grande Vale do Rift e cadeias vulcânicas associadas ao mar Vermelho e ao golfo de Áden",
-            "Climas temperados marítimos homogêneos em todo o interior e pesca artesanal de subsistência como única atividade produtiva"
-          ],
-          answerIndex: 1,
-          exp: "A África Austral (abrangendo Namíbia e Botsuana) combina formações como o deserto do Kalahari e os montes Drakensberg com relevante extração mineral, notadamente de diamantes."
-        },
-        {
-          id: "geo-2",
-          subject: "Geografia",
-          q: "Qual fenômeno geológico explica terremotos, vulcões e mudanças no relevo da África Oriental?",
-          options: [
-            "A subducção convergente da placa Sul-Americana sob a placa Euro-Asiática ao longo da bacia do mar Mediterrâneo",
-            "O desgaste eólico sazonal provocado exclusivamente pelos ventos alísios que sopram do deserto do Saara",
-            "A distensão crustal e o rifteamento continental ao longo do Grande Vale do Rift, gerando falhas normais, vulcanismo e sismos",
-            "O rebaixamento glacioeustático uniforme do nível do mar ocorrido durante a partilha colonial europeia"
-          ],
-          answerIndex: 2,
-          exp: "O Grande Vale do Rift constitui um sistema de rifteamento tectônico na África Oriental em que o estiramento da litosfera provoca falhas geológicas, atividade vulcânica e abalos sísmicos."
-        },
-        {
-          id: "geo-3",
-          subject: "Geografia",
-          q: "Sobre o Apartheid na África do Sul, quais direitos eram negados à população negra e quem foi uma das principais lideranças contra o regime?",
-          options: [
-            "Apenas o registro de embarcações em portos internacionais; oposição articulada por Otto von Bismarck no século XIX",
-            "Exclusivamente a representação diplomática consular no exterior; mobilização liderada por Giuseppe Garibaldi",
-            "Somente a aquisição de propriedades rurais por colonos europeus; articulação conduzida na Conferência de Berlim",
-            "Acesso igualitário à educação, ao trabalho, à moradia, à circulação e aos direitos políticos; resistência simbolizada por Nelson Mandela"
-          ],
-          answerIndex: 3,
-          exp: "O Apartheid institucionalizou a segregação racial na África do Sul, privando a população negra de direitos civis, sociais e políticos básicos; Nelson Mandela tornou-se referência global de resistência ao regime."
-        },
-        {
-          id: "geo-4",
-          subject: "Geografia",
-          q: "Qual é o principal objetivo do pan-africanismo?",
-          options: [
-            "Articular a unidade política, a cooperação solidária, a valorização das matrizes culturais e a autodeterminação dos povos africanos",
-            "Consolidar juridicamente as fronteiras artificiais traçadas pelas potências europeias sem participação local na Conferência de Berlim",
-            "Subordinar os Estados recém-independentes a uma administração colonial unificada sob tutela das antigas metrópoles",
-            "Substituir as identidades históricas e expressões culturais africanas por modelos administrativos centralizados de origem imperial"
-          ],
-          answerIndex: 0,
-          exp: "O pan-africanismo surgiu como projeto de solidariedade, integração, valorização cultural e emancipação política dos povos africanos e da diáspora."
-        },
-        {
-          id: "geo-5",
-          subject: "Geografia",
-          q: "A Primavera Árabe, iniciada no fim de 2010, reuniu protestos contra governos autoritários em quais regiões e derrubou governantes em países como:",
-          options: [
-            "África Austral e América Central, encerrando o regime segregacionista do Apartheid na Namíbia e na África do Sul",
-            "Norte da África e Oriente Médio, impulsionando mobilizações populares que derrubaram governantes em países como a Tunísia",
-            "Europa Oriental e Extremo Oriente, provocando o colapso imediato do xogunato feudal no arquipélago japonês",
-            "Apenas o Chifre da África, motivadas exclusivamente pela estatização de jazidas diamantíferas no sul do continente"
-          ],
-          answerIndex: 1,
-          exp: "Iniciada no fim de 2010 (a partir da Tunísia), a Primavera Árabe articulou levantes contra regimes autoritários no Norte da África e no Oriente Médio."
-        },
-        {
-          id: "geo-6",
-          subject: "Geografia",
-          q: "Como o neocolonialismo econômico se manifesta na exploração de recursos naturais da África?",
-          options: [
-            "Pela estatização integral de todas as cadeias produtivas e refino tecnológico, eliminando qualquer dependência externa",
-            "Pela inexistência de reservas minerais e energéticas, obrigando o continente a importar petróleo e diamantes de potências centrais",
-            "Pela atuação de grandes grupos estrangeiros na extração primária com remessa de lucros ao exterior e baixa industrialização local, perpetuando a dependência",
-            "Por acordos multilaterais restritos à recuperação de solos salinizados no cinturão semiárido do Sahel"
-          ],
-          answerIndex: 2,
-          exp: "O neocolonialismo econômico mantém estruturas de dependência ao concentrar a exploração e os ganhos financeiros em capitais externos, com limitada agregação de valor local."
-        },
-        {
-          id: "geo-7",
-          subject: "Geografia",
-          q: "Quais são os dois maiores produtores de petróleo do continente africano?",
-          options: [
-            "Botsuana e Namíbia, cujas economias se apoiam sobretudo na extração de diamantes e na pecuária semiárida",
-            "Tunísia e África do Sul, que lideram a produção petrolífera continental graças às reservas do oceano Índico",
-            "Etiópia e Somália, principais polos exportadores de petróleo bruto do Chifre da África desde o século XIX",
-            "Nigéria e Angola, que concentram a maior parcela da produção petrolífera africana e forte dependência externa dessa commodity"
-          ],
-          answerIndex: 3,
-          exp: "Nigéria e Angola destacam-se como os dois maiores produtores de petróleo da África."
-        },
-        {
-          id: "geo-8",
-          subject: "Geografia",
-          q: "Quais regiões africanas sofrem mais intensamente com secas prolongadas e risco de desertificação?",
-          options: [
-            "O Sahel e o Chifre da África, submetidos a forte variabilidade pluviométrica, crises hídricas recorrentes e vulnerabilidade à desertificação",
-            "A Bacia do Congo e o litoral equatorial do Golfo da Guiné, caracterizados por elevada umidade e floresta pluvial densa",
-            "As escarpas dos montes Drakensberg e a faixa mediterrânea setentrional, isentas de estresse hídrico sazonal",
-            "O baixo delta do rio Nilo e as ilhas vulcânicas do oceano Índico, sem exposição a períodos secos prolongados"
-          ],
-          answerIndex: 0,
-          exp: "O Sahel (faixa de transição semiárida ao sul do Saara) e o Chifre da África enfrentam secas severas e elevado risco de desertificação."
-        },
-        {
-          id: "geo-9",
-          subject: "Geografia",
-          q: "Quais impactos resultam da expansão agropecuária sem manejo adequado em áreas frágeis da África?",
-          options: [
-            "Regeneração espontânea da cobertura vegetal nativa e elevação contínua dos lençóis freáticos nas zonas áridas",
-            "Aceleração do desmatamento, perda de biodiversidade e erosão dos solos, agravando a vulnerabilidade às secas e à degradação ambiental",
-            "Redução da atividade sísmica ao longo do Grande Vale do Rift e queda estrutural das médias térmicas regionais",
-            "Contenção definitiva do avanço da desertificação em toda a extensão do Sahel e do Chifre da África"
-          ],
-          answerIndex: 1,
-          exp: "Práticas agropecuárias sem manejo sustentável intensificam o desmatamento, reduzem a biodiversidade e favorecem a erosão do solo em áreas sensíveis."
-        },
-        {
-          id: "geo-10",
-          subject: "Geografia",
-          q: "Quantas grandes regiões geográficas formam a divisão regional do continente africano?",
-          options: [
-            "Três macrorregiões hidrográficas delimitadas exclusivamente pelas bacias do Nilo, do Níger e do Congo",
-            "Sete províncias administrativas instituídas após a Conferência de Berlim em 1884–1885",
-            "Cinco grandes regiões geográficas, critério regional amplamente adotado para organizar a diversidade física, histórica e socioeconômica do continente",
-            "Duas zonas climáticas homogêneas divididas pelo trópico de Câncer e pelo equador"
-          ],
-          answerIndex: 2,
-          exp: "A regionalização clássica do continente africano organiza seu território em cinco grandes regiões geográficas."
-        },
 
-        // História — Revisão EVA (8)
-        {
-          id: "his-11",
-          subject: "História",
-          q: "A união aduaneira liderada pela Prússia na formação da Alemanha ficou conhecida como:",
-          options: [
-            "Risorgimento, movimento de unificação peninsular italiana liderado por Cavour e Garibaldi contra o domínio austríaco",
-            "Congresso de Viena, arranjo diplomático da Restauração concebido para preservar a divisão política e alfandegária da Europa",
-            "Xogunato Tokugawa, estrutura de poder feudal e isolamento comercial vigente no Japão até a abertura forçada no século XIX",
-            "Zollverein, união aduaneira liderada pela Prússia que eliminou tarifas internas entre Estados germânicos e estimulou a integração econômica"
-          ],
-          answerIndex: 3,
-          exp: "O Zollverein (1834) articulou a integração comercial sob hegemonia prussiana ao suprimir barreiras alfandegárias entre os Estados germânicos."
-        },
-        {
-          id: "his-12",
-          subject: "História",
-          q: "A expansão imperialista contribuiu para qual tipo de modernização nas áreas colonizadas?",
-          options: [
-            "Modernização seletiva de infraestruturas (ferrovias, portos e telégrafos) voltada ao escoamento de matérias-primas e à vigilância colonial",
-            "Industrialização endógena e diversificada que assegurou autonomia tecnológica e equilíbrio social às colônias",
-            "Reforma agrária redistributiva orientada exclusivamente à soberania alimentar e ao bem-estar das populações locais",
-            "Conversão dos enclaves mineradores em polos de pesquisa científica geridos por instituições locais"
-          ],
-          answerIndex: 0,
-          exp: "A infraestrutura construída sob o imperialismo atendeu prioritariamente à extração e ao escoamento de recursos para as potências coloniais e ao controle territorial."
-        },
-        {
-          id: "his-13",
-          subject: "História",
-          q: "O que as revoltas ocorridas na África durante o imperialismo tinham em comum?",
-          options: [
-            "O propósito de sancionar os traçados fronteiriços arbitrários fixados na Conferência de Berlim",
-            "O caráter anticolonial de oposição à ocupação estrangeira, à espoliação econômica, à imposição de tributos e à perda de soberania",
-            "A adesão espontânea ao trabalho forçado e à substituição das línguas e instituições tradicionais africanas",
-            "A coordenação militar com companhias concessionárias para ampliar a extração de borracha e marfim"
-          ],
-          answerIndex: 1,
-          exp: "As resistências africanas ao imperialismo expressaram a rejeição à invasão territorial, aos impostos, ao trabalho compulsório e à submissão política."
-        },
-        {
-          id: "his-14",
-          subject: "História",
-          q: "Qual foi o papel do imperador Mutsuhito (Era Meiji) na transformação do Japão no século XIX?",
-          options: [
-            "Restaurar o poder imperial e conduzir reformas de modernização estatal, industrialização, educação e fortalecimento militar",
-            "Consolidar o isolamento comercial sob o shogunato e proibir o intercâmbio técnico com países ocidentais",
-            "Submeter o arquipélago à partilha territorial europeia em moldes semelhantes à Conferência de Berlim",
-            "Dissolver o exército nacional e abolir a indústria pesada em favor de uma economia exclusivamente agrária"
-          ],
-          answerIndex: 0,
-          exp: "A Era Meiji (a partir de 1868), associada ao imperador Mutsuhito, promoveu rápida centralização estatal, industrialização e modernização institucional do Japão."
-        },
-        {
-          id: "his-15",
-          subject: "História",
-          q: "Qual era a função estratégica do Canal de Suez para as potências europeias no imperialismo?",
-          options: [
-            "Ligar o rio Nilo ao lago Vitória para irrigar plantações de algodão na África Austral",
-            "Conectar o mar Mediterrâneo ao mar Vermelho, encurtando drasticamente a rota marítima entre a Europa e a Ásia/oceano Índico",
-            "Separar a península Itálica da Sicília para facilitar o comércio no mar Tirreno",
-            "Substituir as rotas terrestres transaarianas por canais fluviais no Sahel"
-          ],
-          answerIndex: 1,
-          exp: "Inaugurado em 1869, o Canal de Suez ligou o Mediterrâneo ao mar Vermelho, reduzindo o tempo e o custo da navegação entre a Europa e o Oriente."
-        },
-        {
-          id: "his-16",
-          subject: "História",
-          q: "O que definiu a partilha da África na Conferência de Berlim (1884–1885)?",
-          options: [
-            "A convocação de assembleias representativas africanas para escolher fronteiras étnicas e linguísticas",
-            "A descolonização imediata do continente e a devolução dos territórios aos reinos pré-coloniais",
-            "A definição de regras entre potências europeias para a ocupação territorial e o livre comércio nas bacias do Congo e do Níger, ignorando povos locais",
-            "A criação de um parlamento pan-africano sediado em Joanesburgo com poder de veto sobre capitais estrangeiros"
-          ],
-          answerIndex: 2,
-          exp: "Na Conferência de Berlim (1884–1885), potências europeias regulamentaram a partilha da África sem participação africana, traçando fronteiras artificiais."
-        },
-        {
-          id: "his-17",
-          subject: "História",
-          q: "Qual foi o papel de Otto von Bismarck no processo de unificação da Alemanha?",
-          options: [
-            "Liderar a unificação sob a Prússia por meio de diplomacia pragmática e guerras sucessivas contra a Dinamarca, a Áustria e a França",
-            "Defender a dissolução da Prússia em repúblicas independentes sob tutela do Império Otomano",
-            "Comandar as tropas voluntárias dos Camisas Vermelhas no sul da península Itálica",
-            "Propor o retorno integral ao arranjo territorial do Congresso de Viena de 1815"
-          ],
-          answerIndex: 0,
-          exp: "Chanceler da Prússia, Otto von Bismarck articulou a unificação alemã (concluída em 1871) combinando alianças diplomáticas e conflitos militares vitoriosos."
-        },
-        {
-          id: "his-18",
-          subject: "História",
-          q: "Qual foi o impacto do imperialismo sobre as fronteiras e os conflitos internos em territórios da África e da Ásia?",
-          options: [
-            "Eliminou disputas territoriais ao respeitar integralmente os limites históricos de cada povo",
-            "Impos fronteiras artificiais que dividiram grupos étnicos ou reuniram povos rivais sob o mesmo Estado, alimentando tensões posteriores",
-            "Garantiu distribuição equitativa de terras férteis e acesso universal a recursos hídricos",
-            "Encerrou toda interferência econômica externa após a independência formal das colônias"
-          ],
-          answerIndex: 1,
-          exp: "As fronteiras traçadas arbitrariamente durante o imperialismo desconsideraram realidades étnicas, culturais e políticas locais, gerando conflitos duradouros."
-        },
-
-        // Língua Portuguesa (8)
-        {
-          id: "port-19",
-          subject: "Língua Portuguesa",
-          q: "Em um texto argumentativo, qual é a função principal da tese?",
-          options: [
-            "Apresentar o posicionamento central ou ponto de vista que o autor defenderá ao longo do texto",
-            "Enumerar definições de dicionário sem assumir nenhuma postura crítica",
-            "Encerrar o texto repetindo literalmente o título sem acrescentar argumentos",
-            "Substituir os fatos e exemplos por relatos puramente ficcionais"
-          ],
-          answerIndex: 0,
-          exp: "A tese expressa a ideia central ou o posicionamento do autor sobre o tema debatido, orientando os argumentos."
-        },
-        {
-          id: "port-20",
-          subject: "Língua Portuguesa",
-          q: "O que caracteriza a coesão textual?",
-          options: [
-            "A presença exclusiva de palavras de origem estrangeira sem adaptação morfológica",
-            "A articulação gramatical e lexical entre frases e parágrafos por meio de conectivos, pronomes, elipses e sinônimos",
-            "A ausência de pontuação para conferir fluidez contínua ao período",
-            "A repetição idêntica das mesmas palavras no início de todas as orações"
-          ],
-          answerIndex: 1,
-          exp: "A coesão garante a ligação formal entre os elementos do texto mediante conectores, referenciação pronominal, substituição lexical e elipses."
-        },
-        {
-          id: "port-21",
-          subject: "Língua Portuguesa",
-          q: "Qual é a diferença essencial entre denotação e conotação?",
-          options: [
-            "A denotação ocorre apenas na linguagem poética e a conotação apenas em textos jurídicos",
-            "Ambas designam o sentido figurado, variando apenas conforme o número de sílabas da palavra",
-            "A denotação expressa o sentido literal e objetivo do termo; a conotação envolve sentidos figurados, simbólicos ou afetivos no contexto",
-            "A denotação exige sempre o uso de metáforas e a conotação proíbe figuras de linguagem"
-          ],
-          answerIndex: 2,
-          exp: "No sentido denotativo, a palavra mantém seu significado literal básico; no sentido conotativo, adquire valores expressivos ou figurados conforme o contexto."
-        },
-        {
-          id: "port-22",
-          subject: "Língua Portuguesa",
-          q: "Na norma-padrão, quando ocorre a crase obrigatória antes de palavra feminina?",
-          options: [
-            "Quando há fusão da preposição 'a' com o artigo definido feminino 'a' (ou iniciais de 'aquele', 'aquela', 'aquilo')",
-            "Sempre que a palavra feminina estiver no plural precedida apenas do artigo indefinido 'uma'",
-            "Antes de verbos no infinitivo para indicar finalidade de ação",
-            "Obrigatoriamente antes de qualquer pronome pessoal reto ('ela', 'nós')"
-          ],
-          answerIndex: 0,
-          exp: "A crase ('à') resulta da contração da preposição 'a' com o artigo definido feminino 'a' (ou iniciais de 'aquele', 'aquela', 'aquilo')."
-        },
-        {
-          id: "port-23",
-          subject: "Língua Portuguesa",
-          q: "Qual recurso linguístico está presente quando se diz 'Li Machado de Assis nas férias' para referir-se às obras do autor?",
-          options: [
-            "Pleonasmo vicioso",
-            "Metonímia (autor pela obra)",
-            "Hipérbato",
-            "Anacoluto"
-          ],
-          answerIndex: 1,
-          exp: "Empregar o nome do autor ('Machado de Assis') no lugar de sua obra ('os livros de Machado de Assis') é um caso clássico de metonímia."
-        },
-        {
-          id: "port-24",
-          subject: "Língua Portuguesa",
-          q: "Em 'Embora estivesse cansado, concluiu o relatório no prazo', qual relação semântica a conjunção 'Embora' estabelece?",
-          options: [
-            "Conclusão inevitável a partir da premissa anterior",
-            "Causa direta e suficiente para o resultado obtido",
-            "Concessão, indicando um fato contrário que não impede a realização da oração principal",
-            "Condição necessária para que a ação principal ocorra"
-          ],
-          answerIndex: 2,
-          exp: "'Embora' é conjunção subordinativa concessiva: introduz uma ressalva ou obstáculo que não anula o fato expresso na oração principal."
-        },
-        {
-          id: "port-25",
-          subject: "Língua Portuguesa",
-          q: "Qual é a função dos marcadores discursivos como 'portanto', 'por outro lado' e 'além disso' na organização do texto?",
-          options: [
-            "Alterar a classe gramatical dos substantivos que os sucedem",
-            "Marcar obrigatoriamente a passagem do tempo cronológico em narrativas de ficção",
-            "Sinalizar relações lógico-argumentativas (conclusão, oposição, acréscimo) entre ideias e parágrafos",
-            "Substituir o sujeito da oração em períodos compostos por coordenação"
-          ],
-          answerIndex: 2,
-          exp: "Conectores e marcadores discursivos orientam o leitor sobre a relação lógica entre enunciados, como adição, contraste ou conclusão."
-        },
-        {
-          id: "port-26",
-          subject: "Língua Portuguesa",
-          q: "Em redações dissertativo-argumentativas, qual é o papel da proposta de intervenção ou encaminhamento conclusivo?",
-          options: [
-            "Apresentar soluções viáveis e articuladas ao problema discutido, indicando agentes, meios/ações e finalidade",
-            "Introduzir um tema totalmente novo que não foi mencionado na introdução nem no desenvolvimento",
-            "Reproduzir trechos soltos sem relação com os argumentos desenvolvidos",
-            "Encerrar o texto com uma pergunta retórica sem nenhuma síntese ou encaminhamento"
-          ],
-          answerIndex: 0,
-          exp: "Um bom fechamento argumentativo retoma o problema de forma coerente e apresenta propostas ou conclusões alinhadas aos argumentos apresentados."
-        },
-
-        // Arte — Revisão EVA (8)
-        {
-          id: "art-27",
-          subject: "Arte",
-          q: "Como a arte africana influenciou movimentos artísticos modernos na Europa no início do século XX?",
-          options: [
-            "Inspirou artistas como Picasso e Matisse pela simplificação formal, síntese geométrica e expressividade das esculturas e máscaras",
-            "Impôs o retorno estrito ao realismo acadêmico renascentista e à perspectiva linear tradicional",
-            "Restringiu-se à decoração de porcelanas industriais sem impacto na pintura ou na escultura de vanguarda",
-            "Determinou a substituição das artes visuais pela música sinfônica de câmara"
-          ],
-          answerIndex: 0,
-          exp: "Esculturas e máscaras africanas estimularam a ruptura com o naturalismo acadêmico nas vanguardas europeias, favorecendo a síntese formal e a estilização."
-        },
-        {
-          id: "art-28",
-          subject: "Arte",
-          q: "Qual é o sentido ritual, social e simbólico das máscaras em muitas culturas tradicionais africanas?",
-          options: [
-            "Funcionam apenas como objetos decorativos sem vínculo comunitário ou simbólico",
-            "Participam de cerimônias, ritos de passagem, justiça comunitária e mediação simbólica entre o mundo visível e o ancestral/espiritual",
-            "Servem exclusivamente como instrumentos de medição topográfica em áreas desérticas",
-            "Representam retratos fotográficos fiéis de indivíduos contemporâneos"
-          ],
-          answerIndex: 1,
-          exp: "Em diversas tradições africanas, a máscara integra performances rituais e sociais, carregando significados cosmológicos, morais e identitários."
-        },
-        {
-          id: "art-29",
-          subject: "Arte",
-          q: "Qual característica distingue o cubismo analítico e sintético da pintura figurativa tradicional?",
-          options: [
-            "A adoção de um único ponto de vista fixo com modelagem chiaroscuro clássica",
-            "A fragmentação geométrica dos objetos e a representação simultânea de múltiplos ângulos no plano bidimensional",
-            "O foco exclusivo em paisagens campestres iluminadas pelo sol do meio-dia",
-            "A recusa de qualquer relação entre forma, cor e estrutura espacial"
-          ],
-          answerIndex: 1,
-          exp: "O cubismo decompôs volumes em planos geométricos e explorou múltiplos pontos de vista simultâneos sobre a superfície da tela."
-        },
-        {
-          id: "art-30",
-          subject: "Arte",
-          q: "O que caracteriza a arte contemporânea em comparação às linguagens artísticas tradicionais?",
-          options: [
-            "A limitação estrita ao uso de tinta a óleo sobre tela e mármore esculpido",
-            "A pluralidade de meios (instalação, performance, vídeo, arte digital) e a ênfase no conceito, no espaço e na participação do público",
-            "A proibição de dialogar com questões sociais, políticas ou ambientais",
-            "A obrigatoriedade de reproduzir cenas mitológicas da Antiguidade greco-romana"
-          ],
-          answerIndex: 1,
-          exp: "A arte contemporânea amplia suportes e mídias, valorizando o processo conceitual, a relação com o espaço expositivo e o diálogo crítico com o presente."
-        },
-        {
-          id: "art-31",
-          subject: "Arte",
-          q: "Na linguagem visual, como atuam as cores complementares quando colocadas próximas umas das outras?",
-          options: [
-            "Anulam completamente a visibilidade da obra em qualquer iluminação",
-            "Intensificam o contraste visual e o dinamismo cromático entre si",
-            "Transformam todas as superfícies em tons de cinza neutro",
-            "Eliminam a necessidade de composição ou equilíbrio visual"
-          ],
-          answerIndex: 1,
-          exp: "Cores complementares (opostas no círculo cromático, como azul e laranja, ou vermelho e verde) geram forte contraste quando justapostas."
-        },
-        {
-          id: "art-32",
-          subject: "Arte",
-          q: "Qual é a principal diferença entre uma instalação artística e uma escultura tradicional isolada?",
-          options: [
-            "A instalação organiza espaço, luz, som e objetos para que o observador vivencie o ambiente como um todo",
-            "A escultura tradicional nunca ocupa espaço tridimensional",
-            "A instalação só pode existir em formato de gravura em metal",
-            "A escultura tradicional exige sempre atores em cena ao vivo"
-          ],
-          answerIndex: 0,
-          exp: "A instalação transforma um ambiente tridimensional em obra participativa, integrando espaço arquitetônico, objetos, luz, som ou projeções."
-        },
-        {
-          id: "art-33",
-          subject: "Arte",
-          q: "Qual foi o papel da Semana de Arte Moderna de 1922 no Brasil?",
-          options: [
-            "Consolidar exclusivamente o academicismo europeu do século XIX como único padrão válido",
-            "Impulsionar a renovação estética na literatura, nas artes plásticas, na música e na arquitetura, buscando atualizar a expressão artística e dialogar com a identidade brasileira",
-            "Encerrar a produção de romances, pinturas e exposições no país durante todo o século XX",
-            "Submeter as artes brasileiras a normas técnicas de engenharia naval"
-          ],
-          answerIndex: 1,
-          exp: "A Semana de 1922 marcou um ponto de virada modernista no Brasil ao questionar padrões passadistas e promover novas linguagens estéticas."
-        },
-        {
-          id: "art-34",
-          subject: "Arte",
-          q: "Na expressão corporal e teatral, o que é a performance art?",
-          options: [
-            "Uma apresentação cênica em que o corpo do artista, o tempo, o gesto e o espaço constituem o próprio meio expressivo",
-            "Uma técnica de restauro químico de afrescos medievais",
-            "Um tipo de moldura ornamental usada em pinturas a guache",
-            "A transcrição literal de uma partitura musical sem encenação"
-          ],
-          answerIndex: 0,
-          exp: "Na performance, a ação ao vivo do artista — envolvendo corpo, movimento, voz, objetos e interação espacial — é central para a obra."
-        },
-
-        // Língua Inglesa (7)
-        {
-          id: "ing-35",
-          subject: "Língua Inglesa",
-          q: "In the sentence 'Renewable energy has expanded rapidly across several regions', what does the verb tense 'has expanded' indicate?",
-          options: [
-            "A hypothetical situation that never happened in the past",
-            "A past action or trend connected to the present, showing ongoing relevance or recent development",
-            "An order or command addressed directly to the listener",
-            "A habitual routine restricted strictly to tomorrow"
-          ],
-          answerIndex: 1,
-          exp: "O 'Present Perfect' ('has expanded') conecta um processo iniciado ou ocorrido no passado ao cenário atual."
-        },
-        {
-          id: "ing-36",
-          subject: "Língua Inglesa",
-          q: "Which connector best completes the contrast in: 'The region has abundant solar potential; ______, infrastructure remains limited'?",
-          options: [
-            "therefore",
-            "furthermore",
-            "however",
-            "similarly"
-          ],
-          answerIndex: 2,
-          exp: "'However' introduz contraste ou oposição ('entretanto'/'porém'), diferentemente de 'therefore' (conclusão) e 'furthermore'/'similarly' (adição/semelhança)."
-        },
-        {
-          id: "ing-37",
-          subject: "Língua Inglesa",
-          q: "In reading comprehension, what is the main purpose of 'scanning' a text?",
-          options: [
-            "Locating specific information — such as a date, name, number, or keyword — quickly without reading every word in full",
-            "Memorizing the etymology of every adjective in the dictionary",
-            "Translating each sentence word-for-word aloud",
-            "Ignoring headings, figures, and topic sentences"
-          ],
-          answerIndex: 0,
-          exp: "'Scanning' é a estratégia de leitura rápida voltada a encontrar dados ou termos específicos dentro de um texto."
-        },
-        {
-          id: "ing-38",
-          subject: "Língua Inglesa",
-          q: "What does the phrase 'sustainable development' most accurately mean in English texts on environment and economy?",
-          options: [
-            "Development that meets present needs without compromising the ability of future generations to meet their own needs",
-            "Economic growth achieved only by exhausting non-renewable resources as fast as possible",
-            "A temporary pause in all forms of trade and urban planning",
-            "An exclusively agricultural policy with no social or environmental dimension"
-          ],
-          answerIndex: 0,
-          exp: "'Sustainable development' refere-se ao desenvolvimento que equilibra necessidades atuais e preservação para as futuras gerações."
-        },
-        {
-          id: "ing-39",
-          subject: "Língua Inglesa",
-          q: "Which option correctly turns the active sentence 'Local communities protect the watershed' into the passive voice?",
-          options: [
-            "The watershed protects local communities",
-            "The watershed is protected by local communities",
-            "Local communities are protecting by the watershed",
-            "The watershed was protect by local communities"
-          ],
-          answerIndex: 1,
-          exp: "Na voz passiva do Present Simple, forma-se 'is/are + past participle' ('is protected'), mantendo o agente com 'by local communities'."
-        },
-        {
-          id: "ing-40",
-          subject: "Língua Inglesa",
-          q: "In 'Despite facing severe droughts, farmers adopted water-saving irrigation', what does 'Despite' express?",
-          options: [
-            "Concession / contrast (apesar de), introducing an adverse condition that did not prevent the action",
-            "Cause (porque), explaining that drought forced farmers to stop planting",
-            "Sequence (em seguida), indicating the second step of a recipe",
-            "Purpose (a fim de), stating the goal of the drought"
-          ],
-          answerIndex: 0,
-          exp: "'Despite' (seguido de substantivo ou forma em -ing) expressa ideia concessiva ('apesar de')."
-        },
-        {
-          id: "ing-41",
-          subject: "Língua Inglesa",
-          q: "When interpreting an unfamiliar word in context, which strategy is most effective?",
-          options: [
-            "Analyzing surrounding words, contrast clues, and the overall sentence meaning before guessing",
-            "Assuming it is always a false cognate with the exact opposite meaning",
-            "Skipping the entire paragraph whenever one word is unknown",
-            "Changing the tense of the main verb to make it sound familiar"
-          ],
-          answerIndex: 0,
-          exp: "Inferir pelo contexto — observando pistas semânticas, antônimos, exemplos e estrutura da frase — é essencial na leitura em língua estrangeira."
-        },
-
-        // Química — EVA (14)
-        {
-          id: "qui-42",
-          subject: "Química",
-          q: "Qual é a diferença fundamental entre uma transformação física e uma transformação química?",
-          options: [
-            "Na transformação física não se formam novas substâncias químicas; na transformação química há alteração na composição com formação de novas substâncias",
-            "Na transformação física sempre ocorre reação de combustão com liberação de chamas",
-            "Na transformação química a massa total do sistema isolado deixa de existir",
-            "Na transformação física os átomos mudam de número atômico e viram outro elemento"
-          ],
-          answerIndex: 0,
-          exp: "Mudanças de estado físico (como fusão ou ebulição) são processos físicos; reações que rearranjam ligações e geram novas substâncias são transformações químicas."
-        },
-        {
-          id: "qui-43",
-          subject: "Química",
-          q: "O que representa a Lei da Conservação das Massas (Lavoisier) em uma reação química em sistema fechado?",
-          options: [
-            "A massa dos produtos é sempre menor que a dos reagentes porque a matéria desaparece",
-            "A massa total dos reagentes é igual à massa total dos produtos, pois os átomos se rearranjam sem criação nem destruição",
-            "A massa só se conserva em reações que absorvem calor (endotérmicas)",
-            "O volume gasoso é sempre constante independentemente de temperatura e pressão"
-          ],
-          answerIndex: 1,
-          exp: "Pela conservação da massa, em um sistema fechado a massa total antes e depois da reação permanece igual."
-        },
-        {
-          id: "qui-44",
-          subject: "Química",
-          q: "Em uma solução aquosa, o que distingue o soluto do solvente?",
-          options: [
-            "O soluto é sempre um gás e o solvente é sempre um metal sólido",
-            "O solvente é o componente que dissolve o soluto (em geral presente em maior quantidade, como a água nas soluções aquosas)",
-            "O soluto nunca se dispersa de forma homogênea no líquido",
-            "Soluto e solvente só existem em misturas heterogêneas visíveis a olho nu"
-          ],
-          answerIndex: 1,
-          exp: "Em uma solução, o soluto é a substância dispersa e o solvente é o meio dispersor (frequentemente em maior proporção)."
-        },
-        {
-          id: "qui-45",
-          subject: "Química",
-          q: "Qual característica define uma reação exotérmica?",
-          options: [
-            "Libera energia térmica para o ambiente, de modo que a entalpia dos produtos é menor que a dos reagentes (ΔH < 0 a pressão constante)",
-            "Absorve calor do ambiente durante todo o processo, elevando ΔH (ΔH > 0)",
-            "Ocorre apenas na ausência de oxigênio e sem variação de energia",
-            "Consome mais energia do que libera em qualquer reação de combustão"
-          ],
-          answerIndex: 0,
-          exp: "Reações exotérmicas liberam calor para o meio; a pressão constante, apresentam variação de entalpia negativa (ΔH < 0)."
-        },
-        {
-          id: "qui-46",
-          subject: "Química",
-          q: "Na Tabela Periódica, o que os elementos de um mesmo grupo (família) têm em comum que explica propriedades químicas semelhantes?",
-          options: [
-            "O mesmo número de nêutrons no núcleo em todos os isótopos",
-            "A mesma configuração eletrônica na camada de valência (mesmo número de elétrons de valência, em geral)",
-            "A mesma massa molar exata expressa em gramas por mol",
-            "A mesma posição no mesmo período horizontal"
-          ],
-          answerIndex: 1,
-          exp: "Elementos de um mesmo grupo compartilham a mesma estrutura eletrônica de valência, o que determina comportamentos químicos análogos."
-        },
-        {
-          id: "qui-47",
-          subject: "Química",
-          q: "Qual é a diferença básica entre ligação iônica e ligação covalente?",
-          options: [
-            "A ligação iônica envolve atração eletrostática entre íons formados por transferência de elétrons; a covalente envolve compartilhamento de pares de elétrons",
-            "A ligação covalente ocorre apenas entre metais puros no estado sólido",
-            "A ligação iônica não envolve forças elétricas entre cargas opostas",
-            "Ambas consistem exclusivamente na perda de prótons do núcleo"
-          ],
-          answerIndex: 0,
-          exp: "Ligações iônicas decorrem da atração entre cátions e ânions; ligações covalentes baseiam-se no compartilhamento de elétrons entre átomos."
-        },
-        {
-          id: "qui-48",
-          subject: "Química",
-          q: "Como o aumento da concentração dos reagentes (em solução ou fase gasosa) costuma afetar a velocidade de uma reação química?",
-          options: [
-            "Reduz a frequência de colisões entre as partículas reagentes e torna a reação mais lenta",
-            "Aumenta a frequência de colisões efetivas entre as partículas, elevando a velocidade da reação",
-            "Elimina a energia de ativação necessária para a reação ocorrer",
-            "Impede qualquer contato entre os reagentes"
-          ],
-          answerIndex: 1,
-          exp: "Maior concentração significa maior proximidade e número de partículas por unidade de volume, elevando a frequência de colisões favoráveis."
-        },
+        // Química — EVA (7)
         {
           id: "qui-70",
           subject: "Química",
           q: "Os compostos iônicos são formados a partir de uma ligação iônica resultante da atração eletrostática de cargas opostas. Uma propriedade característica desses compostos é a:",
           options: [
-            "alta taxa de inflamabilidade.",
-            "baixa temperatura de ebulição.",
-            "facilidade de separação dos íons que constituem na estrutura cristalina",
-            "alta temperatura de fusão."
+            "Alta taxa de inflamabilidade.",
+            "Baixa temperatura de ebulição.",
+            "Facilidade de separação dos íons que constituem a estrutura cristalina.",
+            "Alta temperatura de fusão."
           ],
           answerIndex: 3,
           exp: "Compostos iônicos possuem fortes interações eletrostáticas entre cátions e ânions no retículo cristalino, exigindo alta energia térmica para fundir e vaporizar (alta temperatura de fusão e ebulição)."
@@ -1465,12 +828,12 @@
         {
           id: "qui-71",
           subject: "Química",
-          q: "Quais são os tipos de ligação presentes no gás hidrogênio (H₂) e no cloreto de sódio (NaCl) respectivamente?",
+          q: "Quais são os tipos de ligação presentes no gás hidrogênio (H₂) e no cloreto de sódio (NaCl), respectivamente?",
           options: [
-            "covalente covalente",
-            "covalente metálica",
-            "iônica e covalente",
-            "covalente iônica"
+            "Covalente e covalente",
+            "Covalente e metálica",
+            "Iônica e covalente",
+            "Covalente e iônica"
           ],
           answerIndex: 3,
           exp: "No H₂, dois átomos de hidrogênio compartilham um par de elétrons (ligação covalente); no NaCl, há atração eletrostática entre íons Na⁺ e Cl⁻ (ligação iônica)."
@@ -1480,11 +843,11 @@
           subject: "Química",
           q: "Anúncio:\n\"Compramos sucatas em geral: alumínio, cobre, chumbo e latão.\"\n\nO último item listado no anúncio é uma liga metálica formada pela mistura de:",
           options: [
-            "mercúrio, prata e estanho",
-            "aço e tungstênio",
-            "ferro e carbono",
-            "cobre e zinco",
-            "ouro e cobre"
+            "Mercúrio, prata e estanho",
+            "Aço e tungstênio",
+            "Ferro e carbono",
+            "Cobre e zinco",
+            "Ouro e cobre"
           ],
           answerIndex: 3,
           exp: "O latão é uma liga metálica composta principalmente por cobre (Cu) e zinco (Zn)."
@@ -1492,13 +855,13 @@
         {
           id: "qui-73",
           subject: "Química",
-          q: "Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os listados a seguir.\n\nMaterial 1: composição química F₂. Material 2: composição química Al. Material 3: composição química CO₂. Material 4: composição química CH₄. Material 5: composição química NH₃.\n\nO material mais eficiente para a finalidade pretendida é o:",
+          q: "Uma empresa deseja fabricar um dispositivo capaz de conduzir corrente elétrica. Para isso, precisa selecionar um material entre os listados a seguir.\n\nMaterial 1: composição química F₂\nMaterial 2: composição química Al\nMaterial 3: composição química CO₂\nMaterial 4: composição química CH₄\nMaterial 5: composição química NH₃\n\nO material mais eficiente para a finalidade pretendida é o:",
           options: [
-            "2",
-            "4",
-            "3",
-            "5",
-            "1"
+            "Material 2",
+            "Material 4",
+            "Material 3",
+            "Material 5",
+            "Material 1"
           ],
           answerIndex: 0,
           exp: "O material 2 é o alumínio (Al), um metal que apresenta elétrons livres ('mar de elétrons') e excelente condutividade elétrica; já F₂, CO₂, CH₄ e NH₃ são substâncias moleculares não metálicas."
@@ -1506,13 +869,13 @@
         {
           id: "qui-74",
           subject: "Química",
-          q: "A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetida ao procedimento mencionado?",
+          q: "A reciclagem é uma importante prática para minimizar os impactos ambientais causados pelo descarte de resíduos. Qual dos objetos a seguir pode ser submetido ao procedimento mencionado?",
           options: [
-            "fralda descartável",
-            "Garrafa pet",
+            "Fralda descartável",
+            "Garrafa PET",
             "Fotografia",
             "Espelho",
-            "absorvente"
+            "Absorvente"
           ],
           answerIndex: 1,
           exp: "A garrafa PET (tereftalato de polietileno) é um plástico reciclável em cadeias convencionais de coleta seletiva, ao contrário de resíduos sanitários mistos como fraldas e absorventes."
@@ -1523,10 +886,10 @@
           q: "Uma empresa do setor de frigoríficos busca seguir os princípios da química verde. Qual atitude está de acordo com esses princípios?",
           options: [
             "Diminuir a quantidade de resíduos gerados, melhorando os processos de produção.",
-            "usar embalagens que demoram mais para se decompor no ambiente.",
-            "utilizar solventes mais tóxicos durante a fabricação.",
-            "trocar matérias-primas renováveis por produtos derivados de petróleo.",
-            "aumentar o consumo de energia durante a produção."
+            "Usar embalagens que demoram mais para se decompor no ambiente.",
+            "Utilizar solventes mais tóxicos durante a fabricação.",
+            "Trocar matérias-primas renováveis por produtos derivados de petróleo.",
+            "Aumentar o consumo de energia durante a produção."
           ],
           answerIndex: 0,
           exp: "A prevenção de resíduos, o uso de fontes renováveis, a redução da toxicidade e a eficiência energética são pilares da química verde."
@@ -1536,107 +899,154 @@
           subject: "Química",
           q: "Qual poluente está diretamente relacionado à destruição da camada de ozônio?",
           options: [
-            "dióxido de carbono (CO₂)",
-            "monóxido de carbono (CO)",
-            "clorofluorcarbono (CFC)",
-            "dióxido de enxofre",
-            "metano (CH₄)"
+            "Dióxido de carbono (CO₂)",
+            "Monóxido de carbono (CO)",
+            "Clorofluorcarbono (CFC)",
+            "Dióxido de enxofre (SO₂)",
+            "Metano (CH₄)"
           ],
           answerIndex: 2,
           exp: "Os clorofluorcarbonos (CFCs) liberam átomos de cloro na estratosfera sob ação da radiação UV, catalisando a decomposição do ozônio (O₃)."
         },
 
-        // Matemática (7)
+        // Matemática (10)
         {
-          id: "mat-49",
+          id: "mat-1",
           subject: "Matemática",
-          q: "Se o preço de um produto aumenta em 20% e, em seguida, o novo preço sofre um desconto de 20%, qual é o efeito final em relação ao preço original?",
+          q: "Um terreno tem a forma de um trapézio retângulo ABCD, com base menor DC = 12 m, base maior AB = 20 m e lado BC = 10 m (perpendicular às bases).\n\nSabendo que cada m² desse terreno vale R$ 40, qual é o valor total do terreno?",
           options: [
-            "Fica exatamente igual ao preço original (0% de variação)",
-            "Sofre redução de 4% em relação ao preço original (pois 1,20 × 0,80 = 0,96)",
-            "Sofre aumento de 4% em relação ao preço original",
-            "Sofre redução de 20% em relação ao preço original"
+            "R$ 16.000",
+            "R$ 12.800",
+            "R$ 8.000",
+            "R$ 6.400",
+            "R$ 4.800"
           ],
-          answerIndex: 1,
-          exp: "Multiplicando por 1,20 e depois por 0,80 obtém-se 0,96 do valor inicial, o que corresponde a uma queda líquida de 4%."
+          answerIndex: 3,
+          exp: "Área do trapézio: A = (B + b) · h / 2 = (20 + 12) · 10 / 2 = 160 m². Valor total: 160 × R$ 40 = R$ 6.400."
         },
         {
-          id: "mat-50",
+          id: "mat-2",
           subject: "Matemática",
-          q: "Em uma progressão aritmética (PA) cujo primeiro termo é a1 = 5 e a razão é r = 3, qual é o 8º termo (a8)?",
+          q: "Um cubo mágico tradicional tem 6 faces, e cada face é formada por 9 quadradinhos, totalizando 54 quadradinhos visíveis na superfície externa. Sabendo que cada quadradinho mede 6 cm², a área total da superfície externa desse cubo mágico é:",
           options: [
-            "24",
-            "26",
-            "29",
-            "32"
-          ],
-          answerIndex: 1,
-          exp: "Pela fórmula do termo geral an = a1 + (n - 1)·r: a8 = 5 + (8 - 1)·3 = 5 + 21 = 26."
-        },
-        {
-          id: "mat-51",
-          subject: "Matemática",
-          q: "Um reservatório tem formato de paralelepípedo retângulo com dimensões internas de 2,5 m, 1,2 m e 1,0 m. Qual é a sua capacidade máxima em litros?",
-          options: [
-            "300 litros",
-            "1.500 litros",
-            "3.000 litros",
-            "30.000 litros"
+            "4.860 cm²",
+            "432 cm²",
+            "324 cm²",
+            "2.016 cm²",
+            "1.008 cm²"
           ],
           answerIndex: 2,
-          exp: "O volume é 2,5 × 1,2 × 1,0 = 3,0 m³. Como 1 m³ equivale a 1.000 litros, a capacidade é de 3.000 litros."
+          exp: "A área total é o número de quadradinhos vezes a área de cada um: 54 × 6 cm² = 324 cm²."
         },
         {
-          id: "mat-52",
+          id: "mat-3",
           subject: "Matemática",
-          q: "Qual é a probabilidade de sair um número par no lançamento de um dado honesto de 6 faces (numeradas de 1 a 6)?",
+          q: "Uma indústria utiliza placas retangulares de metal de 3 cm por 6 cm. Em cada placa são recortados dois círculos iguais, lado a lado, cada um com 3 cm de diâmetro; toda a região fora dos círculos é desperdiçada.\n\nConsiderando π = 3, a área desperdiçada em cada placa é de:",
           options: [
-            "1/6",
-            "1/3",
+            "18 cm²",
+            "13,5 cm²",
+            "9 cm²",
+            "6,75 cm²",
+            "4,5 cm²"
+          ],
+          answerIndex: 4,
+          exp: "Área da placa: 3 × 6 = 18 cm². Cada círculo tem raio 1,5 cm, logo A = π · r² = 3 · 1,5² = 6,75 cm²; os dois ocupam 13,5 cm². Desperdício: 18 − 13,5 = 4,5 cm²."
+        },
+        {
+          id: "mat-4",
+          subject: "Matemática",
+          q: "As senhas de acesso de um sistema são formadas por 3 algarismos escolhidos entre os elementos do conjunto {1, 2, 3, 4, 5}, podendo haver repetição de algarismos. A quantidade de senhas diferentes que terminam em algarismo par é:",
+          options: [
+            "125",
+            "100",
+            "75",
+            "50",
+            "25"
+          ],
+          answerIndex: 3,
+          exp: "Os dois primeiros algarismos têm 5 opções cada, e o último deve ser par (2 ou 4), com 2 opções: 5 · 5 · 2 = 50."
+        },
+        {
+          id: "mat-5",
+          subject: "Matemática",
+          q: "Um estudante digita, ao acaso, uma sequência de 3 letras em um teclado que contém apenas as 4 letras A, M, O, R. Todas as letras têm a mesma chance de serem digitadas. A probabilidade de ele digitar AMO é de:",
+          options: [
+            "1/256",
+            "1/125",
+            "1/64",
+            "1/16",
+            "1/12"
+          ],
+          answerIndex: 2,
+          exp: "Há 4 · 4 · 4 = 64 sequências possíveis e apenas uma delas é AMO. Portanto, P = 1/64."
+        },
+        {
+          id: "mat-6",
+          subject: "Matemática",
+          q: "Os salários, em número de salários mínimos, dos 50 funcionários estão organizados na tabela a seguir, com as respectivas frequências relativas:\n\nSalário 2 — frequência relativa 0,30\nSalário 3 — frequência relativa 0,25\nSalário 5 — frequência relativa 0,35\nSalário 8 — frequência relativa 0,10\n\nO salário médio desses funcionários, em número de salários mínimos, é igual a:",
+          options: [
+            "4,2",
+            "3,9",
+            "3,6",
+            "3,0",
+            "3,3"
+          ],
+          answerIndex: 1,
+          exp: "Média ponderada pelas frequências relativas: 2 · 0,30 + 3 · 0,25 + 5 · 0,35 + 8 · 0,10 = 0,60 + 0,75 + 1,75 + 0,80 = 3,9."
+        },
+        {
+          id: "mat-7",
+          subject: "Matemática",
+          q: "Um cone circular está inscrito em um cubo de aresta 6 cm: a base do cone está inscrita na face inferior do cubo e o vértice toca a face superior.\n\nConsiderando π = 3, o volume desse cone é:",
+          options: [
+            "216 cm³",
+            "162 cm³",
+            "108 cm³",
+            "54 cm³",
+            "27 cm³"
+          ],
+          answerIndex: 3,
+          exp: "A base do cone tem raio r = 3 cm e a altura é h = 6 cm. V = π · r² · h / 3 = 3 · 3² · 6 / 3 = 54 cm³."
+        },
+        {
+          id: "mat-8",
+          subject: "Matemática",
+          q: "Em uma confraternização de trabalho há 8 pessoas, e cada uma cumprimenta todas as outras exatamente com um aperto de mão. Nessas condições, o número de apertos de mão que ocorrem é igual a:",
+          options: [
+            "16",
+            "28",
+            "56",
+            "64"
+          ],
+          answerIndex: 1,
+          exp: "Cada aperto de mão envolve um par de pessoas, e a ordem não importa: C(8, 2) = 8! / (2! · 6!) = (8 · 7) / 2 = 28."
+        },
+        {
+          id: "mat-9",
+          subject: "Matemática",
+          q: "A tabela a seguir mostra os preços das corridas de moto-táxi para diferentes bairros da cidade do Rio de Janeiro e a quantidade de viagens registradas em um dia para cada bairro:\n\nCentro — R$ 20,00 — 3 viagens\nMadureira — R$ 30,00 — 2 viagens\nBotafogo — R$ 35,00 — 3 viagens\nCopacabana — R$ 40,00 — 2 viagens\n\nQual é a média de preço das viagens nesse dia?",
+          options: [
+            "R$ 30,00",
+            "R$ 30,50",
+            "R$ 31,50",
+            "R$ 32,50"
+          ],
+          answerIndex: 1,
+          exp: "Média ponderada: (20 · 3 + 30 · 2 + 35 · 3 + 40 · 2) / (3 + 2 + 3 + 2) = (60 + 60 + 105 + 80) / 10 = 305 / 10 = R$ 30,50."
+        },
+        {
+          id: "mat-10",
+          subject: "Matemática",
+          q: "ABCD é um retângulo com AB = 8 cm (dividido em três trechos consecutivos de 3 cm, 2 cm e 3 cm) e BC = 5 cm. Os triângulos sombreados têm suas bases sobre o lado AB (os três trechos) e os vértices opostos sobre o lado DC.\n\nA razão entre a área sombreada e a área total do retângulo é:",
+          options: [
             "1/2",
-            "2/3"
-          ],
-          answerIndex: 2,
-          exp: "Há 3 resultados pares favoráveis (2, 4 e 6) em um espaço amostral de 6 resultados equiprováveis: P = 3/6 = 1/2."
-        },
-        {
-          id: "mat-53",
-          subject: "Matemática",
-          q: "Em uma função afim f(x) = ax + b, o que representa geometricamente o coeficiente angular 'a' no plano cartesiano?",
-          options: [
-            "O ponto onde a reta intercepta o eixo das abscissas (x)",
-            "A inclinação da reta em relação ao eixo x (taxa de variação de f(x) por unidade de x)",
-            "O comprimento do segmento entre dois pontos quaisquer da reta",
-            "A área do triângulo formado pela reta com os eixos coordenados"
-          ],
-          answerIndex: 1,
-          exp: "O coeficiente angular 'a' indica a taxa de variação da função e a inclinação da reta em relação ao eixo horizontal."
-        },
-        {
-          id: "mat-54",
-          subject: "Matemática",
-          q: "Em um triângulo retângulo cujos catetos medem 6 cm e 8 cm, qual é a medida da hipotenusa?",
-          options: [
-            "10 cm",
-            "12 cm",
-            "14 cm",
-            "100 cm"
+            "2/5",
+            "1/3",
+            "1/4",
+            "1/5"
           ],
           answerIndex: 0,
-          exp: "Pelo teorema de Pitágoras: h² = 6² + 8² = 36 + 64 = 100, logo h = 10 cm."
-        },
-        {
-          id: "mat-55",
-          subject: "Matemática",
-          q: "Qual é a média aritmética simples do conjunto de valores {12, 15, 18, 19}?",
-          options: [
-            "15",
-            "16",
-            "17",
-            "18"
-          ],
-          answerIndex: 1,
-          exp: "A soma dos 4 valores é 12 + 15 + 18 + 19 = 64. Dividindo por 4, obtém-se média aritmética igual a 16."
+          exp: "Retângulo: 8 · 5 = 40 cm². Triângulos: (3 · 5)/2 = 7,5 cm², (2 · 5)/2 = 5 cm² e (3 · 5)/2 = 7,5 cm², somando 20 cm². Razão: 20/40 = 1/2."
         },
 
         // Física (8)
@@ -1832,8 +1242,7 @@
         currentIndex: 0,
         answers: {},
         shuffledOrder: [],
-        optionOrders: {},
-        cycleStart: Date.now()
+        optionOrders: {}
       };
 
       function el(id) {
@@ -1842,10 +1251,10 @@
 
       function escapeHtml(str) {
         return String(str)
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">")
-          .replace(/"/g, """);
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       function shuffleArray(arr) {
@@ -1860,8 +1269,8 @@
       }
 
       function initOrders(reshuffleQuestions) {
-        if (reshuffleQuestions || state.shuffledOrder.length !== CURRENT_QUESTIONS.length) {
-          state.shuffledOrder = shuffleArray(CURRENT_QUESTIONS.map(function (q) { return q.id; }));
+        if (state.shuffledOrder.length !== CURRENT_QUESTIONS.length) {
+          state.shuffledOrder = CURRENT_QUESTIONS.map(function (q) { return q.id; });
         }
         var nextOptionOrders = {};
         CURRENT_QUESTIONS.forEach(function (q) {
@@ -1924,7 +1333,7 @@
         ];
 
         selector.innerHTML = modes.map(function (m) {
-          var activeCls = state.mode === m.id ? " mode-tab active" : " mode-tab";
+          var activeCls = state.mode === m.id ? "mode-tab active" : "mode-tab";
           return (
             '<button type="button" class="' + activeCls + '" data-mode="' + m.id + '">' +
               '<span class="mode-tab-title">' + escapeHtml(m.title) + "</span>" +
@@ -2034,7 +1443,6 @@
         var isCorrect = originalChosenIdx === question.answerIndex;
 
         state.answers[question.id] = {
-          chosenDisplayIdx: displayedIdx,
           originalChosenIdx: originalChosenIdx,
           isCorrect: isCorrect
         };
@@ -2064,9 +1472,9 @@
         var optionsHtml = optOrder.map(function (origIdx, dispIdx) {
           var optCls = ["option-btn"];
           if (savedAns) {
-            if (dispIdx === correctDisplayIdx) {
+            if (origIdx === q.answerIndex) {
               optCls.push("correct-ans");
-            } else if (dispIdx === savedAns.chosenDisplayIdx && !savedAns.isCorrect) {
+            } else if (origIdx === savedAns.originalChosenIdx && !savedAns.isCorrect) {
               optCls.push("wrong-ans");
             } else {
               optCls.push("dimmed");
@@ -2258,24 +1666,14 @@
             "</div>" +
             '<div class="pdf-sheet">' +
               '<div class="pdf-sheet-header">' +
-                '<div class="pdf-kicker">Síntese de Estudo • 9 Disciplinas</div>' +
+                '<div class="pdf-kicker">Síntese de Estudo • 4 Disciplinas</div>' +
                 '<div class="pdf-title">Conhecimentos Gerais — Guia de Revisão</div>' +
-                '<div class="pdf-subtitle">76 questões cobrindo Geografia, História, Língua Portuguesa, Arte, Língua Inglesa, Química, Matemática, Física e Biologia.</div>' +
+                '<div class="pdf-subtitle">31 questões cobrindo Química, Matemática, Física e Biologia.</div>' +
               "</div>" +
-              '<h3 class="pdf-section-title">Geografia</h3>' +
-              '<ul class="pdf-list"><li><strong>África Austral e Oriental:</strong> Deserto do Kalahari, Drakensberg, mineração e rifteamento tectônico do Grande Vale do Rift.</li><li><strong>História política e econômica:</strong> Apartheid e resistência de Nelson Mandela, pan-africanismo, Primavera Árabe, neocolonialismo e produção de petróleo (Nigéria e Angola).</li><li><strong>Questões socioambientais:</strong> Secas e desertificação no Sahel e Chifre da África; impactos do manejo inadequado do solo.</li></ul>' +
-              '<h3 class="pdf-section-title">História — Revisão EVA</h3>' +
-              '<ul class="pdf-list"><li><strong>Unificações e modernização:</strong> Zollverein e Bismarck na Alemanha; Era Meiji e imperador Mutsuhito no Japão.</li><li><strong>Imperialismo e partilha:</strong> Canal de Suez, Conferência de Berlim (1884–1885), infraestruturas de escoamento, fronteiras artificiais e resistências anticoloniais.</li></ul>' +
-              '<h3 class="pdf-section-title">Língua Portuguesa</h3>' +
-              '<ul class="pdf-list"><li><strong>Argumentação e estrutura:</strong> Tese, coesão textual (conectivos, pronomes, elipses) e encaminhamento/intervenção coerente.</li><li><strong>Semântica e norma-padrão:</strong> Denotação vs. conotação, crase, metonímia e relações lógico-semânticas (como concessão em "embora").</li></ul>' +
-              '<h3 class="pdf-section-title">Arte — Revisão EVA</h3>' +
-              '<ul class="pdf-list"><li><strong>Diálogos e linguagens:</strong> Influência da arte africana nas vanguardas, função ritual/simbólica das máscaras, cubismo, instalação, performance e Semana de Arte Moderna de 1922.</li></ul>' +
-              '<h3 class="pdf-section-title">Língua Inglesa</h3>' +
-              '<ul class="pdf-list"><li><strong>Leitura e gramática em contexto:</strong> Estratégias de <em>scanning</em> e inferência contextual, <em>Present Perfect</em>, voz passiva e conectores de contraste (<em>however</em>, <em>despite</em>).</li></ul>' +
               '<h3 class="pdf-section-title">Química — EVA</h3>' +
-              '<ul class="pdf-list"><li><strong>Matéria, reações e ligações:</strong> Transformações físicas vs. químicas, conservação das massas, soluções (soluto e solvente), reações exotérmicas, Tabela Periódica, ligações iônicas/covalentes e velocidade de reação.</li><li><strong>Propriedades, ligas, reciclagem e química verde:</strong> Altas temperaturas de fusão/ebulição de compostos iônicos, H₂ (covalente) vs. NaCl (iônica), latão (cobre e zinco), condutividade do alumínio (Al), reciclagem de garrafa PET, redução de resíduos na química verde e CFCs na camada de ozônio.</li></ul>' +
+              '<ul class="pdf-list"><li><strong>Propriedades, ligas, reciclagem e química verde:</strong> Altas temperaturas de fusão/ebulição de compostos iônicos, H₂ (covalente) vs. NaCl (iônica), latão (cobre e zinco), condutividade do alumínio (Al), reciclagem de garrafa PET, redução de resíduos na química verde e CFCs na camada de ozônio.</li></ul>' +
               '<h3 class="pdf-section-title">Matemática</h3>' +
-              '<ul class="pdf-list"><li><strong>Grandezas, funções e geometria:</strong> Variações percentuais sucessivas, termo geral de PA, conversão de volume para litros (1 m³ = 1.000 L), probabilidade, coeficiente angular, Pitágoras e média aritmética.</li></ul>' +
+              '<ul class="pdf-list"><li><strong>Geometria, combinatória e estatística:</strong> Área de trapézio e valor de terreno, área da superfície de sólidos, área desperdiçada em placas com círculos (π = 3), volume do cone inscrito no cubo, razão entre áreas, princípio multiplicativo (senhas), combinação (apertos de mão), probabilidade e médias ponderadas (salários e preços de corridas).</li></ul>' +
               '<h3 class="pdf-section-title">Física</h3>' +
               '<ul class="pdf-list"><li><strong>Eletricidade:</strong> Condutores e isolantes, corrente elétrica (i = ΔQ/Δt), Lei de Ohm (U = R·i) e consumo de energia elétrica (E = P·Δt em kWh).</li><li><strong>Magnetismo e eletromagnetismo:</strong> Tipos de ímãs e inseparabilidade dos polos, linhas de campo magnético, materiais diamagnéticos, paramagnéticos e ferromagnéticos, e indução eletromagnética (Faraday-Lenz).</li></ul>' +
               '<h3 class="pdf-section-title">Biologia</h3>' +
@@ -2318,18 +1716,21 @@
         renderStage(filtered);
       }
 
+      function resetCycle() {
+        nextShuffleAt = Date.now() + REFRESH_INTERVAL_MS;
+        updateCycleTimer();
+      }
+
       function updateCycleTimer() {
         var timerEl = el("cycle-timer");
-        if (!timerEl) return;
-        var elapsed = Date.now() - state.cycleStart;
-        var remaining = REFRESH_INTERVAL_MS - (elapsed % REFRESH_INTERVAL_MS);
-        if (elapsed >= REFRESH_INTERVAL_MS && remaining > REFRESH_INTERVAL_MS - 1200) {
-          state.cycleStart = Date.now();
-          initOrders(true);
-          state.currentIndex = 0;
+        var now = Date.now();
+        if (now >= nextShuffleAt) {
+          nextShuffleAt = now + REFRESH_INTERVAL_MS;
+          initOrders(false);
           renderAll();
         }
-        var totalSec = Math.max(0, Math.ceil(remaining / 1000));
+        if (!timerEl) return;
+        var totalSec = Math.max(0, Math.ceil((nextShuffleAt - now) / 1000));
         var mins = Math.floor(totalSec / 60);
         var secs = totalSec % 60;
         timerEl.textContent =
@@ -2347,9 +1748,9 @@
       });
 
       el("btn-shuffle").addEventListener("click", function () {
-        initOrders(true);
-        state.currentIndex = 0;
+        initOrders(false);
         state.mode = "quiz";
+        resetCycle();
         renderAll();
       });
 
@@ -2359,11 +1760,13 @@
         state.subject = "Todas";
         state.mode = "quiz";
         initOrders(true);
+        resetCycle();
         renderAll();
       });
 
       document.addEventListener("keydown", function (ev) {
         if (state.mode !== "quiz") return;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
         var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea" || tag === "select") return;
 
@@ -2374,8 +1777,7 @@
         if (!q) return;
 
         var optOrder = state.optionOrders[q.id] || q.options.map(function (_, i) { return i; });
-        var key = ev.key.toLowerCase();
-        var letterIdx = LETTERS.indexOf(key.toUpperCase());
+        var letterIdx = ev.key.length === 1 ? LETTERS.indexOf(ev.key.toUpperCase()) : -1;
         if (letterIdx >= 0 && letterIdx < optOrder.length && !state.answers[q.id]) {
           handleSelectOption(q, letterIdx);
         } else if (ev.key === "ArrowRight") {
